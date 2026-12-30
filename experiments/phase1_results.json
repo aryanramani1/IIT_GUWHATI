@@ -1,0 +1,303 @@
+{
+  "runtime_seconds": 38.63,
+  "holdout_loaded": false,
+  "max_post_date_used": "2026-10-24 18:38:01+00:00",
+  "selection_rule": "Rank A/B/C/D by (cutoff_wins_of_5, median_ratio_15, worst_ratio_15) on 5 pre-cutoff windows only",
+  "baseline_full_ref": {
+    "variant": "baseline_full_ref",
+    "cutoff_wins_of_5": 2,
+    "cutoff_median_ratio": 0.9961,
+    "cutoff_worst_ratio": 0.7134,
+    "wins_15": 6,
+    "ties_15": 0,
+    "losses_15": 9,
+    "median_ratio_15": 0.9917,
+    "mean_ratio_15": 1.1394,
+    "worst_ratio_15": 0.5415,
+    "worst_case": "2026-07-03|B=6L",
+    "best_ratio_15": 3.1739,
+    "best_case": "2026-06-05|B=10L",
+    "meets_bar_on_selection": false,
+    "per_cutoff": {
+      "2026-06-05": {
+        "variant_total_views": 16408913,
+        "greedy_total_views": 11136414,
+        "cutoff_ratio": 1.4734,
+        "beats_greedy": true
+      },
+      "2026-07-03": {
+        "variant_total_views": 7906650,
+        "greedy_total_views": 11083010,
+        "cutoff_ratio": 0.7134,
+        "beats_greedy": false
+      },
+      "2026-07-31": {
+        "variant_total_views": 8069090,
+        "greedy_total_views": 7545087,
+        "cutoff_ratio": 1.0694,
+        "beats_greedy": true
+      },
+      "2026-08-28": {
+        "variant_total_views": 7346110,
+        "greedy_total_views": 8062774,
+        "cutoff_ratio": 0.9111,
+        "beats_greedy": false
+      },
+      "2026-09-25": {
+        "variant_total_views": 14880033,
+        "greedy_total_views": 14938675,
+        "cutoff_ratio": 0.9961,
+        "beats_greedy": false
+      }
+    }
+  },
+  "variants": {
+    "A_expected_mean": {
+      "variant": "A_expected_mean",
+      "cutoff_wins_of_5": 2,
+      "cutoff_median_ratio": 0.9961,
+      "cutoff_worst_ratio": 0.7669,
+      "wins_15": 6,
+      "ties_15": 0,
+      "losses_15": 9,
+      "median_ratio_15": 0.9917,
+      "mean_ratio_15": 1.0764,
+      "worst_ratio_15": 0.5415,
+      "worst_case": "2026-07-03|B=6L",
+      "best_ratio_15": 2.1016,
+      "best_case": "2026-06-05|B=10L",
+      "meets_bar_on_selection": false,
+      "per_cutoff": {
+        "2026-06-05": {
+          "variant_total_views": 14789410,
+          "greedy_total_views": 11136414,
+          "cutoff_ratio": 1.328,
+          "beats_greedy": true
+        },
+        "2026-07-03": {
+          "variant_total_views": 8499192,
+          "greedy_total_views": 11083010,
+          "cutoff_ratio": 0.7669,
+          "beats_greedy": false
+        },
+        "2026-07-31": {
+          "variant_total_views": 8076872,
+          "greedy_total_views": 7545087,
+          "cutoff_ratio": 1.0705,
+          "beats_greedy": true
+        },
+        "2026-08-28": {
+          "variant_total_views": 7161230,
+          "greedy_total_views": 8062774,
+          "cutoff_ratio": 0.8882,
+          "beats_greedy": false
+        },
+        "2026-09-25": {
+          "variant_total_views": 14880033,
+          "greedy_total_views": 14938675,
+          "cutoff_ratio": 0.9961,
+          "beats_greedy": false
+        }
+      }
+    },
+    "B_blend_50_50": {
+      "variant": "B_blend_50_50",
+      "cutoff_wins_of_5": 1,
+      "cutoff_median_ratio": 0.9848,
+      "cutoff_worst_ratio": 0.7767,
+      "wins_15": 5,
+      "ties_15": 0,
+      "losses_15": 10,
+      "median_ratio_15": 0.9657,
+      "mean_ratio_15": 0.9911,
+      "worst_ratio_15": 0.5415,
+      "worst_case": "2026-07-03|B=6L",
+      "best_ratio_15": 2.2779,
+      "best_case": "2026-06-05|B=10L",
+      "meets_bar_on_selection": false,
+      "per_cutoff": {
+        "2026-06-05": {
+          "variant_total_views": 13206724,
+          "greedy_total_views": 11136414,
+          "cutoff_ratio": 1.1859,
+          "beats_greedy": true
+        },
+        "2026-07-03": {
+          "variant_total_views": 8608086,
+          "greedy_total_views": 11083010,
+          "cutoff_ratio": 0.7767,
+          "beats_greedy": false
+        },
+        "2026-07-31": {
+          "variant_total_views": 6983897,
+          "greedy_total_views": 7545087,
+          "cutoff_ratio": 0.9256,
+          "beats_greedy": false
+        },
+        "2026-08-28": {
+          "variant_total_views": 7940609,
+          "greedy_total_views": 8062774,
+          "cutoff_ratio": 0.9848,
+          "beats_greedy": false
+        },
+        "2026-09-25": {
+          "variant_total_views": 14751559,
+          "greedy_total_views": 14938675,
+          "cutoff_ratio": 0.9875,
+          "beats_greedy": false
+        }
+      }
+    },
+    "C_caps_only_no_mult": {
+      "variant": "C_caps_only_no_mult",
+      "cutoff_wins_of_5": 2,
+      "cutoff_median_ratio": 0.9961,
+      "cutoff_worst_ratio": 0.7286,
+      "wins_15": 5,
+      "ties_15": 0,
+      "losses_15": 10,
+      "median_ratio_15": 0.9863,
+      "mean_ratio_15": 1.0568,
+      "worst_ratio_15": 0.5415,
+      "worst_case": "2026-07-03|B=6L",
+      "best_ratio_15": 2.1016,
+      "best_case": "2026-06-05|B=10L",
+      "meets_bar_on_selection": false,
+      "per_cutoff": {
+        "2026-06-05": {
+          "variant_total_views": 14356037,
+          "greedy_total_views": 11136414,
+          "cutoff_ratio": 1.2891,
+          "beats_greedy": true
+        },
+        "2026-07-03": {
+          "variant_total_views": 8074638,
+          "greedy_total_views": 11083010,
+          "cutoff_ratio": 0.7286,
+          "beats_greedy": false
+        },
+        "2026-07-31": {
+          "variant_total_views": 8091112,
+          "greedy_total_views": 7545087,
+          "cutoff_ratio": 1.0724,
+          "beats_greedy": true
+        },
+        "2026-08-28": {
+          "variant_total_views": 6646350,
+          "greedy_total_views": 8062774,
+          "cutoff_ratio": 0.8243,
+          "beats_greedy": false
+        },
+        "2026-09-25": {
+          "variant_total_views": 14880033,
+          "greedy_total_views": 14938675,
+          "cutoff_ratio": 0.9961,
+          "beats_greedy": false
+        }
+      }
+    },
+    "D_risk_zero": {
+      "variant": "D_risk_zero",
+      "cutoff_wins_of_5": 2,
+      "cutoff_median_ratio": 0.9961,
+      "cutoff_worst_ratio": 0.7384,
+      "wins_15": 6,
+      "ties_15": 0,
+      "losses_15": 9,
+      "median_ratio_15": 0.9917,
+      "mean_ratio_15": 1.0681,
+      "worst_ratio_15": 0.5415,
+      "worst_case": "2026-07-03|B=6L",
+      "best_ratio_15": 2.1016,
+      "best_case": "2026-06-05|B=10L",
+      "meets_bar_on_selection": false,
+      "per_cutoff": {
+        "2026-06-05": {
+          "variant_total_views": 14356037,
+          "greedy_total_views": 11136414,
+          "cutoff_ratio": 1.2891,
+          "beats_greedy": true
+        },
+        "2026-07-03": {
+          "variant_total_views": 8183531,
+          "greedy_total_views": 11083010,
+          "cutoff_ratio": 0.7384,
+          "beats_greedy": false
+        },
+        "2026-07-31": {
+          "variant_total_views": 8069090,
+          "greedy_total_views": 7545087,
+          "cutoff_ratio": 1.0694,
+          "beats_greedy": true
+        },
+        "2026-08-28": {
+          "variant_total_views": 7161230,
+          "greedy_total_views": 8062774,
+          "cutoff_ratio": 0.8882,
+          "beats_greedy": false
+        },
+        "2026-09-25": {
+          "variant_total_views": 14880033,
+          "greedy_total_views": 14938675,
+          "cutoff_ratio": 0.9961,
+          "beats_greedy": false
+        }
+      }
+    }
+  },
+  "ranked_order": [
+    "A_expected_mean",
+    "D_risk_zero",
+    "C_caps_only_no_mult",
+    "B_blend_50_50"
+  ],
+  "frozen_winner": "A_expected_mean",
+  "winner_summary": {
+    "variant": "A_expected_mean",
+    "cutoff_wins_of_5": 2,
+    "cutoff_median_ratio": 0.9961,
+    "cutoff_worst_ratio": 0.7669,
+    "wins_15": 6,
+    "ties_15": 0,
+    "losses_15": 9,
+    "median_ratio_15": 0.9917,
+    "mean_ratio_15": 1.0764,
+    "worst_ratio_15": 0.5415,
+    "worst_case": "2026-07-03|B=6L",
+    "best_ratio_15": 2.1016,
+    "best_case": "2026-06-05|B=10L",
+    "meets_bar_on_selection": false,
+    "per_cutoff": {
+      "2026-06-05": {
+        "variant_total_views": 14789410,
+        "greedy_total_views": 11136414,
+        "cutoff_ratio": 1.328,
+        "beats_greedy": true
+      },
+      "2026-07-03": {
+        "variant_total_views": 8499192,
+        "greedy_total_views": 11083010,
+        "cutoff_ratio": 0.7669,
+        "beats_greedy": false
+      },
+      "2026-07-31": {
+        "variant_total_views": 8076872,
+        "greedy_total_views": 7545087,
+        "cutoff_ratio": 1.0705,
+        "beats_greedy": true
+      },
+      "2026-08-28": {
+        "variant_total_views": 7161230,
+        "greedy_total_views": 8062774,
+        "cutoff_ratio": 0.8882,
+        "beats_greedy": false
+      },
+      "2026-09-25": {
+        "variant_total_views": 14880033,
+        "greedy_total_views": 14938675,
+        "cutoff_ratio": 0.9961,
+        "beats_greedy": false
+      }
+    }
+  }
+}

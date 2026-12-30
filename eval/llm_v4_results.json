@@ -1,0 +1,90 @@
+{
+  "model_name": "gemini-3.5-flash-lite",
+  "run_date_utc": "2026-12-30T09:50:21Z",
+  "seed": 42,
+  "batch_size": 20,
+  "prompt_sha256": "686bd8e987da1f346a69717ff799d682637f8262249daf858e7880c565164819",
+  "posts_sha256": "703334b7edea12e967663d5164f4079f0d3d690e6979ab465ef2b1ef82bd2563",
+  "blind_holdout_sha256_verified": "44b3e5580f4e1aa889af2e22e09774c1c7baf068e99d82ccdf64dbe6926c95cb",
+  "sample_n_attempted": 1000,
+  "valid_posts": 1000,
+  "failed_posts": 0,
+  "failed_batches": 0,
+  "failure_reasons": {},
+  "stratified_niche_counts": {
+    "college_education": 117,
+    "cooking_food": 127,
+    "fashion_lifestyle": 151,
+    "finance_student": 157,
+    "fitness_nutrition": 130,
+    "skincare_beauty": 124,
+    "tech_gadgets": 194
+  },
+  "metrics_matched_posts": {
+    "model": {
+      "n": 1000,
+      "log_mae": 0.8424,
+      "mdape_pct": 59.26,
+      "within_2x_pct": 54.9,
+      "coverage_80_pct": 78.8,
+      "median_hl_width": 12.93
+    },
+    "recent_average": {
+      "n": 1000,
+      "log_mae": 1.2136,
+      "mdape_pct": 103.24,
+      "within_2x_pct": 38.4,
+      "coverage_80_pct": null,
+      "median_hl_width": null
+    },
+    "recent_median": {
+      "n": 1000,
+      "log_mae": 0.9067,
+      "mdape_pct": 62.68,
+      "within_2x_pct": 51.6,
+      "coverage_80_pct": null,
+      "median_hl_width": null
+    },
+    "gemini": {
+      "n": 1000,
+      "log_mae": 0.9115,
+      "mdape_pct": 65.37,
+      "within_2x_pct": 51.2,
+      "coverage_80_pct": 68.2,
+      "median_hl_width": 8.39
+    }
+  },
+  "bootstrap_model_minus_gemini": {
+    "log_mae": {
+      "n_creators_clustered": 296,
+      "n_boot": 10000,
+      "seed": 42,
+      "obs_diff_model_minus_other": -0.0691,
+      "ci95_low": -0.0972,
+      "ci95_high": -0.0418,
+      "boot_model_better_pct": 100.0,
+      "excludes_zero": true
+    },
+    "within_2x_pp": {
+      "n_creators_clustered": 296,
+      "n_boot": 10000,
+      "seed": 42,
+      "obs_diff_model_minus_other": 3.7,
+      "ci95_low": 1.0548,
+      "ci95_high": 6.4454,
+      "boot_model_better_pct": 99.62,
+      "excludes_zero": true
+    },
+    "interval_score_80_log1p": {
+      "n_creators_clustered": 296,
+      "n_boot": 10000,
+      "seed": 42,
+      "obs_diff_model_minus_other": -0.416,
+      "ci95_low": -0.5724,
+      "ci95_high": -0.2704,
+      "boot_model_better_pct": 100.0,
+      "excludes_zero": true
+    }
+  },
+  "batch_note": "Gemini saw 20 posts per API call (niche-mixed shuffled batches, seed 42)."
+}

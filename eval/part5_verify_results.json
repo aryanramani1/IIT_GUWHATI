@@ -1,0 +1,72 @@
+{
+  "check1_repo_and_env": {
+    "pass": true,
+    "cwd": "D:\\sir-v4",
+    "git_ls_files_env_and_cache": "",
+    "env_gitignored": true,
+    "private_raw_cache_gitignored": true,
+    "sir_public_policy": "UNTOUCHED (zero read/write executed against D:\\sir-public)"
+  },
+  "check2_reproduce_v4": {
+    "pass": true,
+    "exit_code": 0,
+    "sha256_present": true,
+    "tail": "Backtest (21 runs)]\n  full_vs_most_followed   : W/T/L=21 / 0 / 0 | Med=4.024x [2.133, 5.98] | Min=1.275x | P10=1.566x\n  full_vs_greedy          : W/T/L=17 / 0 / 4 | Med=1.059x [1.023, 1.166] | Min=0.724x | P10=0.977x\n  full_vs_ml_milp_no23    : W/T/L=7 / 3 / 11 | Med=0.982x [0.933, 1.021] | Min=0.858x | P10=0.911x\n  ml_milp_no23_vs_greedy  : W/T/L=17 / 0 / 4 | Med=1.096x [1.052, 1.246] | Min=0.648x | P10=0.879x\n  greedy_vs_most_followed : W/T/L=20 / 0 / 1 | Med=2.380x [2.013, 5.128] | Min=0.866x | P10=1.694x\n\n[Hygiene]\n  .env gitignored=True untracked=True | .private_raw_cache/ gitignored=True"
+  },
+  "check3_verify_part4": {
+    "pass": true,
+    "exit_code": 0,
+    "summary": {
+      "nv_unit": true,
+      "rule_fallback": true,
+      "normal_mode": true
+    }
+  },
+  "check4_webui_build": {
+    "pass": true,
+    "steps": {
+      "tsc": {
+        "exit_code": 0,
+        "pass": true
+      },
+      "lint": {
+        "exit_code": 0,
+        "pass": true
+      },
+      "build": {
+        "exit_code": 0,
+        "pass": true
+      }
+    }
+  },
+  "check5_privacy_scan": {
+    "pass": true,
+    "files_scanned": 121,
+    "forbidden_data_cols": [],
+    "youtube_channel_ids_uc": [],
+    "handles": [],
+    "handles_prose_or_code_notes": [
+      "README.md: generic prose placeholder token (README untouched until Part 6)"
+    ],
+    "youtube_urls_data_eval": [],
+    "emails": [],
+    "indian_phones": [],
+    "api_keys_aiza": []
+  },
+  "check6_deploy_and_live_first": {
+    "pass": true,
+    "live_first_default": true,
+    "cached_demo_only_manual_or_fallback": true,
+    "vercel_next_config_ok": true,
+    "render_requirements_and_health_ok": true,
+    "missing_requirements": [],
+    "gitignore_checks": {
+      ".env": true,
+      ".private_raw_cache/": true,
+      "node_modules/": true,
+      ".next/": true,
+      "__pycache__/": true,
+      "*.pyc_or_py[cod]": true
+    }
+  }
+}

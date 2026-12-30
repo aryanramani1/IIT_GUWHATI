@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spend It Right — Quant Influencer Decision Engine</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge-rank">DECISION ENGINE</span>
+      <h1>Spend It Right</h1>
+      <span class="sub">LightGBM + CQR + MILP + Monte Carlo</span>
+    </div>
+    <div class="header-actions">
+      <span id="compilerPill" class="pill">Compiler Ready</span>
+      <button id="revealFutureBtn" class="btn btn-accent">Reveal Blind Holdout (Oct 29–Dec 23)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="goal-card">
+      <form id="goalForm" class="goal-form">
+        <input
+          id="goalInput"
+          type="text"
+          placeholder="Try: '10L skincare launch, no ad fatigue, safe floor' or '8L tech launch, max 2L per creator'"
+          value="10L skincare launch, balanced risk, no ad fatigue"
+        />
+        <button type="submit" class="btn btn-primary">Solve MILP</button>
+        <button type="button" id="resetBtn" class="btn btn-ghost">Reset</button>
+      </form>
+      <div id="activeStateBar" class="state-strip"></div>
+    </section>
+
+    <section id="futureBanner" class="future-card hidden"></section>
+
+    <section class="kpi-grid">
+      <div class="kpi"><span class="kpi-lbl">Expected Reach (Q50)</span><strong id="kpiQ50">—</strong><small id="kpiBand">80% Band: —</small></div>
+      <div class="kpi"><span class="kpi-lbl">95% Worst-Case Floor (VaR)</span><strong id="kpiVar95">—</strong><small id="kpiSim">2,000 Monte Carlo draws</small></div>
+      <div class="kpi"><span class="kpi-lbl">Target-Hit Probability</span><strong id="kpiProb">—</strong><small id="kpiTarget">Target: —</small></div>
+      <div class="kpi"><span class="kpi-lbl">Allocated / Budget</span><strong id="kpiSpend">—</strong><small id="kpiSolve">MILP solve: — ms</small></div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="planTab">Portfolio & Pareto</button>
+      <button class="tab-btn" data-tab="pushbackTab">Pushback & Negotiation</button>
+      <button class="tab-btn" data-tab="auditTab">Evaluation & Reality Boundary</button>
+    </nav>
+
+    <section id="planTab" class="tab-panel active">
+      <div class="split-grid">
+        <div class="card">
+          <div class="card-head">
+            <h2>Pareto Efficient Frontier (Click Dot to Shift)</h2>
+            <span class="muted">Estimated 80% CQR Lower Bound vs. Median Reach</span>
+          </div>
+          <svg id="paretoSvg" viewBox="0 0 520 230" class="pareto-svg"></svg>
+          <div id="paretoLegend" class="pareto-legend"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Monte Carlo Reach Distribution (2,000 Runs)</h2>
+            <span id="mcSummaryText" class="muted">Correlated CQR draws</span>
+          </div>
+          <div id="mcBars" class="hist-box"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Optimal Creator Portfolio</h2>
+          <span id="picksMeta" class="muted">—</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Creator</th>
+                <th>Niche</th>
+                <th>Posts</th>
+                <th>Cost (Sim)</th>
+                <th>Pred Q50</th>
+                <th>80% CQR Range</th>
+                <th>Trust</th>
+                <th>Trend / Audit Resolution</th>
+              </tr>
+            </thead>
+            <tbody id="picksBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pushbackTab" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Live Pushback & Exact Break-Even Negotiation</h2>
+          <span class="muted">Ask "Why not C13?", "Cut budget to 6L", "Drop C09", "Avoid fading"</span>
+        </div>
+        <div id="chipRow" class="chip-row"></div>
+        <form id="pushForm" class="push-form">
+          <input id="pushInput" type="text" placeholder="Type pushback or negotiation query, e.g. Why not C13?" />
+          <button type="submit" class="btn btn-primary">Run Counterfactual</button>
+        </form>
+        <div id="pushOutput" class="push-output">
+          <p class="muted">Run a pushback above to inspect exact MILP displacement math or CFO negotiation thresholds.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="auditTab" class="tab-panel">
+      <div class="split-grid">
+        <div class="card">
+          <h2>v4 Blind Holdout Evaluation (eval/v4_part2 &amp; part3)</h2>
+          <div id="threeWayBox"></div>
+        </div>
+        <div class="card">
+          <h2>Honest Reality Boundary (Hypothetical Ceiling)</h2>
+          <ul id="boundaryList" class="clean-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

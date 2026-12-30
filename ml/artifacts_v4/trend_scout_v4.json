@@ -1,0 +1,219 @@
+{
+  "cutoff_utc": "2026-10-29T00:00:00Z",
+  "recent_start_utc": "2026-08-30T00:00:00Z",
+  "prior_start_utc": "2026-05-02T00:00:00Z",
+  "zero_title_mode": true,
+  "topic_count": 20,
+  "niche_count": 7,
+  "topics": {
+    "sunscreen_uv_care": {
+      "niche": "skincare_beauty",
+      "recent_60d_posts": 66,
+      "prior_120d_posts": 164,
+      "share_growth_ratio": 0.5,
+      "rel_views_ratio": 0.881,
+      "momentum_score": -0.467,
+      "stage": "fading",
+      "trend_multiplier": 0.883
+    },
+    "acne_actives_serums": {
+      "niche": "skincare_beauty",
+      "recent_60d_posts": 205,
+      "prior_120d_posts": 318,
+      "share_growth_ratio": 0.794,
+      "rel_views_ratio": 0.83,
+      "momentum_score": -0.212,
+      "stage": "fading",
+      "trend_multiplier": 0.94
+    },
+    "glow_hair_routine": {
+      "niche": "skincare_beauty",
+      "recent_60d_posts": 652,
+      "prior_120d_posts": 1053,
+      "share_growth_ratio": 0.762,
+      "rel_views_ratio": 0.925,
+      "momentum_score": -0.194,
+      "stage": "fading",
+      "trend_multiplier": 0.94
+    },
+    "protein_supplements": {
+      "niche": "fitness_nutrition",
+      "recent_60d_posts": 649,
+      "prior_120d_posts": 859,
+      "share_growth_ratio": 0.93,
+      "rel_views_ratio": 0.866,
+      "momentum_score": -0.101,
+      "stage": "evergreen",
+      "trend_multiplier": 1.0
+    },
+    "fat_loss_diet": {
+      "niche": "fitness_nutrition",
+      "recent_60d_posts": 615,
+      "prior_120d_posts": 849,
+      "share_growth_ratio": 0.892,
+      "rel_views_ratio": 0.867,
+      "momentum_score": -0.126,
+      "stage": "evergreen",
+      "trend_multiplier": 1.0
+    },
+    "home_gym_workout": {
+      "niche": "fitness_nutrition",
+      "recent_60d_posts": 507,
+      "prior_120d_posts": 634,
+      "share_growth_ratio": 0.984,
+      "rel_views_ratio": 0.911,
+      "momentum_score": -0.047,
+      "stage": "evergreen",
+      "trend_multiplier": 1.0
+    },
+    "hostel_campus_life": {
+      "niche": "college_education",
+      "recent_60d_posts": 751,
+      "prior_120d_posts": 802,
+      "share_growth_ratio": 1.152,
+      "rel_views_ratio": 1.772,
+      "momentum_score": 0.314,
+      "stage": "emerging",
+      "trend_multiplier": 1.078
+    },
+    "study_productivity": {
+      "niche": "college_education",
+      "recent_60d_posts": 1219,
+      "prior_120d_posts": 1245,
+      "share_growth_ratio": 1.205,
+      "rel_views_ratio": 0.685,
+      "momentum_score": -0.04,
+      "stage": "evergreen",
+      "trend_multiplier": 1.0
+    },
+    "budget_laptops": {
+      "niche": "tech_gadgets",
+      "recent_60d_posts": 229,
+      "prior_120d_posts": 150,
+      "share_growth_ratio": 1.874,
+      "rel_views_ratio": 0.905,
+      "momentum_score": 0.337,
+      "stage": "emerging",
+      "trend_multiplier": 1.084
+    },
+    "smartphones_cameras": {
+      "niche": "tech_gadgets",
+      "recent_60d_posts": 1135,
+      "prior_120d_posts": 890,
+      "share_growth_ratio": 1.568,
+      "rel_views_ratio": 1.265,
+      "momentum_score": 0.364,
+      "stage": "emerging",
+      "trend_multiplier": 1.091
+    },
+    "student_gadgets_audio": {
+      "niche": "tech_gadgets",
+      "recent_60d_posts": 1008,
+      "prior_120d_posts": 918,
+      "share_growth_ratio": 1.351,
+      "rel_views_ratio": 1.398,
+      "momentum_score": 0.314,
+      "stage": "emerging",
+      "trend_multiplier": 1.079
+    },
+    "ai_tools_software": {
+      "niche": "tech_gadgets",
+      "recent_60d_posts": 644,
+      "prior_120d_posts": 682,
+      "share_growth_ratio": 1.162,
+      "rel_views_ratio": 1.974,
+      "momentum_score": 0.362,
+      "stage": "emerging",
+      "trend_multiplier": 1.09
+    },
+    "personal_finance_investing": {
+      "niche": "finance_student",
+      "recent_60d_posts": 402,
+      "prior_120d_posts": 503,
+      "share_growth_ratio": 0.984,
+      "rel_views_ratio": 2.407,
+      "momentum_score": 0.341,
+      "stage": "peaking",
+      "trend_multiplier": 1.051
+    },
+    "student_money_budget": {
+      "niche": "finance_student",
+      "recent_60d_posts": 848,
+      "prior_120d_posts": 1010,
+      "share_growth_ratio": 1.033,
+      "rel_views_ratio": 1.318,
+      "momentum_score": 0.13,
+      "stage": "peaking",
+      "trend_multiplier": 1.02
+    },
+    "indian_cooking_recipes": {
+      "niche": "cooking_food",
+      "recent_60d_posts": 1199,
+      "prior_120d_posts": 1494,
+      "share_growth_ratio": 0.987,
+      "rel_views_ratio": 1.225,
+      "momentum_score": 0.074,
+      "stage": "peaking",
+      "trend_multiplier": 1.02
+    },
+    "quick_street_food": {
+      "niche": "cooking_food",
+      "recent_60d_posts": 627,
+      "prior_120d_posts": 860,
+      "share_growth_ratio": 0.897,
+      "rel_views_ratio": 0.748,
+      "momentum_score": -0.181,
+      "stage": "fading",
+      "trend_multiplier": 0.94
+    },
+    "healthy_meal_prep": {
+      "niche": "cooking_food",
+      "recent_60d_posts": 270,
+      "prior_120d_posts": 373,
+      "share_growth_ratio": 0.891,
+      "rel_views_ratio": 0.915,
+      "momentum_score": -0.104,
+      "stage": "evergreen",
+      "trend_multiplier": 1.0
+    },
+    "exam_prep_careers": {
+      "niche": "college_education",
+      "recent_60d_posts": 846,
+      "prior_120d_posts": 997,
+      "share_growth_ratio": 1.044,
+      "rel_views_ratio": 1.297,
+      "momentum_score": 0.13,
+      "stage": "peaking",
+      "trend_multiplier": 1.02
+    },
+    "fashion_styling_haul": {
+      "niche": "fashion_lifestyle",
+      "recent_60d_posts": 1172,
+      "prior_120d_posts": 1124,
+      "share_growth_ratio": 1.283,
+      "rel_views_ratio": 1.021,
+      "momentum_score": 0.158,
+      "stage": "peaking",
+      "trend_multiplier": 1.024
+    },
+    "grooming_wardrobe_tips": {
+      "niche": "fashion_lifestyle",
+      "recent_60d_posts": 418,
+      "prior_120d_posts": 425,
+      "share_growth_ratio": 1.21,
+      "rel_views_ratio": 0.835,
+      "momentum_score": 0.042,
+      "stage": "peaking",
+      "trend_multiplier": 1.02
+    }
+  },
+  "niche_fallback": {
+    "college_education": 1.015,
+    "cooking_food": 0.995,
+    "fashion_lifestyle": 1.001,
+    "finance_student": 1.011,
+    "fitness_nutrition": 0.981,
+    "skincare_beauty": 0.968,
+    "tech_gadgets": 1.028
+  }
+}

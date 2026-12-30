@@ -1,0 +1,257 @@
+{
+  "blind_holdout_sha256_verified": "44b3e5580f4e1aa889af2e22e09774c1c7baf068e99d82ccdf64dbe6926c95cb",
+  "n_blind_holdout_posts": 12073,
+  "n_active_holdout_creators": 371,
+  "cqr_q_hat": 0.083451,
+  "raw_quantile_cov_pct": 74.25,
+  "width_high_vs_low_vol": [
+    20.66,
+    8.59
+  ],
+  "overall": {
+    "model": {
+      "n": 12073,
+      "log_mae": 0.8632,
+      "mdape_pct": 60.04,
+      "within_2x_pct": 53.42,
+      "coverage_80_pct": 77.57,
+      "median_hl_width": 13.21
+    },
+    "recent_average": {
+      "n": 12073,
+      "log_mae": 1.1717,
+      "mdape_pct": 93.02,
+      "within_2x_pct": 39.57,
+      "coverage_80_pct": null,
+      "median_hl_width": null
+    },
+    "recent_median": {
+      "n": 12073,
+      "log_mae": 0.9192,
+      "mdape_pct": 63.39,
+      "within_2x_pct": 51.03,
+      "coverage_80_pct": null,
+      "median_hl_width": null
+    }
+  },
+  "bootstrap_model_minus_recent_median": {
+    "log_mae": {
+      "n_creators_clustered": 371,
+      "n_boot": 10000,
+      "seed": 42,
+      "obs_diff_model_minus_other": -0.056,
+      "ci95_low": -0.0747,
+      "ci95_high": -0.0378,
+      "boot_model_better_pct": 100.0,
+      "excludes_zero": true
+    },
+    "within_2x_pp": {
+      "n_creators_clustered": 371,
+      "n_boot": 10000,
+      "seed": 42,
+      "obs_diff_model_minus_other": 2.3855,
+      "ci95_low": 1.294,
+      "ci95_high": 3.4499,
+      "boot_model_better_pct": 100.0,
+      "excludes_zero": true
+    }
+  },
+  "per_niche": {
+    "college_education": {
+      "n_posts": 1410,
+      "n_creators": 47,
+      "model": {
+        "n": 1410,
+        "log_mae": 0.8371,
+        "mdape_pct": 59.95,
+        "within_2x_pct": 54.82,
+        "coverage_80_pct": 76.24,
+        "median_hl_width": 12.34
+      },
+      "recent_average": {
+        "n": 1410,
+        "log_mae": 1.0925,
+        "mdape_pct": 90.61,
+        "within_2x_pct": 40.14,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      },
+      "recent_median": {
+        "n": 1410,
+        "log_mae": 0.8992,
+        "mdape_pct": 62.29,
+        "within_2x_pct": 51.91,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      }
+    },
+    "cooking_food": {
+      "n_posts": 1527,
+      "n_creators": 52,
+      "model": {
+        "n": 1527,
+        "log_mae": 0.9597,
+        "mdape_pct": 62.85,
+        "within_2x_pct": 50.23,
+        "coverage_80_pct": 76.36,
+        "median_hl_width": 16.38
+      },
+      "recent_average": {
+        "n": 1527,
+        "log_mae": 1.374,
+        "mdape_pct": 117.69,
+        "within_2x_pct": 34.51,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      },
+      "recent_median": {
+        "n": 1527,
+        "log_mae": 1.0665,
+        "mdape_pct": 70.25,
+        "within_2x_pct": 45.84,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      }
+    },
+    "fashion_lifestyle": {
+      "n_posts": 1822,
+      "n_creators": 57,
+      "model": {
+        "n": 1822,
+        "log_mae": 0.9071,
+        "mdape_pct": 57.91,
+        "within_2x_pct": 54.67,
+        "coverage_80_pct": 76.67,
+        "median_hl_width": 12.45
+      },
+      "recent_average": {
+        "n": 1822,
+        "log_mae": 1.1817,
+        "mdape_pct": 84.14,
+        "within_2x_pct": 43.52,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      },
+      "recent_median": {
+        "n": 1822,
+        "log_mae": 0.9258,
+        "mdape_pct": 60.27,
+        "within_2x_pct": 53.29,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      }
+    },
+    "finance_student": {
+      "n_posts": 1900,
+      "n_creators": 48,
+      "model": {
+        "n": 1900,
+        "log_mae": 0.825,
+        "mdape_pct": 58.81,
+        "within_2x_pct": 54.47,
+        "coverage_80_pct": 79.84,
+        "median_hl_width": 12.74
+      },
+      "recent_average": {
+        "n": 1900,
+        "log_mae": 1.1733,
+        "mdape_pct": 96.29,
+        "within_2x_pct": 38.47,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      },
+      "recent_median": {
+        "n": 1900,
+        "log_mae": 0.8709,
+        "mdape_pct": 61.72,
+        "within_2x_pct": 53.37,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      }
+    },
+    "fitness_nutrition": {
+      "n_posts": 1574,
+      "n_creators": 55,
+      "model": {
+        "n": 1574,
+        "log_mae": 0.8598,
+        "mdape_pct": 62.71,
+        "within_2x_pct": 52.54,
+        "coverage_80_pct": 76.49,
+        "median_hl_width": 12.49
+      },
+      "recent_average": {
+        "n": 1574,
+        "log_mae": 1.2006,
+        "mdape_pct": 99.33,
+        "within_2x_pct": 36.53,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      },
+      "recent_median": {
+        "n": 1574,
+        "log_mae": 0.9254,
+        "mdape_pct": 65.61,
+        "within_2x_pct": 49.36,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      }
+    },
+    "skincare_beauty": {
+      "n_posts": 1500,
+      "n_creators": 56,
+      "model": {
+        "n": 1500,
+        "log_mae": 0.8531,
+        "mdape_pct": 61.04,
+        "within_2x_pct": 53.8,
+        "coverage_80_pct": 76.2,
+        "median_hl_width": 11.98
+      },
+      "recent_average": {
+        "n": 1500,
+        "log_mae": 1.1709,
+        "mdape_pct": 98.33,
+        "within_2x_pct": 38.33,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      },
+      "recent_median": {
+        "n": 1500,
+        "log_mae": 0.9215,
+        "mdape_pct": 65.36,
+        "within_2x_pct": 50.93,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      }
+    },
+    "tech_gadgets": {
+      "n_posts": 2340,
+      "n_creators": 56,
+      "model": {
+        "n": 2340,
+        "log_mae": 0.8215,
+        "mdape_pct": 58.56,
+        "within_2x_pct": 53.16,
+        "coverage_80_pct": 79.62,
+        "median_hl_width": 14.13
+      },
+      "recent_average": {
+        "n": 2340,
+        "log_mae": 1.0593,
+        "mdape_pct": 83.69,
+        "within_2x_pct": 43.16,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      },
+      "recent_median": {
+        "n": 2340,
+        "log_mae": 0.8634,
+        "mdape_pct": 61.41,
+        "within_2x_pct": 51.41,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      }
+    }
+  }
+}

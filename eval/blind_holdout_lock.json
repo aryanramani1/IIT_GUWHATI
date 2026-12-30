@@ -1,0 +1,83 @@
+{
+  "lock_version": "v4_part1",
+  "snapshot_date": "2026-12-30",
+  "min_pre_cutoff_posts_required": 3,
+  "holdout_window_days": 56,
+  "calib_window_days": 45,
+  "cutoff_dates_utc": {
+    "data_min": "2013-12-24T12:56:12Z",
+    "train_end_exclusive": "2026-09-14T00:00:00Z",
+    "calib_start_inclusive": "2026-09-14T00:00:00Z",
+    "calib_end_exclusive": "2026-10-29T00:00:00Z",
+    "blind_holdout_start_inclusive": "2026-10-29T00:00:00Z",
+    "data_max": "2026-12-23T23:38:41Z"
+  },
+  "row_counts": {
+    "total_posts": 66920,
+    "train_posts": 44790,
+    "calib_posts": 10057,
+    "blind_holdout_posts": 12073
+  },
+  "creator_counts": {
+    "total_creators": 402,
+    "eligible_pre_cutoff_creators": 402,
+    "ineligible_pre_cutoff_creators": 0,
+    "active_holdout_creators_eligible": 371,
+    "silent_holdout_creators_eligible": 31
+  },
+  "niche_counts": {
+    "creators_by_niche": {
+      "college_education": 53,
+      "cooking_food": 58,
+      "fashion_lifestyle": 60,
+      "finance_student": 57,
+      "fitness_nutrition": 58,
+      "skincare_beauty": 58,
+      "tech_gadgets": 58
+    },
+    "posts_total_by_niche": {
+      "college_education": 8492,
+      "cooking_food": 9479,
+      "fashion_lifestyle": 9886,
+      "finance_student": 9115,
+      "fitness_nutrition": 10205,
+      "skincare_beauty": 9722,
+      "tech_gadgets": 10021
+    },
+    "posts_train_by_niche": {
+      "college_education": 5961,
+      "cooking_food": 6748,
+      "fashion_lifestyle": 6572,
+      "finance_student": 5848,
+      "fitness_nutrition": 7323,
+      "skincare_beauty": 6816,
+      "tech_gadgets": 5522
+    },
+    "posts_calib_by_niche": {
+      "college_education": 1121,
+      "cooking_food": 1204,
+      "fashion_lifestyle": 1492,
+      "finance_student": 1367,
+      "fitness_nutrition": 1308,
+      "skincare_beauty": 1406,
+      "tech_gadgets": 2159
+    },
+    "posts_holdout_by_niche": {
+      "college_education": 1410,
+      "cooking_food": 1527,
+      "fashion_lifestyle": 1822,
+      "finance_student": 1900,
+      "fitness_nutrition": 1574,
+      "skincare_beauty": 1500,
+      "tech_gadgets": 2340
+    }
+  },
+  "sha256_locks": {
+    "blind_holdout_post_ids_sha256": "44b3e5580f4e1aa889af2e22e09774c1c7baf068e99d82ccdf64dbe6926c95cb",
+    "blind_holdout_active_creator_ids_sha256": "151404bfcc0b03aa901e0517900cf5de68a45c6e6d95d1a3b09e81af2e2154ee",
+    "blind_holdout_eligible_creator_ids_sha256": "77f736de619c1817524002c11368b4c49ab6b92eacb27e180047c00bba54694d",
+    "calib_post_ids_sha256": "7d0e445d07890d364bdffacf9aec031f8d23016b0799cabb18eb810f64f0db36",
+    "train_post_ids_sha256": "4af654579298d62a63905d86645f89896bfc5544a1d486895c1e942f0df5888e"
+  },
+  "warning": "DO NOT inspect blind holdout metrics during model/feature/hyperparameter tuning."
+}

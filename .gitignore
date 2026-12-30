@@ -1,0 +1,24 @@
+# Secrets & environment variables
+.env
+.env.*
+
+# Private raw API cache (NEVER commit or expose)
+.private_raw_cache/
+
+# Python virtual environments & bytecode
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Node / Next.js build artifacts
+web-ui/node_modules/
+web-ui/.next/
+web-ui/tsconfig.tsbuildinfo
+node_modules/
+.next/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

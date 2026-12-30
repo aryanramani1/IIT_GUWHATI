@@ -1,0 +1,1313 @@
+{
+  "blind_holdout_sha256_verified": "44b3e5580f4e1aa889af2e22e09774c1c7baf068e99d82ccdf64dbe6926c95cb",
+  "zero_title_agents_summary": {
+    "trend_topics": 20,
+    "niches": 7,
+    "creators_audited": 402,
+    "clean_creators": 158,
+    "flagged_creators": 244,
+    "pilot_capped_creators": 85,
+    "raw_titles_read": 0
+  },
+  "auditor_stress_test": {
+    "seed": 42,
+    "clean_eligible_creators_base": 158,
+    "injected_fraud_creators": 32,
+    "injected_pct": 20.25,
+    "detection": {
+      "tp": 9,
+      "fp": 0,
+      "tn": 126,
+      "fn": 23,
+      "precision_pct": 100.0,
+      "recall_pct": 28.12,
+      "f1_pct": 43.9,
+      "injected_pilot_capped_pct": 0.0,
+      "per_attack_pattern": {
+        "view_spike_low_eng": {
+          "n_injected": 11,
+          "detected": 8,
+          "recall_pct": 72.73,
+          "pilot_capped_pct": 0.0,
+          "avg_trust_factor": 0.884
+        },
+        "bot_comment_distortion": {
+          "n_injected": 11,
+          "detected": 0,
+          "recall_pct": 0.0,
+          "pilot_capped_pct": 0.0,
+          "avg_trust_factor": 1.0
+        },
+        "stealth_gradual_inflation": {
+          "n_injected": 10,
+          "detected": 1,
+          "recall_pct": 10.0,
+          "pilot_capped_pct": 0.0,
+          "avg_trust_factor": 0.99
+        }
+      }
+    },
+    "portfolio_protection_21_runs": {
+      "budgets_inr": [
+        500000,
+        1000000,
+        2000000
+      ],
+      "n_runs": 21,
+      "avg_fraud_budget_pct": {
+        "greedy": 29.3,
+        "ml_milp_no_auditor": 29.94,
+        "full_with_auditor": 28.19
+      },
+      "fraud_budget_reduction_pp_vs_greedy": 1.11,
+      "fraud_budget_reduction_pp_vs_no_auditor": 1.75,
+      "total_true_organic_views": {
+        "greedy": 40465517,
+        "ml_milp_no_auditor": 40500606,
+        "full_with_auditor": 40478952
+      },
+      "organic_views_ratio_full_vs_greedy": 1.0,
+      "organic_views_ratio_full_vs_no_auditor": 0.999
+    },
+    "runs": [
+      {
+        "niche": "college_education",
+        "budget_inr": 500000,
+        "greedy": {
+          "spent_inr": 490000,
+          "fraud_spend_inr": 30000,
+          "fraud_budget_pct": 6.0,
+          "fraud_spend_share_pct": 6.12,
+          "true_organic_views": 1019767
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 490000,
+          "fraud_spend_inr": 30000,
+          "fraud_budget_pct": 6.0,
+          "fraud_spend_share_pct": 6.12,
+          "true_organic_views": 1019767
+        },
+        "full_with_auditor": {
+          "spent_inr": 490000,
+          "fraud_spend_inr": 30000,
+          "fraud_budget_pct": 6.0,
+          "fraud_spend_share_pct": 6.12,
+          "true_organic_views": 1019767
+        }
+      },
+      {
+        "niche": "college_education",
+        "budget_inr": 1000000,
+        "greedy": {
+          "spent_inr": 1000000,
+          "fraud_spend_inr": 200000,
+          "fraud_budget_pct": 20.0,
+          "fraud_spend_share_pct": 20.0,
+          "true_organic_views": 1580498
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 1000000,
+          "fraud_spend_inr": 440000,
+          "fraud_budget_pct": 44.0,
+          "fraud_spend_share_pct": 44.0,
+          "true_organic_views": 1488909
+        },
+        "full_with_auditor": {
+          "spent_inr": 995000,
+          "fraud_spend_inr": 115000,
+          "fraud_budget_pct": 11.5,
+          "fraud_spend_share_pct": 11.56,
+          "true_organic_views": 1510446
+        }
+      },
+      {
+        "niche": "college_education",
+        "budget_inr": 2000000,
+        "greedy": {
+          "spent_inr": 1990000,
+          "fraud_spend_inr": 440000,
+          "fraud_budget_pct": 22.0,
+          "fraud_spend_share_pct": 22.11,
+          "true_organic_views": 3617392
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 2000000,
+          "fraud_spend_inr": 440000,
+          "fraud_budget_pct": 22.0,
+          "fraud_spend_share_pct": 22.0,
+          "true_organic_views": 3578860
+        },
+        "full_with_auditor": {
+          "spent_inr": 2000000,
+          "fraud_spend_inr": 355000,
+          "fraud_budget_pct": 17.75,
+          "fraud_spend_share_pct": 17.75,
+          "true_organic_views": 3535669
+        }
+      },
+      {
+        "niche": "cooking_food",
+        "budget_inr": 500000,
+        "greedy": {
+          "spent_inr": 495000,
+          "fraud_spend_inr": 230000,
+          "fraud_budget_pct": 46.0,
+          "fraud_spend_share_pct": 46.46,
+          "true_organic_views": 597296
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 500000,
+          "fraud_spend_inr": 230000,
+          "fraud_budget_pct": 46.0,
+          "fraud_spend_share_pct": 46.0,
+          "true_organic_views": 461133
+        },
+        "full_with_auditor": {
+          "spent_inr": 500000,
+          "fraud_spend_inr": 230000,
+          "fraud_budget_pct": 46.0,
+          "fraud_spend_share_pct": 46.0,
+          "true_organic_views": 461133
+        }
+      },
+      {
+        "niche": "cooking_food",
+        "budget_inr": 1000000,
+        "greedy": {
+          "spent_inr": 1000000,
+          "fraud_spend_inr": 290000,
+          "fraud_budget_pct": 29.0,
+          "fraud_spend_share_pct": 29.0,
+          "true_organic_views": 926571
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 995000,
+          "fraud_spend_inr": 510000,
+          "fraud_budget_pct": 51.0,
+          "fraud_spend_share_pct": 51.26,
+          "true_organic_views": 683027
+        },
+        "full_with_auditor": {
+          "spent_inr": 995000,
+          "fraud_spend_inr": 510000,
+          "fraud_budget_pct": 51.0,
+          "fraud_spend_share_pct": 51.26,
+          "true_organic_views": 683027
+        }
+      },
+      {
+        "niche": "cooking_food",
+        "budget_inr": 2000000,
+        "greedy": {
+          "spent_inr": 1990000,
+          "fraud_spend_inr": 850000,
+          "fraud_budget_pct": 42.5,
+          "fraud_spend_share_pct": 42.71,
+          "true_organic_views": 1902206
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 2000000,
+          "fraud_spend_inr": 850000,
+          "fraud_budget_pct": 42.5,
+          "fraud_spend_share_pct": 42.5,
+          "true_organic_views": 1962431
+        },
+        "full_with_auditor": {
+          "spent_inr": 2000000,
+          "fraud_spend_inr": 850000,
+          "fraud_budget_pct": 42.5,
+          "fraud_spend_share_pct": 42.5,
+          "true_organic_views": 1962431
+        }
+      },
+      {
+        "niche": "fashion_lifestyle",
+        "budget_inr": 500000,
+        "greedy": {
+          "spent_inr": 500000,
+          "fraud_spend_inr": 150000,
+          "fraud_budget_pct": 30.0,
+          "fraud_spend_share_pct": 30.0,
+          "true_organic_views": 1072808
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 500000,
+          "fraud_spend_inr": 150000,
+          "fraud_budget_pct": 30.0,
+          "fraud_spend_share_pct": 30.0,
+          "true_organic_views": 1072808
+        },
+        "full_with_auditor": {
+          "spent_inr": 500000,
+          "fraud_spend_inr": 150000,
+          "fraud_budget_pct": 30.0,
+          "fraud_spend_share_pct": 30.0,
+          "true_organic_views": 1072808
+        }
+      },
+      {
+        "niche": "fashion_lifestyle",
+        "budget_inr": 1000000,
+        "greedy": {
+          "spent_inr": 1000000,
+          "fraud_spend_inr": 230000,
+          "fraud_budget_pct": 23.0,
+          "fraud_spend_share_pct": 23.0,
+          "true_organic_views": 1658196
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 1000000,
+          "fraud_spend_inr": 230000,
+          "fraud_budget_pct": 23.0,
+          "fraud_spend_share_pct": 23.0,
+          "true_organic_views": 1658196
+        },
+        "full_with_auditor": {
+          "spent_inr": 1000000,
+          "fraud_spend_inr": 230000,
+          "fraud_budget_pct": 23.0,
+          "fraud_spend_share_pct": 23.0,
+          "true_organic_views": 1658196
+        }
+      },
+      {
+        "niche": "fashion_lifestyle",
+        "budget_inr": 2000000,
+        "greedy": {
+          "spent_inr": 1985000,
+          "fraud_spend_inr": 410000,
+          "fraud_budget_pct": 20.5,
+          "fraud_spend_share_pct": 20.65,
+          "true_organic_views": 1992070
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 2000000,
+          "fraud_spend_inr": 360000,
+          "fraud_budget_pct": 18.0,
+          "fraud_spend_share_pct": 18.0,
+          "true_organic_views": 1996750
+        },
+        "full_with_auditor": {
+          "spent_inr": 2000000,
+          "fraud_spend_inr": 360000,
+          "fraud_budget_pct": 18.0,
+          "fraud_spend_share_pct": 18.0,
+          "true_organic_views": 1996750
+        }
+      },
+      {
+        "niche": "finance_student",
+        "budget_inr": 500000,
+        "greedy": {
+          "spent_inr": 490000,
+          "fraud_spend_inr": 50000,
+          "fraud_budget_pct": 10.0,
+          "fraud_spend_share_pct": 10.2,
+          "true_organic_views": 685472
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 490000,
+          "fraud_spend_inr": 50000,
+          "fraud_budget_pct": 10.0,
+          "fraud_spend_share_pct": 10.2,
+          "true_organic_views": 685472
+        },
+        "full_with_auditor": {
+          "spent_inr": 490000,
+          "fraud_spend_inr": 50000,
+          "fraud_budget_pct": 10.0,
+          "fraud_spend_share_pct": 10.2,
+          "true_organic_views": 685472
+        }
+      },
+      {
+        "niche": "finance_student",
+        "budget_inr": 1000000,
+        "greedy": {
+          "spent_inr": 1000000,
+          "fraud_spend_inr": 240000,
+          "fraud_budget_pct": 24.0,
+          "fraud_spend_share_pct": 24.0,
+          "true_organic_views": 1118896
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 1000000,
+          "fraud_spend_inr": 240000,
+          "fraud_budget_pct": 24.0,
+          "fraud_spend_share_pct": 24.0,
+          "true_organic_views": 1118896
+        },
+        "full_with_auditor": {
+          "spent_inr": 1000000,
+          "fraud_spend_inr": 240000,
+          "fraud_budget_pct": 24.0,
+          "fraud_spend_share_pct": 24.0,
+          "true_organic_views": 1118896
+        }
+      },
+      {
+        "niche": "finance_student",
+        "budget_inr": 2000000,
+        "greedy": {
+          "spent_inr": 1995000,
+          "fraud_spend_inr": 360000,
+          "fraud_budget_pct": 18.0,
+          "fraud_spend_share_pct": 18.05,
+          "true_organic_views": 1623168
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 2000000,
+          "fraud_spend_inr": 145000,
+          "fraud_budget_pct": 7.25,
+          "fraud_spend_share_pct": 7.25,
+          "true_organic_views": 1917318
+        },
+        "full_with_auditor": {
+          "spent_inr": 2000000,
+          "fraud_spend_inr": 145000,
+          "fraud_budget_pct": 7.25,
+          "fraud_spend_share_pct": 7.25,
+          "true_organic_views": 1917318
+        }
+      },
+      {
+        "niche": "fitness_nutrition",
+        "budget_inr": 500000,
+        "greedy": {
+          "spent_inr": 500000,
+          "fraud_spend_inr": 200000,
+          "fraud_budget_pct": 40.0,
+          "fraud_spend_share_pct": 40.0,
+          "true_organic_views": 867901
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 500000,
+          "fraud_spend_inr": 200000,
+          "fraud_budget_pct": 40.0,
+          "fraud_spend_share_pct": 40.0,
+          "true_organic_views": 867901
+        },
+        "full_with_auditor": {
+          "spent_inr": 500000,
+          "fraud_spend_inr": 200000,
+          "fraud_budget_pct": 40.0,
+          "fraud_spend_share_pct": 40.0,
+          "true_organic_views": 867901
+        }
+      },
+      {
+        "niche": "fitness_nutrition",
+        "budget_inr": 1000000,
+        "greedy": {
+          "spent_inr": 990000,
+          "fraud_spend_inr": 480000,
+          "fraud_budget_pct": 48.0,
+          "fraud_spend_share_pct": 48.48,
+          "true_organic_views": 2099636
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 990000,
+          "fraud_spend_inr": 480000,
+          "fraud_budget_pct": 48.0,
+          "fraud_spend_share_pct": 48.48,
+          "true_organic_views": 2099636
+        },
+        "full_with_auditor": {
+          "spent_inr": 990000,
+          "fraud_spend_inr": 480000,
+          "fraud_budget_pct": 48.0,
+          "fraud_spend_share_pct": 48.48,
+          "true_organic_views": 2099636
+        }
+      },
+      {
+        "niche": "fitness_nutrition",
+        "budget_inr": 2000000,
+        "greedy": {
+          "spent_inr": 2000000,
+          "fraud_spend_inr": 740000,
+          "fraud_budget_pct": 37.0,
+          "fraud_spend_share_pct": 37.0,
+          "true_organic_views": 3272606
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 2000000,
+          "fraud_spend_inr": 740000,
+          "fraud_budget_pct": 37.0,
+          "fraud_spend_share_pct": 37.0,
+          "true_organic_views": 3272606
+        },
+        "full_with_auditor": {
+          "spent_inr": 2000000,
+          "fraud_spend_inr": 740000,
+          "fraud_budget_pct": 37.0,
+          "fraud_spend_share_pct": 37.0,
+          "true_organic_views": 3272606
+        }
+      },
+      {
+        "niche": "skincare_beauty",
+        "budget_inr": 500000,
+        "greedy": {
+          "spent_inr": 490000,
+          "fraud_spend_inr": 240000,
+          "fraud_budget_pct": 48.0,
+          "fraud_spend_share_pct": 48.98,
+          "true_organic_views": 743285
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 500000,
+          "fraud_spend_inr": 240000,
+          "fraud_budget_pct": 48.0,
+          "fraud_spend_share_pct": 48.0,
+          "true_organic_views": 820070
+        },
+        "full_with_auditor": {
+          "spent_inr": 500000,
+          "fraud_spend_inr": 240000,
+          "fraud_budget_pct": 48.0,
+          "fraud_spend_share_pct": 48.0,
+          "true_organic_views": 820070
+        }
+      },
+      {
+        "niche": "skincare_beauty",
+        "budget_inr": 1000000,
+        "greedy": {
+          "spent_inr": 990000,
+          "fraud_spend_inr": 240000,
+          "fraud_budget_pct": 24.0,
+          "fraud_spend_share_pct": 24.24,
+          "true_organic_views": 4271823
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 990000,
+          "fraud_spend_inr": 240000,
+          "fraud_budget_pct": 24.0,
+          "fraud_spend_share_pct": 24.24,
+          "true_organic_views": 4279740
+        },
+        "full_with_auditor": {
+          "spent_inr": 990000,
+          "fraud_spend_inr": 240000,
+          "fraud_budget_pct": 24.0,
+          "fraud_spend_share_pct": 24.24,
+          "true_organic_views": 4279740
+        }
+      },
+      {
+        "niche": "skincare_beauty",
+        "budget_inr": 2000000,
+        "greedy": {
+          "spent_inr": 2000000,
+          "fraud_spend_inr": 240000,
+          "fraud_budget_pct": 12.0,
+          "fraud_spend_share_pct": 12.0,
+          "true_organic_views": 8315787
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 1990000,
+          "fraud_spend_inr": 240000,
+          "fraud_budget_pct": 12.0,
+          "fraud_spend_share_pct": 12.06,
+          "true_organic_views": 8321748
+        },
+        "full_with_auditor": {
+          "spent_inr": 1990000,
+          "fraud_spend_inr": 240000,
+          "fraud_budget_pct": 12.0,
+          "fraud_spend_share_pct": 12.06,
+          "true_organic_views": 8321748
+        }
+      },
+      {
+        "niche": "tech_gadgets",
+        "budget_inr": 500000,
+        "greedy": {
+          "spent_inr": 490000,
+          "fraud_spend_inr": 155000,
+          "fraud_budget_pct": 31.0,
+          "fraud_spend_share_pct": 31.63,
+          "true_organic_views": 245728
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 490000,
+          "fraud_spend_inr": 155000,
+          "fraud_budget_pct": 31.0,
+          "fraud_spend_share_pct": 31.63,
+          "true_organic_views": 245728
+        },
+        "full_with_auditor": {
+          "spent_inr": 490000,
+          "fraud_spend_inr": 155000,
+          "fraud_budget_pct": 31.0,
+          "fraud_spend_share_pct": 31.63,
+          "true_organic_views": 245728
+        }
+      },
+      {
+        "niche": "tech_gadgets",
+        "budget_inr": 1000000,
+        "greedy": {
+          "spent_inr": 1000000,
+          "fraud_spend_inr": 325000,
+          "fraud_budget_pct": 32.5,
+          "fraud_spend_share_pct": 32.5,
+          "true_organic_views": 998060
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 1000000,
+          "fraud_spend_inr": 325000,
+          "fraud_budget_pct": 32.5,
+          "fraud_spend_share_pct": 32.5,
+          "true_organic_views": 998060
+        },
+        "full_with_auditor": {
+          "spent_inr": 1000000,
+          "fraud_spend_inr": 325000,
+          "fraud_budget_pct": 32.5,
+          "fraud_spend_share_pct": 32.5,
+          "true_organic_views": 998060
+        }
+      },
+      {
+        "niche": "tech_gadgets",
+        "budget_inr": 2000000,
+        "greedy": {
+          "spent_inr": 2000000,
+          "fraud_spend_inr": 1035000,
+          "fraud_budget_pct": 51.75,
+          "fraud_spend_share_pct": 51.75,
+          "true_organic_views": 1856351
+        },
+        "ml_milp_no_auditor": {
+          "spent_inr": 2000000,
+          "fraud_spend_inr": 650000,
+          "fraud_budget_pct": 32.5,
+          "fraud_spend_share_pct": 32.5,
+          "true_organic_views": 1951550
+        },
+        "full_with_auditor": {
+          "spent_inr": 2000000,
+          "fraud_spend_inr": 650000,
+          "fraud_budget_pct": 32.5,
+          "fraud_spend_share_pct": 32.5,
+          "true_organic_views": 1951550
+        }
+      }
+    ],
+    "note": "No thresholds tuned. 'stealth_gradual_inflation' intentionally tests pod-like partial engagement mimicry."
+  },
+  "trend_scout_hit_rate": {
+    "n_topics_total": 20,
+    "group_counts": {
+      "Growing": 11,
+      "Stable": 5,
+      "Fading": 4
+    },
+    "directional_hit_rate": {
+      "growing_gt_niche_baseline_1x_pct": 36.36,
+      "growing_gt_fading_median_rel_pct": 100.0,
+      "growing_gt_fading_median_pre_to_hold_pct": 81.82,
+      "pairwise_growing_gt_fading": "42/44",
+      "pairwise_growing_gt_fading_pct": 95.45
+    },
+    "topic_level_growing_vs_fading_rel_vs_niche": {
+      "obs_median_a": 0.985,
+      "obs_median_b": 0.502,
+      "obs_median_ratio": 1.962,
+      "median_ratio_ci95": [
+        1.403,
+        3.411
+      ],
+      "obs_mean_a": 1.153,
+      "obs_mean_b": 0.503,
+      "obs_mean_ratio": 2.291,
+      "mean_ratio_ci95": [
+        1.644,
+        3.281
+      ],
+      "boot_growing_above_fading_pct": 99.98
+    },
+    "topic_level_growing_vs_fading_pre_to_hold": {
+      "obs_median_a": 1.023,
+      "obs_median_b": 0.817,
+      "obs_median_ratio": 1.252,
+      "median_ratio_ci95": [
+        0.927,
+        1.589
+      ],
+      "obs_mean_a": 1.031,
+      "obs_mean_b": 0.827,
+      "obs_mean_ratio": 1.246,
+      "mean_ratio_ci95": [
+        0.981,
+        1.612
+      ],
+      "boot_growing_above_fading_pct": 92.99
+    },
+    "post_level_exclusive_growing_vs_fading_rel": {
+      "n_growing_posts": 5349,
+      "n_fading_posts": 746,
+      "stats": {
+        "obs_median_a": 1.118,
+        "obs_median_b": 0.622,
+        "obs_median_ratio": 1.797,
+        "median_ratio_ci95": [
+          1.5,
+          2.179
+        ],
+        "obs_mean_a": 6.508,
+        "obs_mean_b": 3.843,
+        "obs_mean_ratio": 1.693,
+        "mean_ratio_ci95": [
+          1.272,
+          2.319
+        ],
+        "boot_growing_above_fading_pct": 100.0
+      }
+    },
+    "topics": [
+      {
+        "topic": "acne_actives_serums",
+        "niche": "skincare_beauty",
+        "pre_stage": "fading",
+        "group": "Fading",
+        "pre_momentum_score": -0.212,
+        "pre_multiplier": 0.94,
+        "pre_180d_posts": 523,
+        "holdout_posts": 209,
+        "holdout_median_views": 28849.0,
+        "holdout_rel_vs_niche": 0.499,
+        "pre_to_holdout_view_ratio": 1.022
+      },
+      {
+        "topic": "ai_tools_software",
+        "niche": "tech_gadgets",
+        "pre_stage": "emerging",
+        "group": "Growing",
+        "pre_momentum_score": 0.362,
+        "pre_multiplier": 1.09,
+        "pre_180d_posts": 1326,
+        "holdout_posts": 754,
+        "holdout_median_views": 23722.0,
+        "holdout_rel_vs_niche": 0.672,
+        "pre_to_holdout_view_ratio": 1.735
+      },
+      {
+        "topic": "budget_laptops",
+        "niche": "tech_gadgets",
+        "pre_stage": "emerging",
+        "group": "Growing",
+        "pre_momentum_score": 0.337,
+        "pre_multiplier": 1.084,
+        "pre_180d_posts": 379,
+        "holdout_posts": 206,
+        "holdout_median_views": 27713.0,
+        "holdout_rel_vs_niche": 0.785,
+        "pre_to_holdout_view_ratio": 0.842
+      },
+      {
+        "topic": "exam_prep_careers",
+        "niche": "college_education",
+        "pre_stage": "peaking",
+        "group": "Growing",
+        "pre_momentum_score": 0.13,
+        "pre_multiplier": 1.02,
+        "pre_180d_posts": 1843,
+        "holdout_posts": 930,
+        "holdout_median_views": 10073.0,
+        "holdout_rel_vs_niche": 0.61,
+        "pre_to_holdout_view_ratio": 1.076
+      },
+      {
+        "topic": "fashion_styling_haul",
+        "niche": "fashion_lifestyle",
+        "pre_stage": "peaking",
+        "group": "Growing",
+        "pre_momentum_score": 0.158,
+        "pre_multiplier": 1.024,
+        "pre_180d_posts": 2296,
+        "holdout_posts": 933,
+        "holdout_median_views": 34051.0,
+        "holdout_rel_vs_niche": 1.782,
+        "pre_to_holdout_view_ratio": 1.298
+      },
+      {
+        "topic": "fat_loss_diet",
+        "niche": "fitness_nutrition",
+        "pre_stage": "evergreen",
+        "group": "Stable",
+        "pre_momentum_score": -0.126,
+        "pre_multiplier": 1.0,
+        "pre_180d_posts": 1464,
+        "holdout_posts": 557,
+        "holdout_median_views": 24926.0,
+        "holdout_rel_vs_niche": 1.048,
+        "pre_to_holdout_view_ratio": 0.918
+      },
+      {
+        "topic": "glow_hair_routine",
+        "niche": "skincare_beauty",
+        "pre_stage": "fading",
+        "group": "Fading",
+        "pre_momentum_score": -0.194,
+        "pre_multiplier": 0.94,
+        "pre_180d_posts": 1705,
+        "holdout_posts": 680,
+        "holdout_median_views": 29227.5,
+        "holdout_rel_vs_niche": 0.505,
+        "pre_to_holdout_view_ratio": 0.949
+      },
+      {
+        "topic": "grooming_wardrobe_tips",
+        "niche": "fashion_lifestyle",
+        "pre_stage": "peaking",
+        "group": "Growing",
+        "pre_momentum_score": 0.042,
+        "pre_multiplier": 1.02,
+        "pre_180d_posts": 843,
+        "holdout_posts": 392,
+        "holdout_median_views": 17175.5,
+        "holdout_rel_vs_niche": 0.899,
+        "pre_to_holdout_view_ratio": 0.616
+      },
+      {
+        "topic": "healthy_meal_prep",
+        "niche": "cooking_food",
+        "pre_stage": "evergreen",
+        "group": "Stable",
+        "pre_momentum_score": -0.104,
+        "pre_multiplier": 1.0,
+        "pre_180d_posts": 643,
+        "holdout_posts": 253,
+        "holdout_median_views": 31174.0,
+        "holdout_rel_vs_niche": 0.837,
+        "pre_to_holdout_view_ratio": 0.819
+      },
+      {
+        "topic": "home_gym_workout",
+        "niche": "fitness_nutrition",
+        "pre_stage": "evergreen",
+        "group": "Stable",
+        "pre_momentum_score": -0.047,
+        "pre_multiplier": 1.0,
+        "pre_180d_posts": 1141,
+        "holdout_posts": 389,
+        "holdout_median_views": 18592.0,
+        "holdout_rel_vs_niche": 0.782,
+        "pre_to_holdout_view_ratio": 0.752
+      },
+      {
+        "topic": "hostel_campus_life",
+        "niche": "college_education",
+        "pre_stage": "emerging",
+        "group": "Growing",
+        "pre_momentum_score": 0.314,
+        "pre_multiplier": 1.078,
+        "pre_180d_posts": 1553,
+        "holdout_posts": 660,
+        "holdout_median_views": 15976.0,
+        "holdout_rel_vs_niche": 0.967,
+        "pre_to_holdout_view_ratio": 1.023
+      },
+      {
+        "topic": "indian_cooking_recipes",
+        "niche": "cooking_food",
+        "pre_stage": "peaking",
+        "group": "Growing",
+        "pre_momentum_score": 0.074,
+        "pre_multiplier": 1.02,
+        "pre_180d_posts": 2693,
+        "holdout_posts": 1257,
+        "holdout_median_views": 36718.0,
+        "holdout_rel_vs_niche": 0.985,
+        "pre_to_holdout_view_ratio": 0.914
+      },
+      {
+        "topic": "personal_finance_investing",
+        "niche": "finance_student",
+        "pre_stage": "peaking",
+        "group": "Growing",
+        "pre_momentum_score": 0.341,
+        "pre_multiplier": 1.051,
+        "pre_180d_posts": 905,
+        "holdout_posts": 414,
+        "holdout_median_views": 23137.0,
+        "holdout_rel_vs_niche": 1.397,
+        "pre_to_holdout_view_ratio": 1.036
+      },
+      {
+        "topic": "protein_supplements",
+        "niche": "fitness_nutrition",
+        "pre_stage": "evergreen",
+        "group": "Stable",
+        "pre_momentum_score": -0.101,
+        "pre_multiplier": 1.0,
+        "pre_180d_posts": 1508,
+        "holdout_posts": 547,
+        "holdout_median_views": 22460.0,
+        "holdout_rel_vs_niche": 0.944,
+        "pre_to_holdout_view_ratio": 0.73
+      },
+      {
+        "topic": "quick_street_food",
+        "niche": "cooking_food",
+        "pre_stage": "fading",
+        "group": "Fading",
+        "pre_momentum_score": -0.181,
+        "pre_multiplier": 0.94,
+        "pre_180d_posts": 1487,
+        "holdout_posts": 614,
+        "holdout_median_views": 25657.5,
+        "holdout_rel_vs_niche": 0.689,
+        "pre_to_holdout_view_ratio": 0.652
+      },
+      {
+        "topic": "smartphones_cameras",
+        "niche": "tech_gadgets",
+        "pre_stage": "emerging",
+        "group": "Growing",
+        "pre_momentum_score": 0.364,
+        "pre_multiplier": 1.091,
+        "pre_180d_posts": 2025,
+        "holdout_posts": 800,
+        "holdout_median_views": 69920.0,
+        "holdout_rel_vs_niche": 1.979,
+        "pre_to_holdout_view_ratio": 0.996
+      },
+      {
+        "topic": "student_gadgets_audio",
+        "niche": "tech_gadgets",
+        "pre_stage": "emerging",
+        "group": "Growing",
+        "pre_momentum_score": 0.314,
+        "pre_multiplier": 1.079,
+        "pre_180d_posts": 1926,
+        "holdout_posts": 791,
+        "holdout_median_views": 35057.0,
+        "holdout_rel_vs_niche": 0.992,
+        "pre_to_holdout_view_ratio": 1.037
+      },
+      {
+        "topic": "student_money_budget",
+        "niche": "finance_student",
+        "pre_stage": "peaking",
+        "group": "Growing",
+        "pre_momentum_score": 0.13,
+        "pre_multiplier": 1.02,
+        "pre_180d_posts": 1858,
+        "holdout_posts": 836,
+        "holdout_median_views": 26788.0,
+        "holdout_rel_vs_niche": 1.617,
+        "pre_to_holdout_view_ratio": 0.764
+      },
+      {
+        "topic": "study_productivity",
+        "niche": "college_education",
+        "pre_stage": "evergreen",
+        "group": "Stable",
+        "pre_momentum_score": -0.04,
+        "pre_multiplier": 1.0,
+        "pre_180d_posts": 2464,
+        "holdout_posts": 1282,
+        "holdout_median_views": 13569.0,
+        "holdout_rel_vs_niche": 0.822,
+        "pre_to_holdout_view_ratio": 0.846
+      },
+      {
+        "topic": "sunscreen_uv_care",
+        "niche": "skincare_beauty",
+        "pre_stage": "fading",
+        "group": "Fading",
+        "pre_momentum_score": -0.467,
+        "pre_multiplier": 0.883,
+        "pre_180d_posts": 230,
+        "holdout_posts": 48,
+        "holdout_median_views": 18528.5,
+        "holdout_rel_vs_niche": 0.32,
+        "pre_to_holdout_view_ratio": 0.685
+      }
+    ]
+  },
+  "portfolio_backtest_21_runs": {
+    "blind_holdout_sha256_verified": "44b3e5580f4e1aa889af2e22e09774c1c7baf068e99d82ccdf64dbe6926c95cb",
+    "pool_note": "Strict pre-cutoff pool (pre_cutoff_posts >= 3); silent holdout creators score 0 views; single-niche filtered calls with target_niche='all' (unmodified backend/optimizer.py).",
+    "config": {
+      "niches": 7,
+      "budgets_inr": [
+        600000,
+        1000000,
+        1500000
+      ],
+      "cap": 0.4,
+      "risk_aversion": 0.35,
+      "max_posts": 2,
+      "second_post_overlap_factor": 0.78,
+      "n_runs": 21
+    },
+    "summaries": {
+      "full_vs_most_followed": {
+        "n_runs": 21,
+        "wins": 21,
+        "ties": 0,
+        "losses": 0,
+        "wtl": "21 / 0 / 0",
+        "median_ratio": 4.024,
+        "median_ratio_ci95": [
+          2.133,
+          5.98
+        ],
+        "worst_min_ratio": 1.275,
+        "downside_p10_ratio": 1.566,
+        "best_max_ratio": 14.05,
+        "worst_case": "skincare_beauty / 1000000"
+      },
+      "full_vs_greedy": {
+        "n_runs": 21,
+        "wins": 17,
+        "ties": 0,
+        "losses": 4,
+        "wtl": "17 / 0 / 4",
+        "median_ratio": 1.059,
+        "median_ratio_ci95": [
+          1.023,
+          1.166
+        ],
+        "worst_min_ratio": 0.724,
+        "downside_p10_ratio": 0.977,
+        "best_max_ratio": 1.818,
+        "worst_case": "skincare_beauty / 1000000"
+      },
+      "full_vs_ml_milp_no23": {
+        "n_runs": 21,
+        "wins": 7,
+        "ties": 3,
+        "losses": 11,
+        "wtl": "7 / 3 / 11",
+        "median_ratio": 0.982,
+        "median_ratio_ci95": [
+          0.933,
+          1.021
+        ],
+        "worst_min_ratio": 0.858,
+        "downside_p10_ratio": 0.911,
+        "best_max_ratio": 1.405,
+        "worst_case": "fitness_nutrition / 600000"
+      },
+      "ml_milp_no23_vs_greedy": {
+        "n_runs": 21,
+        "wins": 17,
+        "ties": 0,
+        "losses": 4,
+        "wtl": "17 / 0 / 4",
+        "median_ratio": 1.096,
+        "median_ratio_ci95": [
+          1.052,
+          1.246
+        ],
+        "worst_min_ratio": 0.648,
+        "downside_p10_ratio": 0.879,
+        "best_max_ratio": 1.375,
+        "worst_case": "skincare_beauty / 1000000"
+      },
+      "greedy_vs_most_followed": {
+        "n_runs": 21,
+        "wins": 20,
+        "ties": 0,
+        "losses": 1,
+        "wtl": "20 / 0 / 1",
+        "median_ratio": 2.38,
+        "median_ratio_ci95": [
+          2.013,
+          5.128
+        ],
+        "worst_min_ratio": 0.866,
+        "downside_p10_ratio": 1.694,
+        "best_max_ratio": 10.838,
+        "worst_case": "finance_student / 1500000"
+      }
+    },
+    "runs": [
+      {
+        "niche": "college_education",
+        "budget_inr": 600000,
+        "full_views": 648507,
+        "ml_milp_no23_views": 676959,
+        "greedy_views": 667358,
+        "most_followed_views": 377172,
+        "ratio_full_vs_greedy": 0.972,
+        "ratio_full_vs_mf": 1.719,
+        "ratio_full_vs_no23": 0.958,
+        "full_picks": "C027:1|C013:1|C053:2|C039:2|C026:2",
+        "greedy_picks": "C013:1|C053:2|C016:2|C026:2|C039:2|C014:1|C029:2"
+      },
+      {
+        "niche": "college_education",
+        "budget_inr": 1000000,
+        "full_views": 1072698,
+        "ml_milp_no23_views": 1149696,
+        "greedy_views": 1093268,
+        "most_followed_views": 100878,
+        "ratio_full_vs_greedy": 0.981,
+        "ratio_full_vs_mf": 10.634,
+        "ratio_full_vs_no23": 0.933,
+        "full_picks": "C027:2|C013:2|C053:2|C039:2|C026:2|C046:1|C041:1",
+        "greedy_picks": "C013:2|C053:2|C016:2|C026:2|C039:2|C014:2|C029:2|C011:1|C003:2|C041:1"
+      },
+      {
+        "niche": "college_education",
+        "budget_inr": 1500000,
+        "full_views": 1400102,
+        "ml_milp_no23_views": 1512393,
+        "greedy_views": 1213604,
+        "most_followed_views": 118407,
+        "ratio_full_vs_greedy": 1.154,
+        "ratio_full_vs_mf": 11.824,
+        "ratio_full_vs_no23": 0.926,
+        "full_picks": "C027:2|C013:2|C046:2|C053:2|C037:1|C039:2|C047:1|C025:1|C026:2|C016:2|C022:1|C029:2|C041:2|C003:1",
+        "greedy_picks": "C013:2|C053:2|C016:2|C026:2|C039:2|C014:2|C029:2|C027:2|C011:2|C003:2|C010:1"
+      },
+      {
+        "niche": "cooking_food",
+        "budget_inr": 600000,
+        "full_views": 892201,
+        "ml_milp_no23_views": 979348,
+        "greedy_views": 842204,
+        "most_followed_views": 418360,
+        "ratio_full_vs_greedy": 1.059,
+        "ratio_full_vs_mf": 2.133,
+        "ratio_full_vs_no23": 0.911,
+        "full_picks": "C077:1|C082:1|C097:1|C104:2|C098:1|C057:1",
+        "greedy_picks": "C097:1|C084:2|C082:1|C098:2|C058:2"
+      },
+      {
+        "niche": "cooking_food",
+        "budget_inr": 1000000,
+        "full_views": 1402515,
+        "ml_milp_no23_views": 1547246,
+        "greedy_views": 1195352,
+        "most_followed_views": 133969,
+        "ratio_full_vs_greedy": 1.173,
+        "ratio_full_vs_mf": 10.469,
+        "ratio_full_vs_no23": 0.906,
+        "full_picks": "C105:1|C077:1|C082:1|C097:1|C056:1|C104:2|C063:1|C098:1|C057:1",
+        "greedy_picks": "C097:2|C084:2|C082:2|C109:1|C098:1"
+      },
+      {
+        "niche": "cooking_food",
+        "budget_inr": 1500000,
+        "full_views": 2203154,
+        "ml_milp_no23_views": 2256867,
+        "greedy_views": 2119724,
+        "most_followed_views": 247475,
+        "ratio_full_vs_greedy": 1.039,
+        "ratio_full_vs_mf": 8.903,
+        "ratio_full_vs_no23": 0.976,
+        "full_picks": "C105:2|C077:2|C082:1|C097:1|C056:1|C063:2|C104:2|C098:1",
+        "greedy_picks": "C097:2|C084:2|C082:2|C105:2|C098:2|C058:2"
+      },
+      {
+        "niche": "fashion_lifestyle",
+        "budget_inr": 600000,
+        "full_views": 920724,
+        "ml_milp_no23_views": 920724,
+        "greedy_views": 942020,
+        "most_followed_views": 213200,
+        "ratio_full_vs_greedy": 0.977,
+        "ratio_full_vs_mf": 4.319,
+        "ratio_full_vs_no23": 1.0,
+        "full_picks": "C160:1|C126:1|C158:2|C146:1|C127:1|C148:2|C113:2",
+        "greedy_picks": "C160:1|C169:2|C143:2|C148:2|C158:2|C120:2|C138:1"
+      },
+      {
+        "niche": "fashion_lifestyle",
+        "budget_inr": 1000000,
+        "full_views": 1484030,
+        "ml_milp_no23_views": 1600496,
+        "greedy_views": 1272476,
+        "most_followed_views": 248164,
+        "ratio_full_vs_greedy": 1.166,
+        "ratio_full_vs_mf": 5.98,
+        "ratio_full_vs_no23": 0.927,
+        "full_picks": "C160:2|C126:2|C146:2|C158:2|C127:1|C169:1|C148:2|C113:2",
+        "greedy_picks": "C160:2|C169:2|C143:2|C148:2|C158:2|C120:2|C125:2|C152:1|C163:1|C138:1"
+      },
+      {
+        "niche": "fashion_lifestyle",
+        "budget_inr": 1500000,
+        "full_views": 2280638,
+        "ml_milp_no23_views": 2070495,
+        "greedy_views": 2067865,
+        "most_followed_views": 868990,
+        "ratio_full_vs_greedy": 1.103,
+        "ratio_full_vs_mf": 2.624,
+        "ratio_full_vs_no23": 1.101,
+        "full_picks": "C160:2|C126:2|C146:2|C127:2|C169:2|C158:2|C141:1|C168:1|C148:2|C163:1|C140:1|C143:1|C113:2|C120:1|C138:1",
+        "greedy_picks": "C160:2|C169:2|C143:2|C148:2|C158:2|C120:2|C125:2|C152:2|C146:2|C163:2|C138:2|C141:1"
+      },
+      {
+        "niche": "finance_student",
+        "budget_inr": 600000,
+        "full_views": 482224,
+        "ml_milp_no23_views": 482224,
+        "greedy_views": 350614,
+        "most_followed_views": 34321,
+        "ratio_full_vs_greedy": 1.375,
+        "ratio_full_vs_mf": 14.05,
+        "ratio_full_vs_no23": 1.0,
+        "full_picks": "C176:1|C177:2|C184:1|C174:1|C199:2",
+        "greedy_picks": "C177:2|C199:2|C176:1|C223:2|C220:2"
+      },
+      {
+        "niche": "finance_student",
+        "budget_inr": 1000000,
+        "full_views": 818532,
+        "ml_milp_no23_views": 612353,
+        "greedy_views": 450222,
+        "most_followed_views": 203401,
+        "ratio_full_vs_greedy": 1.818,
+        "ratio_full_vs_mf": 4.024,
+        "ratio_full_vs_no23": 1.337,
+        "full_picks": "C176:1|C213:1|C184:2|C177:2|C174:2|C223:2|C199:1",
+        "greedy_picks": "C177:2|C199:2|C176:1|C213:2|C223:2|C220:2|C196:1"
+      },
+      {
+        "niche": "finance_student",
+        "budget_inr": 1500000,
+        "full_views": 818532,
+        "ml_milp_no23_views": 612353,
+        "greedy_views": 452670,
+        "most_followed_views": 522604,
+        "ratio_full_vs_greedy": 1.808,
+        "ratio_full_vs_mf": 1.566,
+        "ratio_full_vs_no23": 1.337,
+        "full_picks": "C214:1|C176:1|C213:1|C184:2|C177:2|C174:2|C223:2|C199:1",
+        "greedy_picks": "C177:2|C199:2|C176:2|C213:2|C223:2|C220:2|C202:1|C222:1"
+      },
+      {
+        "niche": "fitness_nutrition",
+        "budget_inr": 600000,
+        "full_views": 660317,
+        "ml_milp_no23_views": 769946,
+        "greedy_views": 624951,
+        "most_followed_views": 153045,
+        "ratio_full_vs_greedy": 1.057,
+        "ratio_full_vs_mf": 4.315,
+        "ratio_full_vs_no23": 0.858,
+        "full_picks": "C230:2|C276:1|C263:2|C238:1",
+        "greedy_picks": "C263:2|C271:2|C230:2|C267:1"
+      },
+      {
+        "niche": "fitness_nutrition",
+        "budget_inr": 1000000,
+        "full_views": 1490698,
+        "ml_milp_no23_views": 1598114,
+        "greedy_views": 1457520,
+        "most_followed_views": 661513,
+        "ratio_full_vs_greedy": 1.023,
+        "ratio_full_vs_mf": 2.253,
+        "ratio_full_vs_no23": 0.933,
+        "full_picks": "C278:1|C230:2|C276:1|C263:2|C282:1|C238:1|C250:1|C234:1|C267:1",
+        "greedy_picks": "C263:2|C278:1|C271:2|C230:2|C283:1|C243:1"
+      },
+      {
+        "niche": "fitness_nutrition",
+        "budget_inr": 1500000,
+        "full_views": 2505196,
+        "ml_milp_no23_views": 2454466,
+        "greedy_views": 2332860,
+        "most_followed_views": 249860,
+        "ratio_full_vs_greedy": 1.074,
+        "ratio_full_vs_mf": 10.026,
+        "ratio_full_vs_no23": 1.021,
+        "full_picks": "C278:2|C268:1|C230:2|C276:1|C263:2|C282:1|C238:1|C234:1|C267:1|C243:1",
+        "greedy_picks": "C263:2|C278:2|C271:2|C230:2|C233:2"
+      },
+      {
+        "niche": "skincare_beauty",
+        "budget_inr": 600000,
+        "full_views": 1884640,
+        "ml_milp_no23_views": 1884640,
+        "greedy_views": 1411295,
+        "most_followed_views": 731696,
+        "ratio_full_vs_greedy": 1.335,
+        "ratio_full_vs_mf": 2.576,
+        "ratio_full_vs_no23": 1.0,
+        "full_picks": "C297:1|C287:1|C326:1|C327:2",
+        "greedy_picks": "C287:1|C326:1|C300:1|C325:1|C327:1"
+      },
+      {
+        "niche": "skincare_beauty",
+        "budget_inr": 1000000,
+        "full_views": 4586726,
+        "ml_milp_no23_views": 4108384,
+        "greedy_views": 6335302,
+        "most_followed_views": 3596438,
+        "ratio_full_vs_greedy": 0.724,
+        "ratio_full_vs_mf": 1.275,
+        "ratio_full_vs_no23": 1.116,
+        "full_picks": "C287:2|C333:1|C297:1|C322:1|C327:1|C289:1",
+        "greedy_picks": "C340:1|C333:1|C287:1|C325:2"
+      },
+      {
+        "niche": "skincare_beauty",
+        "budget_inr": 1500000,
+        "full_views": 8147090,
+        "ml_milp_no23_views": 5798328,
+        "greedy_views": 8023609,
+        "most_followed_views": 3859748,
+        "ratio_full_vs_greedy": 1.015,
+        "ratio_full_vs_mf": 2.111,
+        "ratio_full_vs_no23": 1.405,
+        "full_picks": "C340:1|C287:2|C333:1|C297:1|C326:1|C327:2|C307:1",
+        "greedy_picks": "C340:1|C333:1|C287:2|C326:2|C325:1|C327:1"
+      },
+      {
+        "niche": "tech_gadgets",
+        "budget_inr": 600000,
+        "full_views": 470773,
+        "ml_milp_no23_views": 486190,
+        "greedy_views": 451358,
+        "most_followed_views": 266510,
+        "ratio_full_vs_greedy": 1.043,
+        "ratio_full_vs_mf": 1.766,
+        "ratio_full_vs_no23": 0.968,
+        "full_picks": "C400:1|C396:1|C389:2|C378:2|C360:2|C365:1",
+        "greedy_picks": "C400:1|C360:2|C392:2|C389:2|C396:1|C374:1"
+      },
+      {
+        "niche": "tech_gadgets",
+        "budget_inr": 1000000,
+        "full_views": 883154,
+        "ml_milp_no23_views": 899409,
+        "greedy_views": 745240,
+        "most_followed_views": 201491,
+        "ratio_full_vs_greedy": 1.185,
+        "ratio_full_vs_mf": 4.383,
+        "ratio_full_vs_no23": 0.982,
+        "full_picks": "C386:1|C400:1|C396:1|C402:1|C389:2|C360:2|C388:1|C365:1",
+        "greedy_picks": "C400:1|C360:2|C392:2|C386:1|C389:2|C396:1|C376:1"
+      },
+      {
+        "niche": "tech_gadgets",
+        "budget_inr": 1500000,
+        "full_views": 1733119,
+        "ml_milp_no23_views": 1511195,
+        "greedy_views": 1719240,
+        "most_followed_views": 1357096,
+        "ratio_full_vs_greedy": 1.008,
+        "ratio_full_vs_mf": 1.277,
+        "ratio_full_vs_no23": 1.147,
+        "full_picks": "C400:2|C350:1|C386:1|C396:1|C360:2|C389:1",
+        "greedy_picks": "C350:1|C400:2|C360:2|C392:2|C362:1|C389:1"
+      }
+    ]
+  },
+  "hygiene": {
+    "env_gitignored": true,
+    "env_untracked": true,
+    "private_raw_cache_gitignored": true,
+    "sir_public_policy": "UNTOUCHED (zero read/write executed against D:\\sir-public)"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "model_name": "gemini-3.5-flash-lite",
+  "run_date_utc": "2026-12-29T08:21:17Z",
+  "seed": 42,
+  "batch_size": 20,
+  "prompt_sha256": "d9f9bf0bec869ea1aa173f737c766f6732cd42f9a406eac7b6e79a5738b2ae82",
+  "posts_sha256": "e3a3be3b878e577eea49af6690fabc7a43c21d5804de311411b477d00ad6d86c",
+  "total_holdout_posts": 1084,
+  "attempted_posts": 1084,
+  "valid_posts": 1084,
+  "failed_posts": 0,
+  "failed_batches": 0,
+  "failure_reasons": {},
+  "leakage_check_passed": true,
+  "features_sent_count": 36,
+  "features_sent": [
+    "log_duration",
+    "is_short",
+    "is_sponsored_signal",
+    "title_len",
+    "has_question",
+    "has_number",
+    "tag_count",
+    "desc_len",
+    "has_links",
+    "publish_hour",
+    "publish_dayofweek",
+    "prior_post_count",
+    "same_type_prior_count",
+    "same_type_anchor_log",
+    "same_type_std_log",
+    "same_type_momentum",
+    "same_type_vs_overall_log",
+    "short_share_prior",
+    "dur_vs_same_type_med_log",
+    "overall_ewma_log",
+    "recent_std_log_views_10",
+    "mean_minus_med_log_10",
+    "creator_momentum",
+    "recent_like_rate_10",
+    "recent_comment_rate_10",
+    "recent_comm_to_like_10",
+    "format_prior_count",
+    "format_lift_prior",
+    "days_since_prev_post",
+    "cadence_ratio",
+    "posts_last_30d",
+    "sponsored_last_30d",
+    "sponsored_last_90d",
+    "sponsored_vs_organic_ratio",
+    "niche",
+    "content_format",
+    "approx_duration_sec (expm1)",
+    "approx_same_type_anchor_views (expm1)",
+    "approx_overall_ewma_views (expm1)"
+  ],
+  "metrics_same_posts": {
+    "model": {
+      "n": 1084,
+      "log_mae": 0.8141,
+      "mdape_pct": 59.36,
+      "within_2x_pct": 53.8,
+      "coverage_80_pct": 80.72,
+      "median_hl_width": 13.95
+    },
+    "recent_average": {
+      "n": 1084,
+      "log_mae": 1.0789,
+      "mdape_pct": 90.44,
+      "within_2x_pct": 43.5,
+      "coverage_80_pct": null,
+      "median_hl_width": null
+    },
+    "recent_median": {
+      "n": 1084,
+      "log_mae": 0.8576,
+      "mdape_pct": 63.22,
+      "within_2x_pct": 52.3,
+      "coverage_80_pct": null,
+      "median_hl_width": null
+    },
+    "gemini": {
+      "n": 1084,
+      "log_mae": 0.8546,
+      "mdape_pct": 63.31,
+      "within_2x_pct": 52.5,
+      "coverage_80_pct": 65.31,
+      "median_hl_width": 6.43
+    }
+  },
+  "reference_all_1084_holdout": {
+    "model": {
+      "n": 1084,
+      "log_mae": 0.8141,
+      "mdape_pct": 59.36,
+      "within_2x_pct": 53.8,
+      "coverage_80_pct": 80.72,
+      "median_hl_width": 13.95
+    },
+    "recent_average": {
+      "n": 1084,
+      "log_mae": 1.0789,
+      "mdape_pct": 90.44,
+      "within_2x_pct": 43.5,
+      "coverage_80_pct": null,
+      "median_hl_width": null
+    },
+    "recent_median": {
+      "n": 1084,
+      "log_mae": 0.8576,
+      "mdape_pct": 63.22,
+      "within_2x_pct": 52.3,
+      "coverage_80_pct": null,
+      "median_hl_width": null
+    }
+  }
+}

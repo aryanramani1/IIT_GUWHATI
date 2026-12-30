@@ -1,0 +1,589 @@
+{
+  "seed": 42,
+  "clean_eligible_creators_base": 158,
+  "injected_fraud_creators": 32,
+  "injected_pct": 20.25,
+  "detection": {
+    "tp": 9,
+    "fp": 0,
+    "tn": 126,
+    "fn": 23,
+    "precision_pct": 100.0,
+    "recall_pct": 28.12,
+    "f1_pct": 43.9,
+    "injected_pilot_capped_pct": 0.0,
+    "per_attack_pattern": {
+      "view_spike_low_eng": {
+        "n_injected": 11,
+        "detected": 8,
+        "recall_pct": 72.73,
+        "pilot_capped_pct": 0.0,
+        "avg_trust_factor": 0.884
+      },
+      "bot_comment_distortion": {
+        "n_injected": 11,
+        "detected": 0,
+        "recall_pct": 0.0,
+        "pilot_capped_pct": 0.0,
+        "avg_trust_factor": 1.0
+      },
+      "stealth_gradual_inflation": {
+        "n_injected": 10,
+        "detected": 1,
+        "recall_pct": 10.0,
+        "pilot_capped_pct": 0.0,
+        "avg_trust_factor": 0.99
+      }
+    }
+  },
+  "portfolio_protection_21_runs": {
+    "budgets_inr": [
+      500000,
+      1000000,
+      2000000
+    ],
+    "n_runs": 21,
+    "avg_fraud_budget_pct": {
+      "greedy": 29.3,
+      "ml_milp_no_auditor": 29.94,
+      "full_with_auditor": 28.19
+    },
+    "fraud_budget_reduction_pp_vs_greedy": 1.11,
+    "fraud_budget_reduction_pp_vs_no_auditor": 1.75,
+    "total_true_organic_views": {
+      "greedy": 40465517,
+      "ml_milp_no_auditor": 40500606,
+      "full_with_auditor": 40478952
+    },
+    "organic_views_ratio_full_vs_greedy": 1.0,
+    "organic_views_ratio_full_vs_no_auditor": 0.999
+  },
+  "runs": [
+    {
+      "niche": "college_education",
+      "budget_inr": 500000,
+      "greedy": {
+        "spent_inr": 490000,
+        "fraud_spend_inr": 30000,
+        "fraud_budget_pct": 6.0,
+        "fraud_spend_share_pct": 6.12,
+        "true_organic_views": 1019767
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 490000,
+        "fraud_spend_inr": 30000,
+        "fraud_budget_pct": 6.0,
+        "fraud_spend_share_pct": 6.12,
+        "true_organic_views": 1019767
+      },
+      "full_with_auditor": {
+        "spent_inr": 490000,
+        "fraud_spend_inr": 30000,
+        "fraud_budget_pct": 6.0,
+        "fraud_spend_share_pct": 6.12,
+        "true_organic_views": 1019767
+      }
+    },
+    {
+      "niche": "college_education",
+      "budget_inr": 1000000,
+      "greedy": {
+        "spent_inr": 1000000,
+        "fraud_spend_inr": 200000,
+        "fraud_budget_pct": 20.0,
+        "fraud_spend_share_pct": 20.0,
+        "true_organic_views": 1580498
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 1000000,
+        "fraud_spend_inr": 440000,
+        "fraud_budget_pct": 44.0,
+        "fraud_spend_share_pct": 44.0,
+        "true_organic_views": 1488909
+      },
+      "full_with_auditor": {
+        "spent_inr": 995000,
+        "fraud_spend_inr": 115000,
+        "fraud_budget_pct": 11.5,
+        "fraud_spend_share_pct": 11.56,
+        "true_organic_views": 1510446
+      }
+    },
+    {
+      "niche": "college_education",
+      "budget_inr": 2000000,
+      "greedy": {
+        "spent_inr": 1990000,
+        "fraud_spend_inr": 440000,
+        "fraud_budget_pct": 22.0,
+        "fraud_spend_share_pct": 22.11,
+        "true_organic_views": 3617392
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 2000000,
+        "fraud_spend_inr": 440000,
+        "fraud_budget_pct": 22.0,
+        "fraud_spend_share_pct": 22.0,
+        "true_organic_views": 3578860
+      },
+      "full_with_auditor": {
+        "spent_inr": 2000000,
+        "fraud_spend_inr": 355000,
+        "fraud_budget_pct": 17.75,
+        "fraud_spend_share_pct": 17.75,
+        "true_organic_views": 3535669
+      }
+    },
+    {
+      "niche": "cooking_food",
+      "budget_inr": 500000,
+      "greedy": {
+        "spent_inr": 495000,
+        "fraud_spend_inr": 230000,
+        "fraud_budget_pct": 46.0,
+        "fraud_spend_share_pct": 46.46,
+        "true_organic_views": 597296
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 500000,
+        "fraud_spend_inr": 230000,
+        "fraud_budget_pct": 46.0,
+        "fraud_spend_share_pct": 46.0,
+        "true_organic_views": 461133
+      },
+      "full_with_auditor": {
+        "spent_inr": 500000,
+        "fraud_spend_inr": 230000,
+        "fraud_budget_pct": 46.0,
+        "fraud_spend_share_pct": 46.0,
+        "true_organic_views": 461133
+      }
+    },
+    {
+      "niche": "cooking_food",
+      "budget_inr": 1000000,
+      "greedy": {
+        "spent_inr": 1000000,
+        "fraud_spend_inr": 290000,
+        "fraud_budget_pct": 29.0,
+        "fraud_spend_share_pct": 29.0,
+        "true_organic_views": 926571
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 995000,
+        "fraud_spend_inr": 510000,
+        "fraud_budget_pct": 51.0,
+        "fraud_spend_share_pct": 51.26,
+        "true_organic_views": 683027
+      },
+      "full_with_auditor": {
+        "spent_inr": 995000,
+        "fraud_spend_inr": 510000,
+        "fraud_budget_pct": 51.0,
+        "fraud_spend_share_pct": 51.26,
+        "true_organic_views": 683027
+      }
+    },
+    {
+      "niche": "cooking_food",
+      "budget_inr": 2000000,
+      "greedy": {
+        "spent_inr": 1990000,
+        "fraud_spend_inr": 850000,
+        "fraud_budget_pct": 42.5,
+        "fraud_spend_share_pct": 42.71,
+        "true_organic_views": 1902206
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 2000000,
+        "fraud_spend_inr": 850000,
+        "fraud_budget_pct": 42.5,
+        "fraud_spend_share_pct": 42.5,
+        "true_organic_views": 1962431
+      },
+      "full_with_auditor": {
+        "spent_inr": 2000000,
+        "fraud_spend_inr": 850000,
+        "fraud_budget_pct": 42.5,
+        "fraud_spend_share_pct": 42.5,
+        "true_organic_views": 1962431
+      }
+    },
+    {
+      "niche": "fashion_lifestyle",
+      "budget_inr": 500000,
+      "greedy": {
+        "spent_inr": 500000,
+        "fraud_spend_inr": 150000,
+        "fraud_budget_pct": 30.0,
+        "fraud_spend_share_pct": 30.0,
+        "true_organic_views": 1072808
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 500000,
+        "fraud_spend_inr": 150000,
+        "fraud_budget_pct": 30.0,
+        "fraud_spend_share_pct": 30.0,
+        "true_organic_views": 1072808
+      },
+      "full_with_auditor": {
+        "spent_inr": 500000,
+        "fraud_spend_inr": 150000,
+        "fraud_budget_pct": 30.0,
+        "fraud_spend_share_pct": 30.0,
+        "true_organic_views": 1072808
+      }
+    },
+    {
+      "niche": "fashion_lifestyle",
+      "budget_inr": 1000000,
+      "greedy": {
+        "spent_inr": 1000000,
+        "fraud_spend_inr": 230000,
+        "fraud_budget_pct": 23.0,
+        "fraud_spend_share_pct": 23.0,
+        "true_organic_views": 1658196
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 1000000,
+        "fraud_spend_inr": 230000,
+        "fraud_budget_pct": 23.0,
+        "fraud_spend_share_pct": 23.0,
+        "true_organic_views": 1658196
+      },
+      "full_with_auditor": {
+        "spent_inr": 1000000,
+        "fraud_spend_inr": 230000,
+        "fraud_budget_pct": 23.0,
+        "fraud_spend_share_pct": 23.0,
+        "true_organic_views": 1658196
+      }
+    },
+    {
+      "niche": "fashion_lifestyle",
+      "budget_inr": 2000000,
+      "greedy": {
+        "spent_inr": 1985000,
+        "fraud_spend_inr": 410000,
+        "fraud_budget_pct": 20.5,
+        "fraud_spend_share_pct": 20.65,
+        "true_organic_views": 1992070
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 2000000,
+        "fraud_spend_inr": 360000,
+        "fraud_budget_pct": 18.0,
+        "fraud_spend_share_pct": 18.0,
+        "true_organic_views": 1996750
+      },
+      "full_with_auditor": {
+        "spent_inr": 2000000,
+        "fraud_spend_inr": 360000,
+        "fraud_budget_pct": 18.0,
+        "fraud_spend_share_pct": 18.0,
+        "true_organic_views": 1996750
+      }
+    },
+    {
+      "niche": "finance_student",
+      "budget_inr": 500000,
+      "greedy": {
+        "spent_inr": 490000,
+        "fraud_spend_inr": 50000,
+        "fraud_budget_pct": 10.0,
+        "fraud_spend_share_pct": 10.2,
+        "true_organic_views": 685472
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 490000,
+        "fraud_spend_inr": 50000,
+        "fraud_budget_pct": 10.0,
+        "fraud_spend_share_pct": 10.2,
+        "true_organic_views": 685472
+      },
+      "full_with_auditor": {
+        "spent_inr": 490000,
+        "fraud_spend_inr": 50000,
+        "fraud_budget_pct": 10.0,
+        "fraud_spend_share_pct": 10.2,
+        "true_organic_views": 685472
+      }
+    },
+    {
+      "niche": "finance_student",
+      "budget_inr": 1000000,
+      "greedy": {
+        "spent_inr": 1000000,
+        "fraud_spend_inr": 240000,
+        "fraud_budget_pct": 24.0,
+        "fraud_spend_share_pct": 24.0,
+        "true_organic_views": 1118896
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 1000000,
+        "fraud_spend_inr": 240000,
+        "fraud_budget_pct": 24.0,
+        "fraud_spend_share_pct": 24.0,
+        "true_organic_views": 1118896
+      },
+      "full_with_auditor": {
+        "spent_inr": 1000000,
+        "fraud_spend_inr": 240000,
+        "fraud_budget_pct": 24.0,
+        "fraud_spend_share_pct": 24.0,
+        "true_organic_views": 1118896
+      }
+    },
+    {
+      "niche": "finance_student",
+      "budget_inr": 2000000,
+      "greedy": {
+        "spent_inr": 1995000,
+        "fraud_spend_inr": 360000,
+        "fraud_budget_pct": 18.0,
+        "fraud_spend_share_pct": 18.05,
+        "true_organic_views": 1623168
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 2000000,
+        "fraud_spend_inr": 145000,
+        "fraud_budget_pct": 7.25,
+        "fraud_spend_share_pct": 7.25,
+        "true_organic_views": 1917318
+      },
+      "full_with_auditor": {
+        "spent_inr": 2000000,
+        "fraud_spend_inr": 145000,
+        "fraud_budget_pct": 7.25,
+        "fraud_spend_share_pct": 7.25,
+        "true_organic_views": 1917318
+      }
+    },
+    {
+      "niche": "fitness_nutrition",
+      "budget_inr": 500000,
+      "greedy": {
+        "spent_inr": 500000,
+        "fraud_spend_inr": 200000,
+        "fraud_budget_pct": 40.0,
+        "fraud_spend_share_pct": 40.0,
+        "true_organic_views": 867901
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 500000,
+        "fraud_spend_inr": 200000,
+        "fraud_budget_pct": 40.0,
+        "fraud_spend_share_pct": 40.0,
+        "true_organic_views": 867901
+      },
+      "full_with_auditor": {
+        "spent_inr": 500000,
+        "fraud_spend_inr": 200000,
+        "fraud_budget_pct": 40.0,
+        "fraud_spend_share_pct": 40.0,
+        "true_organic_views": 867901
+      }
+    },
+    {
+      "niche": "fitness_nutrition",
+      "budget_inr": 1000000,
+      "greedy": {
+        "spent_inr": 990000,
+        "fraud_spend_inr": 480000,
+        "fraud_budget_pct": 48.0,
+        "fraud_spend_share_pct": 48.48,
+        "true_organic_views": 2099636
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 990000,
+        "fraud_spend_inr": 480000,
+        "fraud_budget_pct": 48.0,
+        "fraud_spend_share_pct": 48.48,
+        "true_organic_views": 2099636
+      },
+      "full_with_auditor": {
+        "spent_inr": 990000,
+        "fraud_spend_inr": 480000,
+        "fraud_budget_pct": 48.0,
+        "fraud_spend_share_pct": 48.48,
+        "true_organic_views": 2099636
+      }
+    },
+    {
+      "niche": "fitness_nutrition",
+      "budget_inr": 2000000,
+      "greedy": {
+        "spent_inr": 2000000,
+        "fraud_spend_inr": 740000,
+        "fraud_budget_pct": 37.0,
+        "fraud_spend_share_pct": 37.0,
+        "true_organic_views": 3272606
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 2000000,
+        "fraud_spend_inr": 740000,
+        "fraud_budget_pct": 37.0,
+        "fraud_spend_share_pct": 37.0,
+        "true_organic_views": 3272606
+      },
+      "full_with_auditor": {
+        "spent_inr": 2000000,
+        "fraud_spend_inr": 740000,
+        "fraud_budget_pct": 37.0,
+        "fraud_spend_share_pct": 37.0,
+        "true_organic_views": 3272606
+      }
+    },
+    {
+      "niche": "skincare_beauty",
+      "budget_inr": 500000,
+      "greedy": {
+        "spent_inr": 490000,
+        "fraud_spend_inr": 240000,
+        "fraud_budget_pct": 48.0,
+        "fraud_spend_share_pct": 48.98,
+        "true_organic_views": 743285
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 500000,
+        "fraud_spend_inr": 240000,
+        "fraud_budget_pct": 48.0,
+        "fraud_spend_share_pct": 48.0,
+        "true_organic_views": 820070
+      },
+      "full_with_auditor": {
+        "spent_inr": 500000,
+        "fraud_spend_inr": 240000,
+        "fraud_budget_pct": 48.0,
+        "fraud_spend_share_pct": 48.0,
+        "true_organic_views": 820070
+      }
+    },
+    {
+      "niche": "skincare_beauty",
+      "budget_inr": 1000000,
+      "greedy": {
+        "spent_inr": 990000,
+        "fraud_spend_inr": 240000,
+        "fraud_budget_pct": 24.0,
+        "fraud_spend_share_pct": 24.24,
+        "true_organic_views": 4271823
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 990000,
+        "fraud_spend_inr": 240000,
+        "fraud_budget_pct": 24.0,
+        "fraud_spend_share_pct": 24.24,
+        "true_organic_views": 4279740
+      },
+      "full_with_auditor": {
+        "spent_inr": 990000,
+        "fraud_spend_inr": 240000,
+        "fraud_budget_pct": 24.0,
+        "fraud_spend_share_pct": 24.24,
+        "true_organic_views": 4279740
+      }
+    },
+    {
+      "niche": "skincare_beauty",
+      "budget_inr": 2000000,
+      "greedy": {
+        "spent_inr": 2000000,
+        "fraud_spend_inr": 240000,
+        "fraud_budget_pct": 12.0,
+        "fraud_spend_share_pct": 12.0,
+        "true_organic_views": 8315787
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 1990000,
+        "fraud_spend_inr": 240000,
+        "fraud_budget_pct": 12.0,
+        "fraud_spend_share_pct": 12.06,
+        "true_organic_views": 8321748
+      },
+      "full_with_auditor": {
+        "spent_inr": 1990000,
+        "fraud_spend_inr": 240000,
+        "fraud_budget_pct": 12.0,
+        "fraud_spend_share_pct": 12.06,
+        "true_organic_views": 8321748
+      }
+    },
+    {
+      "niche": "tech_gadgets",
+      "budget_inr": 500000,
+      "greedy": {
+        "spent_inr": 490000,
+        "fraud_spend_inr": 155000,
+        "fraud_budget_pct": 31.0,
+        "fraud_spend_share_pct": 31.63,
+        "true_organic_views": 245728
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 490000,
+        "fraud_spend_inr": 155000,
+        "fraud_budget_pct": 31.0,
+        "fraud_spend_share_pct": 31.63,
+        "true_organic_views": 245728
+      },
+      "full_with_auditor": {
+        "spent_inr": 490000,
+        "fraud_spend_inr": 155000,
+        "fraud_budget_pct": 31.0,
+        "fraud_spend_share_pct": 31.63,
+        "true_organic_views": 245728
+      }
+    },
+    {
+      "niche": "tech_gadgets",
+      "budget_inr": 1000000,
+      "greedy": {
+        "spent_inr": 1000000,
+        "fraud_spend_inr": 325000,
+        "fraud_budget_pct": 32.5,
+        "fraud_spend_share_pct": 32.5,
+        "true_organic_views": 998060
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 1000000,
+        "fraud_spend_inr": 325000,
+        "fraud_budget_pct": 32.5,
+        "fraud_spend_share_pct": 32.5,
+        "true_organic_views": 998060
+      },
+      "full_with_auditor": {
+        "spent_inr": 1000000,
+        "fraud_spend_inr": 325000,
+        "fraud_budget_pct": 32.5,
+        "fraud_spend_share_pct": 32.5,
+        "true_organic_views": 998060
+      }
+    },
+    {
+      "niche": "tech_gadgets",
+      "budget_inr": 2000000,
+      "greedy": {
+        "spent_inr": 2000000,
+        "fraud_spend_inr": 1035000,
+        "fraud_budget_pct": 51.75,
+        "fraud_spend_share_pct": 51.75,
+        "true_organic_views": 1856351
+      },
+      "ml_milp_no_auditor": {
+        "spent_inr": 2000000,
+        "fraud_spend_inr": 650000,
+        "fraud_budget_pct": 32.5,
+        "fraud_spend_share_pct": 32.5,
+        "true_organic_views": 1951550
+      },
+      "full_with_auditor": {
+        "spent_inr": 2000000,
+        "fraud_spend_inr": 650000,
+        "fraud_budget_pct": 32.5,
+        "fraud_spend_share_pct": 32.5,
+        "true_organic_views": 1951550
+      }
+    }
+  ],
+  "note": "No thresholds tuned. 'stealth_gradual_inflation' intentionally tests pod-like partial engagement mimicry."
+}

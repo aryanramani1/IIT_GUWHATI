@@ -1,0 +1,21 @@
+{
+  "lock_sha256_verified": "44b3e5580f4e1aa889af2e22e09774c1c7baf068e99d82ccdf64dbe6926c95cb",
+  "calib_start_inclusive": "2026-09-14T00:00:00Z",
+  "blind_holdout_start_inclusive": "2026-10-29T00:00:00Z",
+  "raw_row_counts": {
+    "total_posts": 66920,
+    "train_posts": 44790,
+    "calib_posts": 10057,
+    "blind_holdout_posts": 12073
+  },
+  "feature_ready_row_counts": {
+    "train": 43636,
+    "test": 12073,
+    "calib": 10005
+  },
+  "feature_ready_total": 65714,
+  "dropped_first_3_prior_posts_per_creator": 1206,
+  "leakage_unit_test_passed": true,
+  "subscriber_count_in_ml_features": false,
+  "zero_nans": true
+}

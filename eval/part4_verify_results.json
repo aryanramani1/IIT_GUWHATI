@@ -1,0 +1,333 @@
+{
+  "note": "Uses live uvicorn + requests because httpx/httpx2 are not installed in D:\\spend-it-right\\venv.",
+  "numeric_verifier_unit_test": {
+    "pass": true,
+    "positive": {
+      "text": "Booked 2 posts for \u20b93,00,000 from your \u20b910L budget; expected 450K views (total plan 1.25M views).",
+      "verified": true,
+      "llm_invented_numbers": 0,
+      "checked_tokens": 5,
+      "unverified_tokens": [],
+      "blocked": false
+    },
+    "negative": {
+      "text": "Deterministic fallback: explanation blocked because unverified numbers were detected.",
+      "verified": false,
+      "llm_invented_numbers": 4,
+      "checked_tokens": 4,
+      "unverified_tokens": [
+        "9,876,543",
+        "+47.3%",
+        "7.8x",
+        "\u20b92,50,000"
+      ],
+      "blocked": true
+    }
+  },
+  "rule_fallback_mode": {
+    "mode": "rule_fallback",
+    "checks": {
+      "health": {
+        "pass": true,
+        "data": {
+          "status": "ok",
+          "version": "v4",
+          "creators": 402,
+          "niches": 7
+        }
+      },
+      "bootstrap": {
+        "pass": true,
+        "total_creators": 402,
+        "niche_count": 7,
+        "topics": 20
+      },
+      "guided_demo_5_steps": {
+        "pass": true,
+        "step1_picks": 7,
+        "step1_top_excluded": "C302",
+        "step1_nv": {
+          "verified": true,
+          "llm_invented_numbers": 0,
+          "checked_tokens": 42,
+          "blocked_texts": 0,
+          "unverified_tokens": []
+        },
+        "step2_action": "counterfactual",
+        "step2_nv": {
+          "verified": true,
+          "llm_invented_numbers": 0,
+          "checked_tokens": 10,
+          "blocked_texts": 0,
+          "unverified_tokens": []
+        },
+        "step3_budget": 600000,
+        "step3_diff_keys": [
+          "added",
+          "avg_trust_after",
+          "avg_trust_before",
+          "budget_after",
+          "budget_before",
+          "creators_after",
+          "creators_before",
+          "downside_floor_delta_pct",
+          "dropped",
+          "low80_after",
+          "low80_before",
+          "note",
+          "reach_retained_pct",
+          "trust_delta",
+          "views_after",
+          "views_before"
+        ],
+        "step3_nv": {
+          "verified": true,
+          "llm_invented_numbers": 0,
+          "checked_tokens": 44,
+          "blocked_texts": 0,
+          "unverified_tokens": []
+        },
+        "step4_has_override_audit": true,
+        "step5_window": "2026-10-29 to 2026-12-23 (v4 Blind Holdout, 56 days)",
+        "step5_actual_views": 784852,
+        "step5_vs_mf": 11.04
+      },
+      "hinglish_and_niche_queries": {
+        "pass": true,
+        "cases": [
+          {
+            "message": "budget 6 lakh kar do",
+            "expected_action": "set_budget",
+            "parsed_intent": {
+              "action": "set_budget",
+              "budget_inr": 600000
+            },
+            "source": "rules_fallback",
+            "model": "gemini-3.5-flash-lite",
+            "fallback_used": true,
+            "nv_verified": true,
+            "pass": true
+          },
+          {
+            "message": "C302 ko kyun nahi liya",
+            "expected_action": "counterfactual",
+            "parsed_intent": {
+              "action": "counterfactual",
+              "creator_id": "C302"
+            },
+            "source": "rules_fallback",
+            "model": "gemini-3.5-flash-lite",
+            "fallback_used": true,
+            "nv_verified": true,
+            "pass": true
+          },
+          {
+            "message": "risky creators hata do",
+            "expected_action": "set_min_trust",
+            "parsed_intent": {
+              "action": "set_min_trust",
+              "min_trust": 0.9
+            },
+            "source": "rules_fallback",
+            "model": "gemini-3.5-flash-lite",
+            "fallback_used": true,
+            "nv_verified": true,
+            "pass": true
+          },
+          {
+            "message": "only cooking creators",
+            "expected_action": "set_niche",
+            "parsed_intent": {
+              "action": "set_niche",
+              "target_niche": "cooking_food"
+            },
+            "source": "rules_fallback",
+            "model": "gemini-3.5-flash-lite",
+            "fallback_used": true,
+            "nv_verified": true,
+            "pass": true
+          },
+          {
+            "message": "sirf cooking creators chahiye",
+            "expected_action": "set_niche",
+            "parsed_intent": {
+              "action": "set_niche",
+              "target_niche": "cooking_food"
+            },
+            "source": "rules_fallback",
+            "model": "gemini-3.5-flash-lite",
+            "fallback_used": true,
+            "nv_verified": true,
+            "pass": true
+          },
+          {
+            "message": "only gaming creators",
+            "expected_action": "unsupported_niche",
+            "parsed_intent": {
+              "action": "unsupported_niche",
+              "unsupported_niche": "gaming"
+            },
+            "source": "rules_fallback",
+            "model": "gemini-3.5-flash-lite",
+            "fallback_used": true,
+            "nv_verified": true,
+            "pass": true
+          }
+        ]
+      }
+    }
+  },
+  "normal_mode": {
+    "mode": "normal",
+    "checks": {
+      "health": {
+        "pass": true,
+        "data": {
+          "status": "ok",
+          "version": "v4",
+          "creators": 402,
+          "niches": 7
+        }
+      },
+      "bootstrap": {
+        "pass": true,
+        "total_creators": 402,
+        "niche_count": 7,
+        "topics": 20
+      },
+      "guided_demo_5_steps": {
+        "pass": true,
+        "step1_picks": 7,
+        "step1_top_excluded": "C302",
+        "step1_nv": {
+          "verified": true,
+          "llm_invented_numbers": 0,
+          "checked_tokens": 42,
+          "blocked_texts": 0,
+          "unverified_tokens": []
+        },
+        "step2_action": "counterfactual",
+        "step2_nv": {
+          "verified": true,
+          "llm_invented_numbers": 0,
+          "checked_tokens": 10,
+          "blocked_texts": 0,
+          "unverified_tokens": []
+        },
+        "step3_budget": 600000,
+        "step3_diff_keys": [
+          "added",
+          "avg_trust_after",
+          "avg_trust_before",
+          "budget_after",
+          "budget_before",
+          "creators_after",
+          "creators_before",
+          "downside_floor_delta_pct",
+          "dropped",
+          "low80_after",
+          "low80_before",
+          "note",
+          "reach_retained_pct",
+          "trust_delta",
+          "views_after",
+          "views_before"
+        ],
+        "step3_nv": {
+          "verified": true,
+          "llm_invented_numbers": 0,
+          "checked_tokens": 44,
+          "blocked_texts": 0,
+          "unverified_tokens": []
+        },
+        "step4_has_override_audit": true,
+        "step5_window": "2026-10-29 to 2026-12-23 (v4 Blind Holdout, 56 days)",
+        "step5_actual_views": 784852,
+        "step5_vs_mf": 11.04
+      },
+      "hinglish_and_niche_queries": {
+        "pass": true,
+        "cases": [
+          {
+            "message": "budget 6 lakh kar do",
+            "expected_action": "set_budget",
+            "parsed_intent": {
+              "action": "set_budget",
+              "budget_inr": 600000
+            },
+            "source": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "fallback_used": false,
+            "nv_verified": true,
+            "pass": true
+          },
+          {
+            "message": "C302 ko kyun nahi liya",
+            "expected_action": "counterfactual",
+            "parsed_intent": {
+              "action": "counterfactual",
+              "creator_id": "C302"
+            },
+            "source": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "fallback_used": false,
+            "nv_verified": true,
+            "pass": true
+          },
+          {
+            "message": "risky creators hata do",
+            "expected_action": "set_min_trust",
+            "parsed_intent": {
+              "action": "set_min_trust",
+              "min_trust": 0.9
+            },
+            "source": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "fallback_used": false,
+            "nv_verified": true,
+            "pass": true
+          },
+          {
+            "message": "only cooking creators",
+            "expected_action": "set_niche",
+            "parsed_intent": {
+              "action": "set_niche",
+              "target_niche": "cooking_food"
+            },
+            "source": "rules_fallback",
+            "model": "gemini-3.5-flash-lite",
+            "fallback_used": true,
+            "nv_verified": true,
+            "pass": true
+          },
+          {
+            "message": "sirf cooking creators chahiye",
+            "expected_action": "set_niche",
+            "parsed_intent": {
+              "action": "set_niche",
+              "target_niche": "cooking_food"
+            },
+            "source": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "fallback_used": false,
+            "nv_verified": true,
+            "pass": true
+          },
+          {
+            "message": "only gaming creators",
+            "expected_action": "unsupported_niche",
+            "parsed_intent": {
+              "action": "unsupported_niche",
+              "unsupported_niche": "gaming"
+            },
+            "source": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "fallback_used": false,
+            "nv_verified": true,
+            "pass": true
+          }
+        ]
+      }
+    }
+  }
+}

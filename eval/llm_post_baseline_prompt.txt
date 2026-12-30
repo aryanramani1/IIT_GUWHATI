@@ -1,0 +1,40 @@
+You are forecasting YouTube video view counts using ONLY pre-publish historical statistics.
+Predict each numbered item independently from its own JSON feature object.
+Do NOT assume items belong to the same creator. Do NOT output prose or explanations.
+
+Feature definitions (exact model inputs; all history features are computed strictly from posts published BEFORE this post):
+- niche: creator category (skincare_beauty, fitness_wellness, college_lifestyle, tech_gadgets)
+- content_format: detected video format label
+- is_short: 1 if YouTube Short, 0 otherwise
+- log_duration: ln(1 + duration_sec); approx_duration_sec is the exact 1-to-1 inverse exp(x)-1
+- is_sponsored_signal: 1 if pre-publish title/description signals sponsorship, 0 otherwise
+- title_len, has_question, has_number, tag_count, desc_len, has_links: pre-publish metadata features
+- publish_hour, publish_dayofweek: UTC publish hour (0-23) and day (0=Mon..6=Sun)
+- prior_post_count: number of earlier posts by this creator
+- same_type_prior_count: number of earlier posts of the same type (Short vs long-form)
+- same_type_anchor_log: ln(1 + anchor_views) for same-type prior posts; approx_same_type_anchor_views is exp(x)-1
+- same_type_std_log: historical log-view volatility (std dev of ln(1+views)) for same-type prior posts
+- same_type_momentum: recent vs older same-type log-view trend
+- same_type_vs_overall_log: same-type log-view anchor minus overall creator log-view baseline
+- short_share_prior: fraction of earlier posts that were Shorts
+- dur_vs_same_type_med_log: log duration difference vs creator's median same-type duration
+- overall_ewma_log: creator's exponentially weighted log(1+views) average; approx_overall_ewma_views is exp(x)-1
+- recent_std_log_views_10: log-view volatility over last 10 posts
+- mean_minus_med_log_10: ln(1+mean_10) minus ln(1+median_10) over last 10 posts (right-skew signal)
+- creator_momentum: recent vs older overall log-view trend
+- recent_like_rate_10, recent_comment_rate_10, recent_comm_to_like_10: prior engagement rates
+- format_prior_count, format_lift_prior: prior count and log-view lift for this content_format
+- days_since_prev_post, cadence_ratio, posts_last_30d: posting cadence features
+- sponsored_last_30d, sponsored_last_90d, sponsored_vs_organic_ratio: prior sponsorship frequency/ratio
+
+For EACH item, return:
+- idx: exact integer item index from input
+- pred_views: non-negative integer point forecast (median expected views)
+- low80: non-negative integer lower bound of an 80% prediction interval (10th percentile)
+- high80: non-negative integer upper bound of an 80% prediction interval (90th percentile), with low80 <= pred_views <= high80
+
+Return STRICT JSON ONLY as an object with key "predictions" containing an array with exactly one object per input item:
+{"predictions": [{"idx": 1, "pred_views": 0, "low80": 0, "high80": 0}]}
+
+Items:
+__ITEMS_JSON__

@@ -1,0 +1,75 @@
+{
+  "source_csv": "eval/llm_post_baseline_predictions.csv",
+  "n_posts": 1084,
+  "n_creators_clustered": 51,
+  "n_bootstrap_draws": 10000,
+  "seed": 42,
+  "alpha": 0.2,
+  "gemini_batch_note": "Gemini saw 20 posts per API call (shuffled with seed 42; last batch had 4 posts).",
+  "observed_levels": {
+    "model": {
+      "log_mae": 0.8141,
+      "within_2x_pct": 53.78,
+      "interval_score_80_log1p": 3.9277,
+      "interval_score_80_raw_views": 988311.4
+    },
+    "gemini": {
+      "log_mae": 0.8546,
+      "within_2x_pct": 52.49,
+      "interval_score_80_log1p": 4.2521,
+      "interval_score_80_raw_views": 925069.8
+    },
+    "recent_median": {
+      "log_mae": 0.8576,
+      "within_2x_pct": 52.31,
+      "interval_score_80_log1p": null,
+      "interval_score_80_raw_views": null
+    }
+  },
+  "paired_model_minus_gemini": {
+    "log_mae": {
+      "obs_diff_model_minus_other": -0.0404,
+      "ci95_low": -0.0558,
+      "ci95_high": -0.0262,
+      "boot_model_better_pct": 100.0,
+      "excludes_zero": true
+    },
+    "within_2x_pp": {
+      "obs_diff_model_minus_other": 1.2915,
+      "ci95_low": -0.9193,
+      "ci95_high": 3.5226,
+      "boot_model_better_pct": 86.44,
+      "excludes_zero": false
+    },
+    "interval_score_80_log1p": {
+      "obs_diff_model_minus_other": -0.3244,
+      "ci95_low": -0.4672,
+      "ci95_high": -0.1765,
+      "boot_model_better_pct": 100.0,
+      "excludes_zero": true
+    },
+    "interval_score_80_raw_views": {
+      "obs_diff_model_minus_other": 63241.6148,
+      "ci95_low": -7263.6964,
+      "ci95_high": 161025.9803,
+      "boot_model_better_pct": 4.22,
+      "excludes_zero": false
+    }
+  },
+  "paired_model_minus_recent_median": {
+    "log_mae": {
+      "obs_diff_model_minus_other": -0.0435,
+      "ci95_low": -0.0731,
+      "ci95_high": -0.0155,
+      "boot_model_better_pct": 99.94,
+      "excludes_zero": true
+    },
+    "within_2x_pp": {
+      "obs_diff_model_minus_other": 1.476,
+      "ci95_low": -1.6095,
+      "ci95_high": 4.6987,
+      "boot_model_better_pct": 80.59,
+      "excludes_zero": false
+    }
+  }
+}

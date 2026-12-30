@@ -1,0 +1,51 @@
+{
+  "snapshot_date_utc": "2026-12-29",
+  "new_creators_count": 60,
+  "new_posts_count": 4360,
+  "pre_2026_10_25_posts": 3446,
+  "date_min": "2021-10-18 12:19:21+00:00",
+  "date_max": "2026-12-21 15:30:03+00:00",
+  "rejected_existing_overlap": 5,
+  "rejected_short_history": 23,
+  "post_collection_overlap_matches": 0,
+  "privacy_name_leaks": 0,
+  "niches": {
+    "skincare_beauty": 15,
+    "fitness_wellness": 15,
+    "college_lifestyle": 15,
+    "tech_gadgets": 15
+  },
+  "tiers": {
+    "mid": 20,
+    "nano": 15,
+    "micro": 14,
+    "macro": 10,
+    "mega": 1
+  },
+  "queries_used": {
+    "skincare_beauty": [
+      "moisturizer review oily skin India",
+      "niacinamide serum honest review India",
+      "affordable makeup skincare India",
+      "acne routine dermatologist India"
+    ],
+    "fitness_wellness": [
+      "creatine review India lab tested",
+      "fat loss diet plan Indian vegetarian",
+      "gym workout split beginners India",
+      "strength training Indian fitness"
+    ],
+    "college_lifestyle": [
+      "IIT NIT college vlog India",
+      "placement preparation coding student India",
+      "budget hostel room makeover India",
+      "study with me exam vlog India"
+    ],
+    "tech_gadgets": [
+      "TWS earbuds review under 2000 India",
+      "camera phone comparison under 30000 India",
+      "desk setup gadgets India budget",
+      "AI tools productivity India students"
+    ]
+  }
+}

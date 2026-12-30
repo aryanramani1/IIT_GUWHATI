@@ -1,0 +1,36 @@
+{
+  "frozen_variant": "A_expected_mean",
+  "frozen_at_utc": "2026-12-29T05:25:08.905950+00:00",
+  "selection_data_max_date": "2026-10-24 18:38:01+00:00",
+  "holdout_touched": false,
+  "definition": "pred_views_q50 replaced by exp(log(q50) + 0.5 * clip((log(hi80)-log(lo80))/(2*1.28155), 0.12, 1.45)^2); low80 unchanged; risk_aversion=0.35; cap=0.40",
+  "budgets_inr": [
+    600000,
+    1000000,
+    1500000
+  ],
+  "cap": 0.4,
+  "roll_cutoffs": [
+    [
+      "2026-06-05",
+      "2026-07-03"
+    ],
+    [
+      "2026-07-03",
+      "2026-07-31"
+    ],
+    [
+      "2026-07-31",
+      "2026-08-28"
+    ],
+    [
+      "2026-08-28",
+      "2026-09-25"
+    ],
+    [
+      "2026-09-25",
+      "2026-10-25"
+    ]
+  ],
+  "pass_criteria": "beats Greedy in >= 4 of 5 cutoffs AND median ratio >= 1.05 AND worst ratio >= 0.85"
+}
