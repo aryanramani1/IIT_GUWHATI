@@ -1,52 +1,101 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
-  --color-obsidian-950: #090d16;
-  --color-obsidian-900: #0c1220;
-  --color-obsidian-850: #0e1524;
-  --color-obsidian-800: #101726;
-  --color-obsidian-700: #17233a;
+  --color-polaris-topbar: #1a1a1a;
+  --color-polaris-topbar-dark: #0b0b0d;
+  --color-polaris-topbar-pill: #27272a;
+  --color-polaris-topbar-hover: #323236;
+  --color-polaris-topbar-active: #2e2e34;
+  --color-polaris-topbar-border: #3f3f46;
 
-  --color-quant-cyan: #22d3ee;
-  --color-quant-emerald: #10b981;
-  --color-quant-amber: #f59e0b;
-  --color-quant-rose: #f43f5e;
-  --color-quant-indigo: #818cf8;
+  --color-polaris-canvas: #f1f1f1;
+  --color-polaris-canvas-dark: #141417;
+  --color-polaris-rail: #ebebeb;
+  --color-polaris-rail-hover: #e2e2e2;
+  --color-polaris-rail-dark: #1a1a1e;
+  --color-polaris-rail-dark-hover: #242429;
 
-  --font-sans: "Segoe UI Variable Display", "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "Cascadia Mono", "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-polaris-surface: #ffffff;
+  --color-polaris-surface-subtle: #f7f7f7;
+  --color-polaris-surface-chip: #f1f2f4;
+  --color-polaris-surface-hover: #f6f6f7;
+  --color-polaris-surface-dark: #202024;
+  --color-polaris-surface-dark-subtle: #18181b;
+  --color-polaris-surface-dark-chip: #2a2a30;
+  --color-polaris-surface-dark-btn: #26262b;
+  --color-polaris-surface-dark-active: #27272d;
+
+  --color-polaris-border: #e3e3e3;
+  --color-polaris-border-inner: #ebebeb;
+  --color-polaris-border-strong: #c9cccf;
+  --color-polaris-border-input: #8a8a8a;
+  --color-polaris-border-rail: #dcdcdc;
+  --color-polaris-border-dark: #2e2e34;
+  --color-polaris-border-dark-rail: #2a2a30;
+
+  --color-polaris-ink: #1a1a1a;
+  --color-polaris-ink-body: #303030;
+  --color-polaris-ink-muted: #616161;
+  --color-polaris-ink-nav: #4a4a4a;
+  --color-polaris-ink-dark: #f4f4f5;
+  --color-polaris-ink-dark-body: #d4d4d8;
+  --color-polaris-ink-dark-muted: #a1a1aa;
+  --color-polaris-ink-dark-nav: #b4b4be;
+  --color-polaris-ink-dark-label: #8e8e98;
+
+  --color-polaris-btn-dark: #1f1f1f;
+  --color-polaris-btn-dark-hover: #303030;
+  --color-polaris-btn-light: #f4f4f5;
+  --color-polaris-btn-light-hover: #e4e4e7;
+  --color-polaris-btn-light-ink: #111113;
+
+  --color-polaris-emerald: #008060;
+  --color-polaris-emerald-hover: #006e52;
+  --color-polaris-emerald-bright: #34d399;
+  --color-polaris-amber: #92400e;
+  --color-polaris-amber-dot: #b45309;
+  --color-polaris-amber-bright: #fbbf24;
+
+  --font-sans: "Inter", "Segoe UI Variable Display", "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-btn: 10px;
+  --radius-btn-group: 12px;
 }
 
 :root {
+  color-scheme: light;
+}
+
+.dark {
   color-scheme: dark;
-  --bg-void: #090d16;
-  --bg-surface: #101726;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #090d16;
+  background-color: #f1f1f1;
+}
+
+.dark html,
+html.dark {
+  background-color: #141417;
 }
 
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(1100px 560px at 6% -12%, rgba(34, 211, 238, 0.075), transparent 62%),
-    radial-gradient(920px 540px at 94% 10%, rgba(16, 185, 129, 0.055), transparent 60%),
-    #090d16;
-  color: #f8fafc;
+  background-color: #f1f1f1;
+  color: #1a1a1a;
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Subtle executive hairline grid overlay */
-.quant-grid-backdrop {
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.028) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 84% 70% at 50% 0%, #000 28%, transparent 90%);
+.dark body {
+  background-color: #141417;
+  color: #f4f4f5;
 }
 
 .tabular-nums {
@@ -58,16 +107,27 @@ body {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-/* Executive range slider */
+/* Tactile CSS micro-transition (160-220ms) */
+.sir-transition {
+  transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Neutral monochrome range slider */
 .quant-range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 4px;
   border-radius: 999px;
-  background: rgba(148, 163, 184, 0.22);
+  background: #d4d4d8;
   outline: none;
   cursor: pointer;
+}
+
+.dark .quant-range {
+  background: #3f3f46;
 }
 
 .quant-range::-webkit-slider-thumb {
@@ -76,23 +136,32 @@ body {
   width: 15px;
   height: 15px;
   border-radius: 999px;
-  background: #22d3ee;
-  border: 2px solid #090d16;
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: #1f1f1f;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .quant-range::-webkit-slider-thumb {
+  background: #f4f4f5;
+  border-color: #141417;
 }
 
 .quant-range::-webkit-slider-thumb:hover {
-  transform: scale(1.16);
+  transform: scale(1.14);
 }
 
 .quant-range::-moz-range-thumb {
   width: 15px;
   height: 15px;
   border-radius: 999px;
-  background: #22d3ee;
-  border: 2px solid #090d16;
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+  background: #1f1f1f;
+  border: 2px solid #ffffff;
+}
+
+.dark .quant-range::-moz-range-thumb {
+  background: #f4f4f5;
+  border-color: #141417;
 }
 
 /* Scrollbar polish */
@@ -102,16 +171,24 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(9, 13, 22, 0.6);
+  background: #ebebeb;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1a1a1e;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
+  background: #c9cccf;
   border-radius: 999px;
 }
 
+.dark ::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+}
+
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.38);
+  background: #9ca3af;
 }
 
 @keyframes pulseRing {
@@ -125,11 +202,330 @@ body {
   animation: pulseRing 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+/* =====================================================================
+ * Strict Polaris Neutral Surface Enforcement (Light & Dark)
+ * Ensures secondary technical panels, charts, tables, drawers, and modals
+ * match the exact Stitch Shopify Admin neutral palette with ZERO old
+ * AI-style pastel tinted fill + matching colored border + colored text pills.
+ * ===================================================================== */
+.polaris-tech-scope .bg-\[\#090d16\],
+.polaris-tech-scope .bg-\[\#090d16\]\/95,
+.polaris-tech-scope .bg-\[\#090d16\]\/85,
+.polaris-tech-scope .bg-\[\#090d16\]\/80,
+.polaris-tech-scope .bg-\[\#090d16\]\/75,
+.polaris-tech-scope .bg-\[\#090d16\]\/70,
+.polaris-tech-scope .bg-\[\#090d16\]\/60,
+.polaris-tech-scope .bg-\[\#090d16\]\/55,
+[role="dialog"] .bg-\[\#090d16\],
+[role="dialog"] .bg-\[\#090d16\]\/75,
+[role="dialog"] .bg-\[\#090d16\]\/70,
+[role="dialog"] .bg-\[\#090d16\]\/60 {
+  background-color: #f7f7f7;
+}
+
+.dark .polaris-tech-scope .bg-\[\#090d16\],
+.dark .polaris-tech-scope .bg-\[\#090d16\]\/95,
+.dark .polaris-tech-scope .bg-\[\#090d16\]\/85,
+.dark .polaris-tech-scope .bg-\[\#090d16\]\/80,
+.dark .polaris-tech-scope .bg-\[\#090d16\]\/75,
+.dark .polaris-tech-scope .bg-\[\#090d16\]\/70,
+.dark .polaris-tech-scope .bg-\[\#090d16\]\/60,
+.dark .polaris-tech-scope .bg-\[\#090d16\]\/55,
+.dark [role="dialog"] .bg-\[\#090d16\],
+.dark [role="dialog"] .bg-\[\#090d16\]\/75,
+.dark [role="dialog"] .bg-\[\#090d16\]\/70,
+.dark [role="dialog"] .bg-\[\#090d16\]\/60 {
+  background-color: #18181b;
+}
+
+.polaris-tech-scope .bg-\[\#0c1322\],
+.polaris-tech-scope .bg-\[\#0e1524\],
+.polaris-tech-scope .bg-\[\#0e1524\]\/95,
+.polaris-tech-scope .bg-\[\#101726\],
+.polaris-tech-scope .bg-\[\#101726\]\/85,
+.polaris-tech-scope .bg-\[\#101726\]\/80,
+.polaris-tech-scope .bg-\[\#101726\]\/70,
+.polaris-tech-scope .bg-\[\#0e1627\],
+[role="dialog"] .bg-\[\#0c1322\],
+[role="dialog"] .bg-\[\#0e1524\],
+[role="dialog"] .bg-\[\#101726\] {
+  background-color: #ffffff;
+}
+
+.dark .polaris-tech-scope .bg-\[\#0c1322\],
+.dark .polaris-tech-scope .bg-\[\#0e1524\],
+.dark .polaris-tech-scope .bg-\[\#0e1524\]\/95,
+.dark .polaris-tech-scope .bg-\[\#101726\],
+.dark .polaris-tech-scope .bg-\[\#101726\]\/85,
+.dark .polaris-tech-scope .bg-\[\#101726\]\/80,
+.dark .polaris-tech-scope .bg-\[\#101726\]\/70,
+.dark .polaris-tech-scope .bg-\[\#0e1627\],
+.dark [role="dialog"] .bg-\[\#0c1322\],
+.dark [role="dialog"] .bg-\[\#0e1524\],
+.dark [role="dialog"] .bg-\[\#101726\] {
+  background-color: #202024;
+}
+
+.polaris-tech-scope .bg-gradient-to-b,
+.polaris-tech-scope .bg-gradient-to-r,
+[role="dialog"] .bg-gradient-to-b,
+[role="dialog"] .bg-gradient-to-r {
+  background-image: none;
+  background-color: #ffffff;
+}
+
+.dark .polaris-tech-scope .bg-gradient-to-b,
+.dark .polaris-tech-scope .bg-gradient-to-r,
+.dark [role="dialog"] .bg-gradient-to-b,
+.dark [role="dialog"] .bg-gradient-to-r {
+  background-image: none;
+  background-color: #202024;
+}
+
+/* Strip ALL pale matching-hue fills & borders on badges/alerts/boxes in BOTH modes */
+.polaris-tech-scope [class*="bg-cyan-400/"],
+.polaris-tech-scope [class*="bg-cyan-500/"],
+.polaris-tech-scope [class*="bg-emerald-400/"],
+.polaris-tech-scope [class*="bg-emerald-500/"],
+.polaris-tech-scope [class*="bg-amber-400/"],
+.polaris-tech-scope [class*="bg-amber-500/"],
+.polaris-tech-scope [class*="bg-rose-400/"],
+.polaris-tech-scope [class*="bg-rose-500/"],
+.polaris-tech-scope [class*="bg-indigo-400/"],
+.polaris-tech-scope [class*="bg-slate-800/"],
+[role="dialog"] [class*="bg-cyan-400/"],
+[role="dialog"] [class*="bg-cyan-500/"],
+[role="dialog"] [class*="bg-emerald-400/"],
+[role="dialog"] [class*="bg-emerald-500/"],
+[role="dialog"] [class*="bg-amber-400/"],
+[role="dialog"] [class*="bg-amber-500/"],
+[role="dialog"] [class*="bg-rose-400/"],
+[role="dialog"] [class*="bg-rose-500/"],
+[role="dialog"] [class*="bg-indigo-400/"],
+[role="dialog"] [class*="bg-slate-800/"] {
+  background-color: #f1f2f4;
+  border-color: #e3e3e3;
+}
+
+.dark .polaris-tech-scope [class*="bg-cyan-400/"],
+.dark .polaris-tech-scope [class*="bg-cyan-500/"],
+.dark .polaris-tech-scope [class*="bg-emerald-400/"],
+.dark .polaris-tech-scope [class*="bg-emerald-500/"],
+.dark .polaris-tech-scope [class*="bg-amber-400/"],
+.dark .polaris-tech-scope [class*="bg-amber-500/"],
+.dark .polaris-tech-scope [class*="bg-rose-400/"],
+.dark .polaris-tech-scope [class*="bg-rose-500/"],
+.dark .polaris-tech-scope [class*="bg-indigo-400/"],
+.dark .polaris-tech-scope [class*="bg-slate-800/"],
+.dark [role="dialog"] [class*="bg-cyan-400/"],
+.dark [role="dialog"] [class*="bg-cyan-500/"],
+.dark [role="dialog"] [class*="bg-emerald-400/"],
+.dark [role="dialog"] [class*="bg-emerald-500/"],
+.dark [role="dialog"] [class*="bg-amber-400/"],
+.dark [role="dialog"] [class*="bg-amber-500/"],
+.dark [role="dialog"] [class*="bg-rose-400/"],
+.dark [role="dialog"] [class*="bg-rose-500/"],
+.dark [role="dialog"] [class*="bg-indigo-400/"],
+.dark [role="dialog"] [class*="bg-slate-800/"] {
+  background-color: #2a2a30;
+  border-color: #3f3f46;
+}
+
+.polaris-tech-scope [class*="border-slate-400/"],
+.polaris-tech-scope [class*="border-amber-400/"],
+.polaris-tech-scope [class*="border-emerald-400/"],
+.polaris-tech-scope [class*="border-cyan-400/"],
+.polaris-tech-scope [class*="border-rose-500/"],
+[role="dialog"] [class*="border-slate-400/"],
+[role="dialog"] [class*="border-amber-400/"],
+[role="dialog"] [class*="border-emerald-400/"],
+[role="dialog"] [class*="border-cyan-400/"],
+[role="dialog"] [class*="border-rose-500/"] {
+  border-color: #e3e3e3;
+}
+
+.dark .polaris-tech-scope [class*="border-slate-400/"],
+.dark .polaris-tech-scope [class*="border-amber-400/"],
+.dark .polaris-tech-scope [class*="border-emerald-400/"],
+.dark .polaris-tech-scope [class*="border-cyan-400/"],
+.dark .polaris-tech-scope [class*="border-rose-500/"],
+.dark [role="dialog"] [class*="border-slate-400/"],
+.dark [role="dialog"] [class*="border-amber-400/"],
+.dark [role="dialog"] [class*="border-emerald-400/"],
+.dark [role="dialog"] [class*="border-cyan-400/"],
+.dark [role="dialog"] [class*="border-rose-500/"] {
+  border-color: #2e2e34;
+}
+
+.polaris-tech-scope .text-white,
+.polaris-tech-scope .text-slate-50,
+.polaris-tech-scope .text-slate-100,
+.polaris-tech-scope .text-slate-200,
+.polaris-tech-scope .text-cyan-50,
+.polaris-tech-scope .text-cyan-100,
+.polaris-tech-scope .text-cyan-200,
+.polaris-tech-scope .text-cyan-300,
+.polaris-tech-scope .text-cyan-400,
+.polaris-tech-scope .text-emerald-50,
+.polaris-tech-scope .text-emerald-100,
+.polaris-tech-scope .text-emerald-200,
+.polaris-tech-scope .text-indigo-100,
+.polaris-tech-scope .text-indigo-200,
+[role="dialog"] .text-white,
+[role="dialog"] .text-slate-50,
+[role="dialog"] .text-slate-100,
+[role="dialog"] .text-slate-200,
+[role="dialog"] .text-cyan-100,
+[role="dialog"] .text-cyan-200,
+[role="dialog"] .text-cyan-300,
+[role="dialog"] .text-cyan-400,
+[role="dialog"] .text-emerald-200 {
+  color: #1a1a1a;
+}
+
+.dark .polaris-tech-scope .text-white,
+.dark .polaris-tech-scope .text-slate-50,
+.dark .polaris-tech-scope .text-slate-100,
+.dark .polaris-tech-scope .text-slate-200,
+.dark .polaris-tech-scope .text-cyan-50,
+.dark .polaris-tech-scope .text-cyan-100,
+.dark .polaris-tech-scope .text-cyan-200,
+.dark .polaris-tech-scope .text-cyan-300,
+.dark .polaris-tech-scope .text-cyan-400,
+.dark .polaris-tech-scope .text-emerald-50,
+.dark .polaris-tech-scope .text-emerald-100,
+.dark .polaris-tech-scope .text-emerald-200,
+.dark .polaris-tech-scope .text-indigo-100,
+.dark .polaris-tech-scope .text-indigo-200,
+.dark [role="dialog"] .text-white,
+.dark [role="dialog"] .text-slate-50,
+.dark [role="dialog"] .text-slate-100,
+.dark [role="dialog"] .text-slate-200,
+.dark [role="dialog"] .text-cyan-100,
+.dark [role="dialog"] .text-cyan-200,
+.dark [role="dialog"] .text-cyan-300,
+.dark [role="dialog"] .text-cyan-400,
+.dark [role="dialog"] .text-emerald-200 {
+  color: #f4f4f5;
+}
+
+.polaris-tech-scope .text-slate-300,
+.polaris-tech-scope .text-slate-400,
+.polaris-tech-scope .text-slate-500,
+[role="dialog"] .text-slate-300,
+[role="dialog"] .text-slate-400,
+[role="dialog"] .text-slate-500 {
+  color: #616161;
+}
+
+.dark .polaris-tech-scope .text-slate-300,
+.dark .polaris-tech-scope .text-slate-400,
+.dark .polaris-tech-scope .text-slate-500,
+.dark [role="dialog"] .text-slate-300,
+.dark [role="dialog"] .text-slate-400,
+.dark [role="dialog"] .text-slate-500 {
+  color: #a1a1aa;
+}
+
+.polaris-tech-scope .text-emerald-300,
+[role="dialog"] .text-emerald-300 {
+  color: #008060;
+}
+
+.dark .polaris-tech-scope .text-emerald-300,
+.dark [role="dialog"] .text-emerald-300 {
+  color: #34d399;
+}
+
+.polaris-tech-scope .text-amber-100,
+.polaris-tech-scope .text-amber-200,
+.polaris-tech-scope .text-amber-300,
+.polaris-tech-scope .text-rose-200,
+.polaris-tech-scope .text-rose-300,
+[role="dialog"] .text-amber-100,
+[role="dialog"] .text-amber-200,
+[role="dialog"] .text-amber-300,
+[role="dialog"] .text-rose-200,
+[role="dialog"] .text-rose-300 {
+  color: #92400e;
+}
+
+.dark .polaris-tech-scope .text-amber-100,
+.dark .polaris-tech-scope .text-amber-200,
+.dark .polaris-tech-scope .text-amber-300,
+.dark .polaris-tech-scope .text-rose-200,
+.dark .polaris-tech-scope .text-rose-300,
+.dark [role="dialog"] .text-amber-100,
+.dark [role="dialog"] .text-amber-200,
+.dark [role="dialog"] .text-amber-300,
+.dark [role="dialog"] .text-rose-200,
+.dark [role="dialog"] .text-rose-300 {
+  color: #fbbf24;
+}
+
+/* Primary action buttons inside drawers & technical panels match Polaris monochrome */
+.polaris-tech-scope button.bg-cyan-400,
+[role="dialog"] button.bg-cyan-400 {
+  background-color: #1f1f1f;
+  color: #ffffff;
+  border-radius: 10px;
+}
+
+.dark .polaris-tech-scope button.bg-cyan-400,
+.dark [role="dialog"] button.bg-cyan-400 {
+  background-color: #f4f4f5;
+  color: #111113;
+}
+
+[role="dialog"] button.bg-amber-400 {
+  background-color: #1f1f1f;
+  color: #ffffff;
+  border-radius: 10px;
+}
+
+.dark [role="dialog"] button.bg-amber-400 {
+  background-color: #f4f4f5;
+  color: #111113;
+}
+
+/* Neutral clean shadows */
+.polaris-tech-scope [class*="shadow-["],
+[role="dialog"] [class*="shadow-["] {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* Chart SVG legibility in Light mode */
+html:not(.dark) .polaris-tech-scope svg rect[fill="#090d16"],
+html:not(.dark) .polaris-tech-scope svg circle[fill="#090d16"],
+html:not(.dark) [role="dialog"] svg rect[fill="#090d16"] {
+  fill: #ffffff;
+}
+
+html:not(.dark) .polaris-tech-scope svg text[fill="#ecfeff"],
+html:not(.dark) .polaris-tech-scope svg text[fill="#6ee7b7"],
+html:not(.dark) [role="dialog"] svg text[fill="#6ee7b7"] {
+  fill: #008060;
+}
+
+html:not(.dark) .polaris-tech-scope svg text[fill="#fde68a"],
+html:not(.dark) [role="dialog"] svg text[fill="#fde68a"] {
+  fill: #92400e;
+}
+
+html:not(.dark) .polaris-tech-scope svg text[fill="#94a3b8"],
+html:not(.dark) [role="dialog"] svg text[fill="#94a3b8"] {
+  fill: #616161;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .pareto-pulse-ring {
     animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

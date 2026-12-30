@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock, Database, Radio, ShieldCheck } from "lucide-react";
+import { Moon, Sun, Volume2, VolumeX, Wallet } from "lucide-react";
 import type { NumericVerification } from "@/lib/types";
 
 interface HeaderBarProps {
@@ -10,7 +10,18 @@ interface HeaderBarProps {
   fallbackUsed?: boolean;
   numericVerification?: NumericVerification | null;
   hasPicks: boolean;
-  onRevealFuture: () => void;
+  topExcludedId: string | null;
+  activeStep: number;
+  busy: boolean;
+  theme: "light" | "dark";
+  soundEnabled: boolean;
+  onToggleTheme: () => void;
+  onToggleSound: () => void;
+  onStep1: () => void;
+  onStep2: (creatorId: string) => void;
+  onStep3: () => void;
+  onStep4: () => void;
+  onStep5: () => void;
 }
 
 export function HeaderBar({
@@ -20,110 +31,154 @@ export function HeaderBar({
   fallbackUsed,
   numericVerification,
   hasPicks,
-  onRevealFuture,
+  topExcludedId,
+  activeStep,
+  busy,
+  theme,
+  soundEnabled,
+  onToggleTheme,
+  onToggleSound,
+  onStep1,
+  onStep2,
+  onStep3,
+  onStep4,
+  onStep5,
 }: HeaderBarProps) {
-  const verifiedZero = numericVerification?.verified && numericVerification.llm_invented_numbers === 0;
+  const verifiedZero =
+    numericVerification?.verified && numericVerification.llm_invented_numbers === 0;
+
+  const statusText = cachedMode
+    ? "Cached v4 Demo"
+    : numericVerification
+      ? verifiedZero
+        ? "Verified: 0 LLM-invented"
+        : `Blocked ${numericVerification.llm_invented_numbers} unverified`
+      : connected
+        ? "Zero-Title Privacy Active"
+        : loading
+          ? "Waking API..."
+          : "Offline";
+
+  const dotClass =
+    cachedMode
+      ? "bg-[#fbbf24]"
+      : numericVerification && !verifiedZero
+        ? "bg-[#fbbf24]"
+        : connected || verifiedZero
+          ? "bg-[#34d399]"
+          : loading
+            ? "bg-[#fbbf24]"
+            : "bg-[#f87171]";
+
+  const steps = [
+    { num: 1, label: "1. Goal", onClick: onStep1, disabled: busy },
+    {
+      num: 2,
+      label: topExcludedId ? `2. Why not ${topExcludedId}?` : "2. Counterfactual",
+      onClick: () => {
+        if (topExcludedId) onStep2(topExcludedId);
+      },
+      disabled: busy || !hasPicks || !topExcludedId,
+    },
+    { num: 3, label: "3. Pushback", onClick: onStep3, disabled: busy || !hasPicks },
+    { num: 4, label: "4. Approve", onClick: onStep4, disabled: busy || !hasPicks },
+    { num: 5, label: "5. Holdout", onClick: onStep5, disabled: busy || !hasPicks },
+  ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-400/12 bg-[#090d16]/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cyan-400/35 bg-[#101726]">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-              <path
-                d="M4.5 16.8L9.5 11.2L13.5 14.5L19.5 7.2"
-                stroke="#22d3ee"
-                strokeWidth="2.1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="9.5" cy="11.2" r="1.7" fill="#090d16" stroke="#22d3ee" strokeWidth="1.4" />
-              <circle cx="19.5" cy="7.2" r="2.1" fill="#10b981" />
-            </svg>
-          </div>
-          <div>
-            <h1 className="text-[15px] font-semibold tracking-tight text-slate-50">
-              Spend It Right <span className="font-mono text-[11px] font-normal text-cyan-300">v4</span>
-            </h1>
-            <p className="text-[11px] text-slate-400">402 creators · 7 niches · Zero-title privacy</p>
-          </div>
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-[#2e2e34] bg-[#1a1a1a] px-4 text-[#f4f4f5] dark:bg-[#0b0b0d]">
+      {/* Left: Brand + Inline Workflow Step Breadcrumbs (exact Stitch Shopify Admin header) */}
+      <div className="flex min-w-0 items-center gap-3">
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#008060] text-white">
+          <Wallet className="h-4 w-4" aria-hidden="true" />
         </div>
-
-        <nav
-          aria-label="Sections"
-          className="hidden items-center gap-1 rounded-full border border-slate-400/12 bg-[#101726]/80 p-1 lg:flex"
-        >
-          {[
-            { href: "#overview", label: "Goal" },
-            { href: "#summary", label: "Plan" },
-            { href: "#creators", label: "Creators" },
-            { href: "#workbench", label: "Test a change" },
-            { href: "#technical", label: "Technical details" },
-          ].map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="rounded-full px-3 py-1 text-[12px] font-medium text-slate-300 transition-colors hover:bg-slate-400/10 hover:text-white"
-            >
-              {item.label}
-            </a>
-          ))}
+        <div className="flex shrink-0 items-baseline gap-2">
+          <span className="text-[15px] font-semibold tracking-tight text-white">
+            Spend It Right
+          </span>
+          <span className="font-mono text-[12px] text-[#a1a1aa]">v4</span>
+        </div>
+        <span className="mx-1 hidden h-4 w-px bg-[#323236] xl:inline-block" aria-hidden="true" />
+        <nav aria-label="Workflow steps" className="hidden items-center gap-1 xl:flex">
+          {steps.map((s, idx) => {
+            const isActive = activeStep === s.num;
+            return (
+              <div key={s.num} className="flex items-center gap-1">
+                {idx > 0 ? <span className="text-[12px] text-[#616161]">/</span> : null}
+                <button
+                  type="button"
+                  disabled={s.disabled}
+                  onClick={s.onClick}
+                  aria-current={isActive ? "step" : undefined}
+                  className={`sir-transition cursor-pointer whitespace-nowrap rounded-[10px] px-2.5 py-1 text-[12px] disabled:cursor-not-allowed disabled:opacity-40 ${
+                    isActive
+                      ? "bg-[#2e2e34] font-semibold text-white"
+                      : "font-medium text-[#a1a1aa] hover:text-white"
+                  }`}
+                >
+                  {s.label}
+                </button>
+              </div>
+            );
+          })}
         </nav>
+      </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {numericVerification ? (
-            <span
-              title={`Checked ${numericVerification.checked_tokens} numeric tokens`}
-              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
-                verifiedZero
-                  ? "border-emerald-400/40 bg-emerald-500/12 text-emerald-200"
-                  : "border-rose-400/45 bg-rose-500/15 text-rose-200"
-              }`}
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>
-                {verifiedZero
-                  ? "Verified: 0 LLM-invented numbers"
-                  : `Blocked ${numericVerification.llm_invented_numbers} unverified number(s)`}
-              </span>
-            </span>
-          ) : null}
+      {/* Right: Neutral Polaris Dark Topbar Controls */}
+      <div className="flex shrink-0 items-center gap-2">
+        {fallbackUsed ? (
+          <div className="hidden items-center gap-1.5 rounded bg-[#27272a] px-2.5 py-1.5 text-[12px] font-medium text-[#f4f4f5] sm:flex">
+            <span className="h-2 w-2 rounded-full bg-[#fbbf24]" />
+            <span>Backup rules</span>
+          </div>
+        ) : null}
 
-          {fallbackUsed ? (
-            <span className="rounded-full border border-amber-400/40 bg-amber-500/12 px-2.5 py-1 text-[11px] font-medium text-amber-200">
-              Using backup rules
-            </span>
-          ) : null}
-
-          {cachedMode ? (
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-500/12 px-2.5 py-1 text-[11px] font-semibold text-cyan-200">
-              <Database className="h-3 w-3" />
-              <span>Instant Cached v4 Demo</span>
-            </div>
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          aria-pressed={theme === "dark"}
+          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          className="sir-transition inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#3f3f46] bg-[#27272a] px-3 py-1.5 text-[12px] font-medium text-[#f4f4f5] hover:bg-[#323236]"
+        >
+          {theme === "dark" ? (
+            <>
+              <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Light mode</span>
+            </>
           ) : (
-            <div
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
-                connected
-                  ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-200"
-                  : loading
-                    ? "border-amber-500/35 bg-amber-500/10 text-amber-200"
-                    : "border-rose-500/35 bg-rose-500/10 text-rose-200"
-              }`}
-            >
-              <Radio className="h-3 w-3" />
-              <span>{connected ? "Connected" : loading ? "Waking API" : "Offline"}</span>
-            </div>
+            <>
+              <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Dark mode</span>
+            </>
           )}
+        </button>
 
-          <button
-            type="button"
-            onClick={onRevealFuture}
-            disabled={!hasPicks}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-[12px] font-semibold text-emerald-100 transition-colors hover:bg-emerald-500/25 disabled:cursor-not-allowed disabled:opacity-45"
-          >
-            <Clock className="h-3.5 w-3.5 text-emerald-300" />
-            <span>Reveal blind holdout</span>
-          </button>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={soundEnabled}
+          aria-label="Toggle ASMR switch sound"
+          onClick={onToggleSound}
+          className="sir-transition inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#3f3f46] bg-[#27272a] px-3 py-1.5 text-[12px] font-medium text-[#f4f4f5] hover:bg-[#323236]"
+        >
+          {soundEnabled ? (
+            <Volume2 className="h-3.5 w-3.5 text-[#34d399]" aria-hidden="true" />
+          ) : (
+            <VolumeX className="h-3.5 w-3.5 text-[#a1a1aa]" aria-hidden="true" />
+          )}
+          <span className="hidden sm:inline">{soundEnabled ? "Sound on" : "Muted"}</span>
+        </button>
+
+        <div
+          title={
+            numericVerification
+              ? `Checked ${numericVerification.checked_tokens} numeric tokens`
+              : "402 creators · 7 niches · zero raw titles"
+          }
+          className="hidden items-center gap-1.5 rounded bg-[#27272a] px-2.5 py-1.5 text-[12px] font-medium text-[#f4f4f5] md:flex"
+        >
+          <span className={`h-2 w-2 rounded-full ${dotClass}`} />
+          <span>{statusText}</span>
         </div>
       </div>
     </header>

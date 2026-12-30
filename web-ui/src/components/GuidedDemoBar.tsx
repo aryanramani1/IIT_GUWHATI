@@ -90,9 +90,9 @@ export function GuidedDemoBar({
               type="button"
               disabled={s.disabled}
               onClick={s.onClick}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-[11.5px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+              className={`sir-transition inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-[11.5px] font-medium active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 ${
                 isCurrent
-                  ? "border-cyan-400/65 bg-cyan-400/20 text-cyan-50"
+                  ? "border-cyan-400/65 bg-cyan-400/20 text-cyan-50 shadow-sm"
                   : isDone
                     ? "border-emerald-400/40 bg-emerald-500/12 text-emerald-100"
                     : "border-slate-400/20 bg-[#090d16] text-slate-200 hover:border-cyan-400/45 hover:text-white"

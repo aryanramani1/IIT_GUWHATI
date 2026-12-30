@@ -2,20 +2,21 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Spend It Right — Quant Influencer Decision Engine",
+  title: "Spend It Right v4 — Quant Influencer Decision Engine",
   description:
-    "Executive quant portfolio optimizer featuring LightGBM + CQR forecasting, exact MILP optimization, 7-point Pareto frontier, 2,000-run Monte Carlo risk testing, CFO counterfactual negotiation, and unseen holdout verification.",
+    "Privacy-first creator campaign planner with causal LightGBM + CQR quantile forecasts, zero-title Trend Scout & Campaign Auditor agents, exact MILP optimization, and verified English/Hinglish pushback.",
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('sir-theme');if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body className="antialiased selection:bg-cyan-400/25 selection:text-cyan-100">
-        <div
-          aria-hidden="true"
-          className="quant-grid-backdrop pointer-events-none fixed inset-0 z-0"
-        />
-        <div className="relative z-10">{children}</div>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-screen bg-[#f1f1f1] text-[#1a1a1a] antialiased selection:bg-[#1f1f1f]/15 dark:bg-[#141417] dark:text-[#f4f4f5] dark:selection:bg-[#f4f4f5]/20">
+        {children}
       </body>
     </html>
   );

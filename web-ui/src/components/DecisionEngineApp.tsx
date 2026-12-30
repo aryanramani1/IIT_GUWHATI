@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
-import { ChevronDown, ChevronUp } from "lucide-react";
 import type {
   BootstrapResponse,
   CachedDemoV4,
@@ -24,10 +23,23 @@ import {
   solvePlan,
 } from "@/lib/api";
 import { fmtINRExact, fmtViews } from "@/lib/format";
+import {
+  loadSoundEnabled,
+  playUiSound,
+  saveSoundEnabled,
+  unlockAudio,
+} from "@/lib/sound";
 import { HeaderBar } from "./HeaderBar";
-import { GuidedDemoBar } from "./GuidedDemoBar";
+import { LeftNavRail, type WorkbenchViewId } from "./LeftNavRail";
 import { GoalCompilerBar } from "./GoalCompilerBar";
-import { ManagerPlanPanel } from "./ManagerPlanPanel";
+import {
+  AgentSignalsView,
+  ApproveHoldoutCard,
+  CreatorAllocationTableCard,
+  FalsifiabilityCards,
+  KpiSummaryRow,
+  PlanNotices,
+} from "./ManagerPlanPanel";
 import { KpiStrip } from "./KpiStrip";
 import { ParetoChart } from "./ParetoChart";
 import { MonteCarloChart } from "./MonteCarloChart";
@@ -144,6 +156,61 @@ export function DecisionEngineApp() {
   const [cachedMode, setCachedMode] = useState(false);
   const [demoStep, setDemoStep] = useState(0);
   const [numericVerification, setNumericVerification] = useState<NumericVerification | null>(null);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [activeNav, setActiveNav] = useState<WorkbenchViewId>("goal-section");
+  const viewPanelRef = useRef<HTMLDivElement>(null);
+  const planSectionRef = useRef<HTMLDivElement>(null);
+  const prevPlanSigRef = useRef("");
+
+  // Sync persisted theme & ASMR sound preference on client mount + safe AudioContext unlock
+  useEffect(() => {
+    try {
+      const savedTheme = window.localStorage.getItem("sir-theme") === "dark" ? "dark" : "light";
+      setTheme(savedTheme);
+      document.documentElement.classList.toggle("dark", savedTheme === "dark");
+    } catch {
+      // Keep crisp light default
+    }
+    setSoundEnabled(loadSoundEnabled());
+
+    const onFirstGesture = () => {
+      unlockAudio();
+      window.removeEventListener("pointerdown", onFirstGesture);
+      window.removeEventListener("keydown", onFirstGesture);
+    };
+    window.addEventListener("pointerdown", onFirstGesture, { passive: true });
+    window.addEventListener("keydown", onFirstGesture, { passive: true });
+    return () => {
+      window.removeEventListener("pointerdown", onFirstGesture);
+      window.removeEventListener("keydown", onFirstGesture);
+    };
+  }, []);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      document.documentElement.classList.toggle("dark", next === "dark");
+      try {
+        window.localStorage.setItem("sir-theme", next);
+      } catch {
+        // Ignore storage errors
+      }
+      playUiSound("toggle", soundEnabled);
+      return next;
+    });
+  }, [soundEnabled]);
+
+  const handleToggleSound = useCallback(() => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      saveSoundEnabled(next);
+      if (next) {
+        playUiSound("toggle", true, true);
+      }
+      return next;
+    });
+  }, []);
 
   const [planData, setPlanData] = useState<PlanResponse | null>(null);
   const [engineState, setEngineState] = useState<EngineState>(DEFAULT_STATE);
@@ -158,8 +225,6 @@ export function DecisionEngineApp() {
   const [approvedSig, setApprovedSig] = useState<string | null>(null);
   const [approvedAt, setApprovedAt] = useState<string | null>(null);
   const [approvalClearedNotice, setApprovalClearedNotice] = useState(false);
-
-  const [techOpen, setTechOpen] = useState(false);
 
   const [wbEntries, setWbEntries] = useState<PushbackThreadItem[]>([]);
   const [wbBusy, setWbBusy] = useState(false);
@@ -196,6 +261,45 @@ export function DecisionEngineApp() {
       setApprovalClearedNotice(true);
     }
   }, [approvedSig, planSig]);
+
+  // Reset scroll to top & play restrained GSAP transition on internal view switch
+  useLayoutEffect(() => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+    const el = viewPanelRef.current;
+    if (!el) return;
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          el,
+          { opacity: 0.72, y: 8 },
+          { opacity: 1, y: 0, duration: 0.22, ease: "power2.out", clearProps: "transform,opacity" }
+        );
+      });
+    }, el);
+    return () => ctx.revert();
+  }, [activeNav]);
+
+  // Restrained GSAP reveal when plan / budget changes (respects prefers-reduced-motion)
+  useLayoutEffect(() => {
+    if (!planSig || planSig === prevPlanSigRef.current) return;
+    prevPlanSigRef.current = planSig;
+    const el = planSectionRef.current;
+    if (!el) return;
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          el,
+          { opacity: 0.86, y: 6 },
+          { opacity: 1, y: 0, duration: 0.28, ease: "power2.out", clearProps: "transform,opacity" }
+        );
+      });
+    }, el);
+    return () => ctx.revert();
+  }, [planSig]);
 
   const flashAddedPicks = useCallback((ids: string[]) => {
     if (!ids.length) return;
@@ -371,6 +475,7 @@ export function DecisionEngineApp() {
   };
 
   const handleReset = () => {
+    playUiSound("commit", soundEnabled);
     const resetGoal = "";
     setGoalDraft(resetGoal);
     executePlan(
@@ -422,12 +527,14 @@ export function DecisionEngineApp() {
   };
 
   const handleUndoOverride = (id: string) => {
+    playUiSound("commit", soundEnabled);
     const force_include = engineState.force_include.filter((x) => x !== id);
     executePlan(buildReq({ force_include, use_goal_parser: false }), true);
   };
 
   const handleConfirmOverride = async (entryId: string, message: string, creatorId: string) => {
     if (!planData || wbBusy) return;
+    playUiSound("commit", soundEnabled);
     setWbEntries((prev) =>
       prev.map((item) => (item.id === entryId ? { ...item, confirmed: true } : item))
     );
@@ -466,6 +573,7 @@ export function DecisionEngineApp() {
 
   const handlePushback = async (message: string) => {
     if (!planData || wbBusy) return;
+    playUiSound("commit", soundEnabled);
     if (cachedMode && cachedDemo) {
       const m = message.toLowerCase();
       const id = `wb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -521,6 +629,7 @@ export function DecisionEngineApp() {
 
   const handleApprove = () => {
     if (!planData?.plan) return;
+    playUiSound("approve", soundEnabled);
     const stamp = new Date().toLocaleString("en-IN", {
       dateStyle: "medium",
       timeStyle: "short",
@@ -538,6 +647,7 @@ export function DecisionEngineApp() {
 
   const handleRevealFuture = async () => {
     if (!planData?.plan?.picks.length) return;
+    playUiSound("step", soundEnabled);
     setFutureOpen(true);
     if (cachedMode && cachedDemo) {
       const data = engineState.budget_inr <= 650_000 ? cachedDemo.step5_reveal_6L : cachedDemo.step5_reveal_10L;
@@ -563,17 +673,6 @@ export function DecisionEngineApp() {
     }
   };
 
-  const activeFrontierLabel = useMemo(() => {
-    const f = planData?.pareto_frontier ?? [];
-    if (!f.length) return undefined;
-    return f.reduce((best, p) =>
-      Math.abs(p.risk_aversion - engineState.risk_aversion) <
-      Math.abs(best.risk_aversion - engineState.risk_aversion)
-        ? p
-        : best
-    ).label;
-  }, [planData, engineState.risk_aversion]);
-
   const inspectedPick = useMemo(
     () => (inspectedId ? planData?.plan?.picks.find((p) => p.creator_id === inspectedId) : undefined),
     [inspectedId, planData]
@@ -584,8 +683,22 @@ export function DecisionEngineApp() {
     [planData]
   );
 
+  const switchView = useCallback(
+    (id: WorkbenchViewId) => {
+      if (id !== activeNav) {
+        playUiSound("step", soundEnabled);
+        setActiveNav(id);
+      } else if (typeof window !== "undefined") {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    },
+    [activeNav, soundEnabled]
+  );
+
   const handleDemoStep1 = () => {
+    playUiSound("step", soundEnabled);
     setDemoStep(1);
+    setActiveNav("goal-section");
     if (cachedMode && cachedDemo) {
       setPlanData(cachedDemo.step1_plan_10L);
       setEngineState(cachedDemo.step1_plan_10L.state);
@@ -601,26 +714,30 @@ export function DecisionEngineApp() {
 
   const handleDemoStep2 = (cid: string) => {
     setDemoStep(2);
+    setActiveNav("pushback-section");
     handlePushback(`Why not ${cid}?`);
   };
 
   const handleDemoStep3 = () => {
     setDemoStep(3);
+    setActiveNav("pushback-section");
     handlePushback("budget 6 lakh kar do");
   };
 
   const handleDemoStep4 = () => {
     setDemoStep(4);
+    setActiveNav("approve-section");
     handleApprove();
   };
 
   const handleDemoStep5 = () => {
     setDemoStep(5);
+    setActiveNav("approve-section");
     handleRevealFuture();
   };
 
   return (
-    <div ref={rootRef} className="min-h-screen">
+    <div ref={rootRef} className="flex min-h-screen flex-col">
       <HeaderBar
         connected={connected}
         loading={bootLoading}
@@ -628,209 +745,409 @@ export function DecisionEngineApp() {
         fallbackUsed={Boolean(parserMeta?.fallback_used)}
         numericVerification={numericVerification}
         hasPicks={Boolean(planData?.plan?.picks.length)}
-        onRevealFuture={handleRevealFuture}
+        topExcludedId={topExcludedId}
+        activeStep={demoStep}
+        busy={planBusy || wbBusy}
+        theme={theme}
+        soundEnabled={soundEnabled}
+        onToggleTheme={handleToggleTheme}
+        onToggleSound={handleToggleSound}
+        onStep1={handleDemoStep1}
+        onStep2={handleDemoStep2}
+        onStep3={handleDemoStep3}
+        onStep4={handleDemoStep4}
+        onStep5={handleDemoStep5}
       />
 
-      <main className="mx-auto flex max-w-[1440px] flex-col gap-4.5 px-4 pb-16 pt-5 sm:px-6">
-        {coldStartStatus || (!connected && !bootLoading && !cachedMode) ? (
-          <div
-            role="status"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-400/40 bg-amber-500/10 px-4 py-2.5 text-[12.5px] text-amber-100"
-          >
-            <span>
-              {coldStartStatus
-                ? `${coldStartStatus} (Render free tier cold starts can take up to 30–50s.)`
-                : "Backend API is unreachable right now. Retry or explore with real pre-computed v4 outputs."}
-            </span>
-            <button
-              type="button"
-              onClick={activateCachedDemo}
-              className="cursor-pointer rounded-xl border border-cyan-400/50 bg-cyan-400/18 px-3 py-1.5 text-[12px] font-semibold text-cyan-50 hover:bg-cyan-400/28"
+      <div className="flex flex-1 flex-col md:flex-row">
+        <LeftNavRail
+          activeSection={activeNav}
+          creatorCount={planData?.plan?.creators_backed ?? 0}
+          conflictCount={(planData?.plan?.picks ?? []).filter((p) => p.pilot_capped).length}
+          onNavigate={switchView}
+        />
+
+        <main className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col gap-5 p-4 lg:p-6">
+          {coldStartStatus || (!connected && !bootLoading && !cachedMode) ? (
+            <div
+              role="status"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#c9cccf] bg-white px-4 py-2.5 text-[13px] text-[#1a1a1a] dark:border-[#3f3f46] dark:bg-[#202024] dark:text-[#f4f4f5]"
             >
-              Instant Cached v4 Demo Mode
-            </button>
-          </div>
-        ) : null}
+              <span className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#b45309]" />
+                {coldStartStatus
+                  ? `${coldStartStatus} (Render free tier cold starts can take up to 30–50s.)`
+                  : "Backend API is unreachable right now. Retry or load real pre-computed v4 outputs."}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  playUiSound("commit", soundEnabled);
+                  void activateCachedDemo();
+                }}
+                className="sir-transition cursor-pointer rounded-[10px] border border-[#c9cccf] bg-white px-3 py-1.5 text-[12px] font-medium text-[#1a1a1a] hover:bg-[#f6f6f7] dark:border-[#3f3f46] dark:bg-[#26262b] dark:text-[#f4f4f5]"
+              >
+                Instant Cached v4 Demo Mode
+              </button>
+            </div>
+          ) : null}
 
-        <GuidedDemoBar
-          topExcludedId={topExcludedId}
-          activeStep={demoStep}
-          busy={planBusy || wbBusy}
-          cachedMode={cachedMode}
-          hasPlan={Boolean(planData?.plan)}
-          onStep1={handleDemoStep1}
-          onStep2={handleDemoStep2}
-          onStep3={handleDemoStep3}
-          onStep4={handleDemoStep4}
-          onStep5={handleDemoStep5}
-        />
-
-        <GoalCompilerBar
-          state={engineState}
-          goalDraft={goalDraft}
-          onGoalDraftChange={setGoalDraft}
-          activeLabel={activeFrontierLabel}
-          busy={planBusy || bootLoading}
-          errorMsg={errorMsg}
-          hasLastGood={Boolean(lastGoodState)}
-          parserMeta={parserMeta}
-          clarifyingQuestion={clarifyingQuestion}
-          onCompileGoal={(goal) =>
-            executePlan(buildReq({ goal, use_goal_parser: Boolean(goal) }), true)
-          }
-          onApplyManual={(overrides) =>
-            executePlan(buildReq({ ...overrides, use_goal_parser: false }), true)
-          }
-          onAnswerClarification={(patch) =>
-            executePlan(buildReq({ ...patch, use_goal_parser: false }), true)
-          }
-          onReset={handleReset}
-          onUndoError={() => {
-            if (lastGoodState) setEngineState(lastGoodState);
-            setErrorMsg(null);
-          }}
-          onDismissError={() => setErrorMsg(null)}
-        />
-
-        {/* Plain-Language Manager Workspace + Side-by-Side Test a Change */}
-        <section
-          data-gsap-reveal
-          className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1.62fr)_minmax(340px,0.78fr)]"
-        >
-          <ManagerPlanPanel
-            plan={planData?.plan ?? undefined}
-            monteCarlo={planData?.monte_carlo}
+          <PlanNotices
             planSummary={planData?.plan_summary}
-            activeRisk={engineState.risk_aversion}
-            budgetAssumed={Boolean(engineState.budget_assumed)}
             approvedAt={approvedAt}
             approvalClearedNotice={approvalClearedNotice}
-            goalText={engineState.goal}
             busy={planBusy}
-            onSelectRisk={(lam) =>
-              executePlan(buildReq({ risk_aversion: lam, use_goal_parser: false }), true)
-            }
-            onApprove={handleApprove}
-            onDownloadApproval={handleDownloadApproval}
-            onInspect={setInspectedId}
-            onRemoveCreator={handleToggleExclude}
             onUndoOverride={handleUndoOverride}
           />
 
-          <PushbackWorkbench
-            suggestedPrompts={planData?.suggested_pushbacks ?? []}
-            entries={wbEntries}
-            busy={wbBusy}
-            engineState={engineState}
-            creatorsMap={creatorsMap}
-            minPoolPrice={minPoolPrice}
-            onSend={handlePushback}
-            onClear={() => setWbEntries([])}
-            onInspect={setInspectedId}
-            onForceInclude={handleToggleForce}
-            onConfirmOverride={handleConfirmOverride}
-            onCancelOverride={handleCancelOverride}
-            onAnswerClarification={(patch) =>
-              executePlan(buildReq({ ...patch, use_goal_parser: false }), true)
-            }
-          />
-        </section>
-
-        {/* All Technical Terms, Charts, Tables & API Paths live under "Technical details" */}
-        <section
-          id="technical"
-          data-gsap-reveal
-          className="rounded-2xl border border-slate-400/15 bg-[#0e1524]/95 p-4"
-        >
-          <button
-            type="button"
-            aria-expanded={techOpen}
-            onClick={() => setTechOpen((v) => !v)}
-            className="flex w-full cursor-pointer items-center justify-between gap-3 text-left"
-          >
-            <div>
-              <h2 className="text-[15px] font-semibold text-white">Technical details</h2>
-              <p className="text-[12px] text-slate-400">
-                Advanced metrics, charts, optimization outputs, historical evaluation tables, and API paths.
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-400/20 bg-[#090d16] px-3 py-1.5 text-[12px] font-medium text-slate-200">
-              <span>{techOpen ? "Hide" : "Show"}</span>
-              {techOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-            </span>
-          </button>
-
-          {techOpen ? (
-            <div className="mt-4 flex flex-col gap-4 border-t border-slate-400/12 pt-4">
-              <div className="rounded-xl border border-slate-400/12 bg-[#090d16] p-3.5 text-[12px] text-slate-300">
-                <div className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-cyan-400">
-                  System &amp; API Diagnostics
+          <div ref={viewPanelRef} className="flex flex-col gap-5">
+            {activeNav === "goal-section" ? (
+              <>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div>
+                    <h1 className="text-[20px] font-bold tracking-tight text-[#1a1a1a] dark:text-white">
+                      Goal &amp; Risk
+                    </h1>
+                    <p className="text-[13px] text-[#616161] dark:text-[#a1a1aa]">
+                      Compile your campaign brief in English or Hinglish with zero LLM-invented numbers.
+                    </p>
+                  </div>
                 </div>
-                <div className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11.5px]">
-                  <span>Parser: {engineState.compiler_mode ?? "—"}</span>
-                  <span>
-                    MILP solve: {planData?.solve_ms !== undefined ? `${planData.solve_ms.toFixed(1)} ms` : "—"}
-                  </span>
-                  <span>
-                    Utility score: {planData?.plan ? planData.plan.objective_utility.toFixed(1) : "—"}
-                  </span>
-                  <span>Cutoff: {boot?.cutoff_date ?? "—"}</span>
-                  <span>Endpoints: GET /health · GET /api/bootstrap · POST /api/plan · POST /api/pushback · POST /api/reveal-future</span>
+
+                <GoalCompilerBar
+                  state={engineState}
+                  goalDraft={goalDraft}
+                  onGoalDraftChange={setGoalDraft}
+                  busy={planBusy || bootLoading}
+                  errorMsg={errorMsg}
+                  hasLastGood={Boolean(lastGoodState)}
+                  parserMeta={parserMeta}
+                  clarifyingQuestion={clarifyingQuestion}
+                  onCompileGoal={(goal) => {
+                    playUiSound("commit", soundEnabled);
+                    executePlan(buildReq({ goal, use_goal_parser: Boolean(goal) }), true);
+                  }}
+                  onApplyManual={(overrides) => {
+                    playUiSound("commit", soundEnabled);
+                    executePlan(buildReq({ ...overrides, use_goal_parser: false }), true);
+                  }}
+                  onAnswerClarification={(patch) => {
+                    playUiSound("step", soundEnabled);
+                    executePlan(buildReq({ ...patch, use_goal_parser: false }), true);
+                  }}
+                  onReset={handleReset}
+                  onUndoError={() => {
+                    if (lastGoodState) setEngineState(lastGoodState);
+                    setErrorMsg(null);
+                  }}
+                  onDismissError={() => setErrorMsg(null)}
+                />
+
+                <div ref={planSectionRef}>
+                  <KpiSummaryRow
+                    plan={planData?.plan ?? undefined}
+                    monteCarlo={planData?.monte_carlo}
+                    planSummary={planData?.plan_summary}
+                    budgetAssumed={Boolean(engineState.budget_assumed)}
+                  />
+                </div>
+
+                <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {[
+                    {
+                      id: "creators-section" as WorkbenchViewId,
+                      title: "Creator Allocation",
+                      desc: `${planData?.plan?.creators_backed ?? 0} backed creators & fees (₹)`,
+                    },
+                    {
+                      id: "signals-section" as WorkbenchViewId,
+                      title: "Agent Signals",
+                      desc: "Trend Scout vs. Campaign Auditor",
+                    },
+                    {
+                      id: "pushback-section" as WorkbenchViewId,
+                      title: "Pushback Diff",
+                      desc: "Why not? & Hinglish budget cuts",
+                    },
+                    {
+                      id: "approve-section" as WorkbenchViewId,
+                      title: "Approve & Holdout",
+                      desc: "Freeze summary & check 56d holdout",
+                    },
+                  ].map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => switchView(item.id)}
+                      className="sir-transition flex cursor-pointer flex-col items-start gap-1 rounded-xl border border-[#e3e3e3] bg-white p-4 text-left hover:border-[#c9cccf] hover:bg-[#f7f7f7] dark:border-[#2e2e34] dark:bg-[#202024] dark:hover:bg-[#26262b]"
+                    >
+                      <span className="text-[13px] font-semibold text-[#1a1a1a] dark:text-white">
+                        {item.title} →
+                      </span>
+                      <span className="text-[12px] text-[#616161] dark:text-[#a1a1aa]">
+                        {item.desc}
+                      </span>
+                    </button>
+                  ))}
+                </section>
+              </>
+            ) : null}
+
+            {activeNav === "kpi-section" ? (
+              <div className="flex flex-col gap-5">
+                <div>
+                  <h1 className="text-[20px] font-bold tracking-tight text-[#1a1a1a] dark:text-white">
+                    Budget &amp; Views KPI
+                  </h1>
+                  <p className="text-[13px] text-[#616161] dark:text-[#a1a1aa]">
+                    Currency allocation (₹) separated cleanly from projected views and risk-return frontier.
+                  </p>
+                </div>
+                <KpiSummaryRow
+                  plan={planData?.plan ?? undefined}
+                  monteCarlo={planData?.monte_carlo}
+                  planSummary={planData?.plan_summary}
+                  budgetAssumed={Boolean(engineState.budget_assumed)}
+                />
+                <div className="polaris-tech-scope flex flex-col gap-5">
+                  <KpiStrip
+                    plan={planData?.plan ?? undefined}
+                    monteCarlo={planData?.monte_carlo}
+                    solveMs={planData?.solve_ms ?? null}
+                    updating={planBusy}
+                    budgetAssumed={Boolean(engineState.budget_assumed)}
+                  />
+                  <section className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+                    <ParetoChart
+                      frontier={planData?.pareto_frontier ?? []}
+                      activeRisk={engineState.risk_aversion}
+                      onSelectRisk={(lam) => {
+                        playUiSound("step", soundEnabled);
+                        executePlan(buildReq({ risk_aversion: lam, use_goal_parser: false }), true);
+                      }}
+                    />
+                    <MonteCarloChart monteCarlo={planData?.monte_carlo} />
+                  </section>
                 </div>
               </div>
+            ) : null}
 
-              <KpiStrip
-                plan={planData?.plan ?? undefined}
-                monteCarlo={planData?.monte_carlo}
-                solveMs={planData?.solve_ms ?? null}
-                updating={planBusy}
-                budgetAssumed={Boolean(engineState.budget_assumed)}
-              />
-
-              <section className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-                <ParetoChart
-                  frontier={planData?.pareto_frontier ?? []}
-                  activeRisk={engineState.risk_aversion}
-                  onSelectRisk={(lam) =>
-                    executePlan(buildReq({ risk_aversion: lam, use_goal_parser: false }), true)
-                  }
+            {activeNav === "creators-section" ? (
+              <div className="flex flex-col gap-5">
+                <div>
+                  <h1 className="text-[20px] font-bold tracking-tight text-[#1a1a1a] dark:text-white">
+                    Creator Allocation
+                  </h1>
+                  <p className="text-[13px] text-[#616161] dark:text-[#a1a1aa]">
+                    Discrete post bookings with simulated fees (₹), predicted view ranges, and CSV export.
+                  </p>
+                </div>
+                <CreatorAllocationTableCard
+                  plan={planData?.plan ?? undefined}
+                  planSummary={planData?.plan_summary}
+                  onInspect={(cid) => {
+                    playUiSound("step", soundEnabled);
+                    setInspectedId(cid);
+                  }}
+                  onRemoveCreator={handleToggleExclude}
                 />
-                <MonteCarloChart monteCarlo={planData?.monte_carlo} />
-              </section>
+                <div className="polaris-tech-scope">
+                  <PortfolioExplorer
+                    picks={planData?.plan?.picks ?? []}
+                    budgetInr={engineState.budget_inr}
+                    topUnpickedIds={planData?.top_unpicked_ids ?? []}
+                    newPickIds={newPickIds}
+                    onInspect={(cid) => {
+                      playUiSound("step", soundEnabled);
+                      setInspectedId(cid);
+                    }}
+                    onPushback={(msg) => {
+                      setActiveNav("pushback-section");
+                      void handlePushback(msg);
+                    }}
+                  />
+                </div>
+              </div>
+            ) : null}
 
-              <PortfolioExplorer
-                picks={planData?.plan?.picks ?? []}
-                budgetInr={engineState.budget_inr}
-                topUnpickedIds={planData?.top_unpicked_ids ?? []}
-                newPickIds={newPickIds}
-                onInspect={setInspectedId}
-                onPushback={handlePushback}
-              />
+            {activeNav === "signals-section" ? (
+              <div className="flex flex-col gap-5">
+                <div>
+                  <h1 className="text-[20px] font-bold tracking-tight text-[#1a1a1a] dark:text-white">
+                    Agent Signals &amp; Disagreement
+                  </h1>
+                  <p className="text-[13px] text-[#616161] dark:text-[#a1a1aa]">
+                    Zero-title Trend Scout velocity vs. Campaign Auditor caution and 1-post pilot resolutions.
+                  </p>
+                </div>
+                <AgentSignalsView
+                  plan={planData?.plan ?? undefined}
+                  onInspect={(cid) => {
+                    playUiSound("step", soundEnabled);
+                    setInspectedId(cid);
+                  }}
+                />
+              </div>
+            ) : null}
 
-              <FutureRevealBanner
-                futureWindow={boot?.future_window}
-                data={futureData}
-                stale={futureStale}
-                hasPicks={Boolean(planData?.plan?.picks.length)}
-                onOpen={handleRevealFuture}
-              />
+            {activeNav === "pushback-section" ? (
+              <div className="flex flex-col gap-5">
+                <div>
+                  <h1 className="text-[20px] font-bold tracking-tight text-[#1a1a1a] dark:text-white">
+                    Pushback &amp; Negotiation Diff
+                  </h1>
+                  <p className="text-[13px] text-[#616161] dark:text-[#a1a1aa]">
+                    Ask English or Hinglish counterfactuals to inspect displacement math and break-even fee targets.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+                  <div className="lg:col-span-7">
+                    <PushbackWorkbench
+                      suggestedPrompts={planData?.suggested_pushbacks ?? []}
+                      entries={wbEntries}
+                      busy={wbBusy}
+                      engineState={engineState}
+                      creatorsMap={creatorsMap}
+                      minPoolPrice={minPoolPrice}
+                      onSend={handlePushback}
+                      onClear={() => setWbEntries([])}
+                      onInspect={(cid) => {
+                        playUiSound("step", soundEnabled);
+                        setInspectedId(cid);
+                      }}
+                      onForceInclude={handleToggleForce}
+                      onConfirmOverride={handleConfirmOverride}
+                      onCancelOverride={handleCancelOverride}
+                      onAnswerClarification={(patch) => {
+                        playUiSound("step", soundEnabled);
+                        executePlan(buildReq({ ...patch, use_goal_parser: false }), true);
+                      }}
+                    />
+                  </div>
+                  <div className="flex flex-col gap-4 lg:col-span-5">
+                    <CreatorAllocationTableCard
+                      plan={planData?.plan ?? undefined}
+                      planSummary={planData?.plan_summary}
+                      onInspect={(cid) => {
+                        playUiSound("step", soundEnabled);
+                        setInspectedId(cid);
+                      }}
+                      onRemoveCreator={handleToggleExclude}
+                    />
+                  </div>
+                </div>
+              </div>
+            ) : null}
 
-              <AuditSection
-                realityBoundary={boot?.reality_boundary ?? []}
-                creators={boot?.creators ?? []}
-                picks={planData?.plan?.picks ?? []}
-                onInspect={setInspectedId}
-                onPushback={handlePushback}
-              />
-            </div>
-          ) : null}
-        </section>
+            {activeNav === "falsify-section" ? (
+              <div className="flex flex-col gap-5">
+                <div>
+                  <h1 className="text-[20px] font-bold tracking-tight text-[#1a1a1a] dark:text-white">
+                    Falsifiability &amp; Trade-Offs
+                  </h1>
+                  <p className="text-[13px] text-[#616161] dark:text-[#a1a1aa]">
+                    Explicit conditions that would invalidate this plan and what opportunity cost was traded away.
+                  </p>
+                </div>
+                <FalsifiabilityCards
+                  planSummary={planData?.plan_summary}
+                  plan={planData?.plan ?? undefined}
+                />
+              </div>
+            ) : null}
 
-        <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-400/12 pt-4 text-[11.5px] text-slate-500">
-          <span>Spend It Right — Creator Campaign Planner</span>
-          <span>Simulated fees · Verify creator quotes before contracting</span>
-        </footer>
-      </main>
+            {activeNav === "approve-section" ? (
+              <div className="flex flex-col gap-5">
+                <div>
+                  <h1 className="text-[20px] font-bold tracking-tight text-[#1a1a1a] dark:text-white">
+                    Approve &amp; Holdout Verification
+                  </h1>
+                  <p className="text-[13px] text-[#616161] dark:text-[#a1a1aa]">
+                    Freeze an auditable approval summary or test this plan against the SHA-256-locked 56-day blind holdout.
+                  </p>
+                </div>
+                <KpiSummaryRow
+                  plan={planData?.plan ?? undefined}
+                  monteCarlo={planData?.monte_carlo}
+                  planSummary={planData?.plan_summary}
+                  budgetAssumed={Boolean(engineState.budget_assumed)}
+                />
+                <ApproveHoldoutCard
+                  plan={planData?.plan ?? undefined}
+                  approvedAt={approvedAt}
+                  goalText={engineState.goal}
+                  busy={planBusy}
+                  onApprove={() => {
+                    setDemoStep(4);
+                    handleApprove();
+                  }}
+                  onDownloadApproval={handleDownloadApproval}
+                  onRevealHoldout={() => {
+                    setDemoStep(5);
+                    void handleRevealFuture();
+                  }}
+                />
+                <div className="polaris-tech-scope">
+                  <FutureRevealBanner
+                    futureWindow={boot?.future_window}
+                    data={futureData}
+                    stale={futureStale}
+                    hasPicks={Boolean(planData?.plan?.picks.length)}
+                    onOpen={handleRevealFuture}
+                  />
+                </div>
+              </div>
+            ) : null}
+
+            {activeNav === "technical" ? (
+              <div className="polaris-tech-scope flex flex-col gap-5">
+                <div>
+                  <h1 className="text-[20px] font-bold tracking-tight text-[#1a1a1a] dark:text-white">
+                    Technical Analytics &amp; Audit
+                  </h1>
+                  <p className="text-[13px] text-[#616161] dark:text-[#a1a1aa]">
+                    Authoritative v4 blind holdout evaluation, Gemini 1,000-post comparison, fraud stress tests, and 402-creator pool.
+                  </p>
+                </div>
+                <div className="rounded-lg border border-[#e3e3e3] bg-white p-3.5 text-[12px] text-[#303030] dark:border-[#2e2e34] dark:bg-[#202024] dark:text-[#d4d4d8]">
+                  <div className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#616161] dark:text-[#a1a1aa]">
+                    System &amp; API Diagnostics
+                  </div>
+                  <div className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11.5px]">
+                    <span>Parser: {engineState.compiler_mode ?? "—"}</span>
+                    <span>
+                      MILP solve: {planData?.solve_ms !== undefined ? `${planData.solve_ms.toFixed(1)} ms` : "—"}
+                    </span>
+                    <span>
+                      Utility score: {planData?.plan ? planData.plan.objective_utility.toFixed(1) : "—"}
+                    </span>
+                    <span>Cutoff: {boot?.cutoff_date ?? "—"}</span>
+                    <span>Endpoints: GET /health · GET /api/bootstrap · POST /api/plan · POST /api/pushback · POST /api/reveal-future</span>
+                  </div>
+                </div>
+                <AuditSection
+                  realityBoundary={boot?.reality_boundary ?? []}
+                  creators={boot?.creators ?? []}
+                  picks={planData?.plan?.picks ?? []}
+                  onInspect={(cid) => {
+                    playUiSound("step", soundEnabled);
+                    setInspectedId(cid);
+                  }}
+                  onPushback={(msg) => {
+                    setActiveNav("pushback-section");
+                    void handlePushback(msg);
+                  }}
+                />
+              </div>
+            ) : null}
+          </div>
+
+          <footer className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[#dcdcdc] pt-4 text-[12px] text-[#616161] dark:border-[#2a2a30] dark:text-[#8e8e98]">
+            <span>Spend It Right v4 — Quant Influencer Decision Engine</span>
+            <span>Simulated creator fees · Verify agency quotes before contracting</span>
+          </footer>
+        </main>
+      </div>
 
       <CreatorDrawer
         creatorId={inspectedId}
