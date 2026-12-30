@@ -1,184 +1,174 @@
-# Spend It Right — Quant Influencer Decision Engine
+# Spend It Right v4 — Quant Influencer Decision Engine
 
-A creator-campaign allocation prototype combining LightGBM quantile forecasting + Conformalized Quantile Regression (CQR), rule-based trend and audit signals, exact Mixed-Integer Linear Programming (MILP) optimization (`scipy.optimize.milp`), 2,000-draw Monte Carlo simulation, and two UI clients: a legacy static dashboard (`frontend/`) and a Next.js App Router dashboard (`web-ui/`).
+| Resource | Link |
+| :--- | :--- |
+| **Live Deployed App** | https://iit-guwhati.vercel.app |
+| **Public GitHub Repo** | https://github.com/aryanramani1/IIT_GUWHATI |
+| **Technical Report PDF (5 pages)** | [docs/Spend_It_Right_Report_v4.pdf](docs/Spend_It_Right_Report_v4.pdf) |
+| **2-Minute Live Demo Video** | `[ADD_UNLISTED_VIDEO_URL_BEFORE_SUBMIT]` *(script: [docs/DEMO_VIDEO_SCRIPT_2MIN.md](docs/DEMO_VIDEO_SCRIPT_2MIN.md))* |
 
-> All reported benchmark metrics in this README, `web-ui/`, and `frontend/` come strictly from [`eval/EVAL_REPORT.md`](eval/EVAL_REPORT.md).
+Spend It Right v4 is a privacy-first, quant-rigorous creator campaign planner for Indian consumer brands. It replaces follower-count guesswork with **causally trained quantile view forecasts (LightGBM + CQR)**, **zero-title Trend Scout & Campaign Auditor agents**, a **Mixed-Integer Linear Program (MILP)** optimizer with break-even shadow pricing, and a **Gemini English/Hinglish intent compiler** guarded by a **deterministic 0-invented-numbers verifier**.
 
 ---
 
-## System Design
+## System Architecture
 
 ```mermaid
-flowchart TD
-    A["YouTube Data API v3 (2026-12-28 snapshot)"] --> B["Anonymization & Pre-Cutoff Features (scripts/)"]
-    B --> C["LightGBM Quantile + CQR Forecaster (ml/)"]
-    B --> D["Trend Scout & Campaign Auditor (ml/)"]
-    C --> E["Exact MILP Optimizer & Counterfactual Engine (backend/optimizer.py)"]
-    D --> E
-    U["Manager Goal / Pushback"] --> F["FastAPI Intent Layer (backend/app.py)"]
-    F -->|"Structured JSON only (no LLM numbers)"| G["Gemini API (optional)"]
-    F -->|"Visible backup rules fallback"| H["Deterministic Rule Parser"]
-    G --> E
-    H --> E
-    E --> I["Plain-Language Plan, Override Confirmation & Technical Details (web-ui/ + frontend/)"]
-    E --> J["Independent Evaluation Suite (eval/)"]
+flowchart LR
+    A["YouTube Data API v3<br/>(Zero-Title Ingest:<br/>402 creators, 7 niches,<br/>66,920 posts)"] --> B["Causal Features<br/>(36 features, 0 text cols,<br/>0 subscriber count in ML)"]
+    B --> C["LightGBM Quantile + CQR<br/>(q10 / q50 / q90,<br/>q_hat = +0.083451)"]
+    A --> D["Trend Scout Agent<br/>(20 topics: 11 Growing,<br/>5 Stable, 4 Fading)"]
+    A --> E["Campaign Auditor Agent<br/>(402 audited: 158 clean,<br/>244 flagged, 85 pilot-capped)"]
+    C --> F["MILP Portfolio Optimizer<br/>(40% cap, max 2 posts,<br/>0.78 overlap, risk λ)"]
+    D --> F
+    E --> F
+    G["Gemini 3.5 Flash-Lite<br/>(EN / Hinglish Intent JSON<br/>+ Deterministic Rules Fallback)"] --> F
+    F --> H["Programmatic Numeric Verifier<br/>(0 LLM-Invented Numbers Guard)"]
+    H --> I["Next.js Live App<br/>(Vercel + Render FastAPI)<br/>5-Step Guided Demo"]
 ```
 
 ---
 
-## Data Source
+## 1. Data & Zero-Title Privacy
 
-- **Source:** Public channel and video metadata collected via YouTube Data API v3 (`scripts/collect_dataset.py`).
-- **Snapshot date:** `2026-12-28` (single point-in-time snapshot; cumulative lifetime counts).
-- **Scale:** `55` anonymized creators (`C01`–`C55`) across `4` niches (`fitness_wellness`: 16, `college_lifestyle`: 15, `skincare_beauty`: 13, `tech_gadgets`: 11) and `5` subscriber tiers (`mid`: 18, `macro`: 13, `mega`: 9, `micro`: 8, `nano`: 7).
-- **Posts:** `3,941` anonymized posts spanning `2021-03-15` to `2026-12-21` (`2,087` Shorts, `419` sponsored signals).
-- **Temporal splits** (`data/split_metadata.json`, cutoff `2026-10-24T23:59:59Z`): `train` = `1,738`, `calib` = `954`, `test` (unseen holdout) = `1,084` (`51` active creators; `4` silent).
-- **Pricing:** Simulated (not real agency quotes): `round_5000(clip(5000 + 25 * subs^0.66, 15000, 950000))`.
-- **Privacy:** Channel names, handles, IDs, and URLs are replaced with synthetic IDs (`C01`–`C55`) and `[CREATOR]` / `@handle` / `[LINK]` tokens in anonymized datasets.
+All public datasets in `data/` use a strict **zero-title privacy schema**: pre-publish numeric, topic, format, and sponsorship flags are extracted in memory before raw video titles, descriptions, tags, channel names, creator handles, channel IDs, video IDs, URLs, emails, and phone numbers are dropped. Raw API responses remain strictly in gitignored `.private_raw_cache/`.
 
----
+| Split | Date Window (UTC) | Raw Posts | Feature-Ready Rows | Creators | SHA-256 Lock |
+| :--- | :--- | ---: | ---: | ---: | :--- |
+| **Train** | `2013-12-24` to `< 2026-09-14` | 44,790 | 43,636 | 402 | `4af654579298d62a...` |
+| **Calibration** | `2026-09-14` to `< 2026-10-29` (45d) | 10,057 | 10,005 | 402 | `7d0e445d07890d36...` |
+| **Blind Holdout** | `2026-10-29` to `2026-12-23` (56d) | **12,073** | **12,073** | **371 active / 31 silent** | `44b3e5580f4e1aa889af2e22e09774c1c7baf068e99d82ccdf64dbe6926c95cb` |
+| **Total** | Snapshot `2026-12-30` | **66,920** | **65,714** | **402 (7 niches)** | Locked in `eval/blind_holdout_lock.json` |
 
-## Repository Layout
-
-| Path | Purpose |
-|---|---|
-| `backend/app.py` | FastAPI server serving `/api/bootstrap`, `/api/plan`, `/api/pushback`, `/api/reveal-future`, and `frontend/` static assets |
-| `backend/optimizer.py` | Exact MILP optimizer, counterfactual "Why not?" analysis, shadow-price break-even negotiation, 7-point Pareto frontier, and Monte Carlo simulation |
-| `ml/` | LightGBM quantile training, CQR calibration, Trend Scout & Campaign Auditor builders, and baseline/audit scripts |
-| `scripts/` | Dataset collection (`collect_dataset.py`) and feature engineering (`build_features.py`) |
-| `data/` | Anonymized post/creator CSVs, simulated pricing table, trained LightGBM artifacts (`ml/artifacts/`), and historical metadata |
-| `frontend/` | Lightweight static HTML/CSS/JS frontend served directly by FastAPI at `/` |
-| `web-ui/` | Next.js (App Router) + React + TypeScript + Tailwind CSS + GSAP frontend proxying `/api/*` to FastAPI |
-| `eval/` | Independent rolling backtest, ablations, price stress tests, and `EVAL_REPORT.md` |
+- **7 Niches (creators / total posts):** `fashion_lifestyle` (60 / 9,886), `fitness_nutrition` (58 / 10,205), `tech_gadgets` (58 / 10,021), `skincare_beauty` (58 / 9,722), `cooking_food` (58 / 9,479), `finance_student` (57 / 9,115), `college_education` (53 / 8,492).
+- **1,206** initial posts (first 3 prior posts per creator) dropped causally; zero NaNs; `leakage_unit_test_passed = true`; `subscriber_count_in_ml_features = false`.
+- **Part 5 Full-Repo Privacy Audit (`eval/part5_verify_results.json`):** `121` unignored files scanned — `0` forbidden title/tag/description/ID columns, `0` YouTube `UC...` channel IDs, `0` creator handles in data/eval/docs/ui, `0` YouTube URLs in data/eval, `0` emails, `0` Indian phone numbers, `0` API keys.
 
 ---
 
-## Quick Start
+## 2. Blind Holdout Prediction & 1,000-Post Gemini Baseline
 
-### 1. Python Backend (`http://127.0.0.1:8000`)
+Source: `eval/v4_part2_results.json` (single-pass evaluation on locked Blind Holdout; zero tuning after lock).
 
-```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
+### Full Blind Holdout (`n = 12,073` posts, `371` active creators)
+
+| Predictor | Log-MAE | MdAPE | Within 2x | 80% Coverage | Median H/L Width |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **LightGBM + CQR (v4)** | **0.8632** | **60.04%** | **53.42%** | **77.57%** *(raw 74.25%)* | **13.21x** *(hi/lo vol: 20.66x / 8.59x)* |
+| Recent Median (last 10) | 0.9192 | 63.39% | 51.03% | — | — |
+| Recent Average (last 10) | 1.1717 | 93.02% | 39.57% | — | — |
+
+- **Paired creator-clustered bootstrap (`Model - Recent Median`, 10,000 draws, seed 42):**
+  - Log-MAE: **-0.0560** (`[-0.0747, -0.0378]`, better in **100.0%** of draws)
+  - Within 2x: **+2.39 pp** (`[+1.29, +3.45]`, better in **100.0%** of draws)
+- **Per-Niche Wins (beats Recent Median on Log-MAE in 7 / 7 niches):**
+
+| Niche | Posts | Creators | Model Log-MAE | RecMed Log-MAE | Within 2x | 80% Cov | H/L Width |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `college_education` | 1,410 | 47 | **0.8371** | 0.8992 | 54.82% | 76.24% | 12.34x |
+| `cooking_food` | 1,527 | 52 | **0.9597** | 1.0665 | 50.23% | 76.36% | 16.38x |
+| `fashion_lifestyle` | 1,822 | 57 | **0.9071** | 0.9258 | 54.67% | 76.67% | 12.45x |
+| `finance_student` | 1,900 | 48 | **0.8250** | 0.8709 | 54.47% | 79.84% | 12.74x |
+| `fitness_nutrition` | 1,574 | 55 | **0.8598** | 0.9254 | 52.54% | 76.49% | 12.49x |
+| `skincare_beauty` | 1,500 | 56 | **0.8531** | 0.9215 | 53.80% | 76.20% | 11.98x |
+| `tech_gadgets` | 2,340 | 56 | **0.8215** | 0.8634 | 53.16% | 79.62% | 14.13x |
+
+### Matched 1,000-Post Gemini Baseline (`gemini-3.5-flash-lite`, `0` failed, 50 batches of 20, seed 42)
+
+| Predictor | Log-MAE | MdAPE | Within 2x | 80% Coverage | Median H/L Width |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **LightGBM + CQR (v4)** | **0.8424** | **59.26%** | **54.90%** | **78.80%** | **12.93x** |
+| Recent Median (last 10) | 0.9067 | 62.68% | 51.60% | — | — |
+| Gemini (`gemini-3.5-flash-lite`) | 0.9115 | 65.37% | 51.20% | 68.20% | 8.39x |
+| Recent Average (last 10) | 1.2136 | 103.24% | 38.40% | — | — |
+
+- **Bootstrap (`Model - Gemini`, 296 creators, 10,000 draws, seed 42):** Log-MAE **-0.0691** (`[-0.0972, -0.0418]`), Within 2x **+3.70 pp** (`[+1.05, +6.45]`), Interval Score `IS_log1p` **-0.4160** (`[-0.5724, -0.2704]`).
+
+### Promotion Gates (v2 Reference `1,084` Posts vs v4)
+
+| Gate | Status | Details |
+| :--- | :---: | :--- |
+| Gate 1: Blind Holdout SHA-256 & Zero Leakage | **PASS** | Hash verified; leakage unit test passed |
+| Gate 2: Beats Recent Median (12,073) & Gemini (1,000) | **PASS** | Both 95% Log-MAE CIs strictly below 0 |
+| Gate 3: Full-Pool 80% Coverage in 78%–82% | **FAIL** | **77.57%** (`-0.43 pp` below 78%; calibration was 80.02%; Gemini subset 78.80%) |
+| Gate 4: Median H/L Width vs v2 `13.95x` | **IMPROVED** | **13.21x** (`-0.74x` narrower vs v2; Gemini subset `12.93x`) |
+| Gate 5: Repo Isolation & `.env` Hygiene | **PASS** | `.env` and `.private_raw_cache/` gitignored & untracked |
+
+---
+
+## 3. Agents, Stress Tests & 21-Run Portfolio Backtest
+
+Source: `eval/v4_part3_results.json` (zero raw titles read; strict pre-cutoff data `< 2026-10-29`).
+
+- **Zero-Title Intelligence:** `20` topics (`11` Growing, `5` Stable, `4` Fading) and `402` creators audited (`158` clean, `244` flagged, `85` pilot-capped `< 0.80`).
+- **Trend Scout Directional Hit Rate (Blind Holdout):**
+  - Pairwise Growing > Fading: **42 / 44 (95.45%)**; Growing > Fading median relative views: **100.0%**
+  - Topic-level relative median ratio: **1.962x** (`[1.403, 3.411]`); Post-level exclusive: **1.797x** (`[1.500, 2.179]`)
+  - Pre-to-holdout median ratio: **1.252x** (`[0.927, 1.589]`); Growing > `1.0x` niche baseline: **36.36%**
+- **Campaign Auditor Synthetic Fraud Stress Test (`158` clean base, `32` injected = `20.25%`, seed 42):**
+  - Detection: **Precision 100.00%**, **Recall 28.12%**, **F1 43.90%**, Pilot-capped **0.00%**
+  - By pattern: `view_spike_low_eng` **8/11 (72.73%)**, `stealth_gradual_inflation` **1/10 (10.00%)**, `bot_comment_distortion` **0/11 (0.00%)**
+  - Average fraud spend % across 21 stress runs (`₹5L`, `₹10L`, `₹20L`): Full **28.19%** vs Greedy **29.30%** (`-1.11 pp`) vs No-Auditor **29.94%** (`-1.75 pp`); organic views retained **40,478,952** vs Greedy **40,465,517** (`1.000x`).
+
+### 21-Run Portfolio Backtest (7 Niches x `₹6L / ₹10L / ₹15L`, Cap 40%, Max 2 Posts, Risk 0.35)
+
+| Comparison | Runs | W / T / L | Median Ratio [95% CI] | p10 | Worst Case |
+| :--- | ---: | :---: | :--- | ---: | :--- |
+| **Full vs Most-Followed** | 21 | **21 / 0 / 0** | **4.024x** `[2.133, 5.980]` | 1.566x | 1.275x (`skincare_beauty / ₹10L`) |
+| **Full vs Greedy Med Views/Price** | 21 | **17 / 0 / 4** | **1.059x** `[1.023, 1.166]` | 0.977x | 0.724x (`skincare_beauty / ₹10L`) |
+| ML+MILP (no A2/A3) vs Greedy | 21 | 17 / 0 / 4 | 1.096x `[1.052, 1.246]` | 0.879x | 0.648x (`skincare_beauty / ₹10L`) |
+| **Full vs ML+MILP (no A2/A3)** | 21 | **7 / 3 / 11** | **0.982x** `[0.933, 1.021]` | 0.911x | 0.858x (`fitness_nutrition / ₹6L`) |
+| Greedy Med VPP vs Most-Followed | 21 | 20 / 0 / 1 | 2.380x `[2.013, 5.128]` | 1.694x | 0.866x (`finance_student / ₹15L`) |
+
+> **Honest takeaway:** On raw realized views, adding Agents 2 & 3 trails ML+MILP alone (`7/3/11`, `0.982x` median) because Trend/Auditor penalties deliberately trade raw median chase for volatility/flag caution. Most of the headline gap vs Most-Followed comes from simulated subscriber-tier pricing where Greedy alone wins `20/0/1` (`2.380x`).
+
+---
+
+## 4. AI-Native Experience & Verification
+
+- **English + Hinglish Pushback:** Supports `"budget 6 lakh kar do"`, `"C302 ko kyun nahi liya"`, `"risky creators hata do"`, `"sirf cooking creators chahiye"`, `"only cooking creators"`, and out-of-scope `"only gaming creators"` (asks 1 clarifying question). Word-boundary currency guard prevents `"only cooking creators"` from mutating budget.
+- **0-Invented-Numbers Verifier (`backend/numeric_verifier.py`):** Post-checks outgoing prose against authoritative plan/CQR/agent/user numbers. Negative unit test injected 4 fake tokens (`9,876,543`, `+47.3%`, `7.8x`, `₹2,50,000`) and blocked all 4 (`verified: false, blocked: true`).
+- **5-Step Guided Demo & Cold-Start Defense:** Top strip steps reviewers through: (1) Skincare `₹10L` Goal (`7` picks, `₹16.33L` expected), (2) dynamic `Why not C302?` (40% cap block + `₹3,95,000` break-even target, `-58.4%`), (3) `budget 6 lakh kar do` Before/After diff (`C340` dropped, `C307` added, avg reliability `0.931 → 0.886`), (4) Approve Plan with override audit, (5) Reveal locked Blind Holdout (`₹10L`: `4.04M` actual vs `488K` MF, `8.28x`; `₹6L`: `785K` vs `71K` MF, `11.04x`). Live backend is always tried first; Render cold starts display `"Waking up backend API…"` with auto-retry and an optional **Instant Cached v4 Demo Mode** button powered by real pre-computed v4 outputs (`web-ui/public/cached_demo_v4.json`).
+- **Verification Suite Results:** `scripts/verify_part4.py` (`PASS` in both `rule_fallback` and live `normal` modes; `GET /health` → `{"status":"ok","version":"v4","creators":402,"niches":7}`; `web-ui` `tsc`/`lint`/`build` exit `0`) and `scripts/verify_part5.py` (all 6/6 checks `PASS`, exit `0`).
+
+---
+
+## 5. Honest Limitations (Reality Boundary)
+
+1. **Simulated fees:** `simulated_price_inr` uses a monotonic subscriber-tier formula, not live agency quotes.
+2. **Whole-plan interval unvalidated:** Full Blind Holdout post-level 80% coverage landed at `77.57%` (`-0.43 pp` below 78% Gate 3); plan-level low-to-high bands are labeled *"not validated for a whole plan"*.
+3. **Auditor blind spots:** Rule-based Auditor catches view spikes with low engagement (`72.73%`), but misses bot-comment distortion (`0.00%`) and gradual stealth inflation (`10.00%`).
+4. **Post-hoc subscriber snapshot:** `subscriber_count_snapshot` (`2026-12-30`) is excluded from ML features, but feeds simulated pricing and Most-Followed ranking.
+5. **Viral shocks & silence:** 3x+ viral spikes cannot be predicted pre-publish; silent creators score 0 views in holdout windows.
+6. **Legacy optimizer cross-niche map:** Unmodified `backend/optimizer.py` applies weight `1.00` to `skincare_beauty`/`tech_gadgets` and default `0.40` to the 5 newer v4 niche keys when multiple niches are active together (noted transparently in API `plan_summary.niche_weight_note` and UI).
+
+---
+
+## 6. Reproducibility & Deployment
+
+### One-Command v4 Metrics Summary
+```bash
+python eval/reproduce_v4_all.py
+```
+
+### Verification Suites
+```bash
+python scripts/verify_part4.py
+python scripts/verify_part5.py
+```
+
+### Run Locally
+```bash
+# Backend (from repo root)
 pip install -r requirements.txt
 uvicorn backend.app:app --host 127.0.0.1 --port 8000
-```
 
-- Legacy static UI is served directly at `http://127.0.0.1:8000/`.
-- Optional `.env` keys (never committed): `YOUTUBE_API_KEY` (only needed to re-run `scripts/collect_dataset.py`), `GEMINI_API_KEY` (optional structured-intent parser for goals/pushback; falls back visibly to deterministic rules when unset or failing), `GEMINI_MODEL` (defaults to `gemini-3.5-flash-lite`).
-
-### 2. Next.js Frontend (`http://localhost:3000`)
-
-```powershell
+# Frontend (separate terminal)
 cd web-ui
 npm install
 npm run dev
 ```
 
-Verify TypeScript, lint, and production build inside `web-ui/`:
-
-```powershell
-npx tsc --noEmit
-npm run lint
-npm run build
-```
-
-`/api/*` requests proxy to `http://127.0.0.1:8000` (override with `BACKEND_URL`).
-
-### 3. Re-Run Independent Evaluation
-
-```powershell
-python eval/run_evaluation.py
-```
-
-Writes `eval/evaluation_results.json`, `eval/base_comparison_runs.csv`, `eval/price_stress_runs.csv`, and `eval/cqr_per_cutoff.csv`.
-
----
-
-## Evaluation Summary (Source: `eval/EVAL_REPORT.md`)
-
-Strict pre-cutoff candidate pool (`pre_cutoff_posts >= 3`; silent future creators score `0` views). Budgets: **₹6L / ₹10L / ₹15L**, primary cap **40%**, max **2 posts/creator**, identical simulated prices across strategies.
-
-### Strategy Comparisons (`cap = 40%`, unless noted)
-
-| Scenario | Split | Comparison | n | W / T / L | Median Lift | Worst-Case Ratio |
-|---|---|---|---:|---:|---:|---|
-| Base | Rolling (5 cutoffs) | Full vs Greedy Med Views/Price | 15 | 6 / 0 / 9 | 0.992× (-0.83%) | 0.542× (`2026-07-03`, 6L) |
-| Base | Holdout (`2026-10-25`) | Full vs Greedy Med Views/Price | 3 | 3 / 0 / 0 | 1.200× (+20.01%) | 1.139× (`2026-10-25`, 10L) |
-| Base | All | Full vs Greedy Med Views/Price | 18 | 9 / 0 / 9 | 1.002× (+0.17%) | 0.542× (`2026-07-03`, 6L) |
-| Base | Rolling (5 cutoffs) | Full vs Most-Followed | 15 | 15 / 0 / 0 | 3.721× (+272.05%) | 1.662× (`2026-07-31`, 6L) |
-| Base | Holdout (`2026-10-25`) | Full vs Most-Followed | 3 | 3 / 0 / 0 | 2.846× (+184.63%) | 2.647× (`2026-10-25`, 15L) |
-| Base | All | Full vs Most-Followed | 18 | 18 / 0 / 0 | 3.488× (+248.83%) | 1.662× (`2026-07-31`, 6L) |
-| Base | All | Greedy Med VPP vs Most-Followed | 18 | 18 / 0 / 0 | 3.884× (+288.44%) | 1.676× (`2026-07-31`, 6L) |
-| Base | Rolling (5 cutoffs) | Full vs ML+MILP (no A2/A3) | 15 | 3 / 6 / 6 | 1.000× (+0.00%) | 0.754× (`2026-07-31`, 6L) |
-| Base | Holdout (`2026-10-25`) | Full vs ML+MILP (no A2/A3) | 3 | 1 / 0 / 2 | 0.997× (-0.25%) | 0.996× (`2026-10-25`, 10L) |
-| Base | All | Full vs ML+MILP (no A2/A3) | 18 | 4 / 6 / 8 | 1.000× (+0.00%) | 0.754× (`2026-07-31`, 6L) |
-| Base | Rolling (5 cutoffs) | ML+MILP (no A2/A3) vs Greedy | 15 | 8 / 0 / 7 | 1.022× (+2.23%) | 0.542× (`2026-07-03`, 6L) |
-| Base | Holdout (`2026-10-25`) | ML+MILP (no A2/A3) vs Greedy | 3 | 3 / 0 / 0 | 1.190× (+18.97%) | 1.143× (`2026-10-25`, 10L) |
-| Base | Holdout 10L | Full vs Raw LLM (`claude`)* | 1 | 1 / 0 / 0 | 1.068× (+6.80%) | 1.068× (`2026-10-25`, 10L) |
-| Base | Rolling / 6L / 15L | Full vs Raw LLM (`claude`)* | — | No saved JSON | — | Campaign-selection JSON exists for Holdout 10L only |
-| Cap 100% | All | Full vs Most-Followed | 18 | 13 / 0 / 5 | 1.128× (+12.83%) | 0.198× (`2026-07-03`, 15L) |
-| Cap 100% | All | Full vs Greedy Med Views/Price | 18 | 6 / 4 / 8 | 1.000× (+0.00%) | 0.192× (`2026-07-03`, 15L) |
-| Cap 100% | All | Full vs ML+MILP (no A2/A3) | 18 | 2 / 9 / 7 | 1.000× (+0.00%) | 0.292× (`2026-07-03`, 15L) |
-| First-K Posts | Rolling (5 cutoffs) | Full vs Greedy Med Views/Price | 15 | 7 / 0 / 8 | 0.972× (-2.76%) | 0.375× (`2026-07-03`, 6L) |
-| First-K Posts | Holdout (`2026-10-25`) | Full vs Greedy Med Views/Price | 3 | 3 / 0 / 0 | 1.174× (+17.37%) | 1.102× (`2026-10-25`, 6L) |
-
-*\*Future-knowledge caveat: saved `data/llm_baseline_response.json` (`claude`) was prompted on only the 51 active holdout creators (omitting silent `C17`, `C21`, `C31`, `C33`).*
-
-### Price Stress Tests (`cap = 40%`, fixed seeds, 396 runs)
-
-| Stress Scenario | Split | Comparison | n | W / T / L | Median Lift | Worst-Case Ratio |
-|---|---|---|---:|---:|---:|---|
-| `noise_pm20` (`101..110`) | Rolling | Full vs Greedy | 150 | 56 / 0 / 94 | 0.980× (-2.02%) | 0.325× (`2026-07-03`, 15L, s=103) |
-| `noise_pm20` (`101..110`) | Holdout | Full vs Greedy | 30 | 29 / 0 / 1 | 1.128× (+12.84%) | 0.985× (`2026-10-25`, 15L, s=110) |
-| `noise_pm20` (`101..110`) | All | Full vs ML+MILP (no A2/A3) | 180 | 42 / 56 / 82 | 1.000× (+0.00%) | 0.353× (`2026-07-03`, 15L, s=103) |
-| `noise_pm30` (`201..210`) | Rolling | Full vs Greedy | 150 | 59 / 1 / 90 | 0.975× (-2.45%) | 0.487× (`2026-07-03`, 6L, s=210) |
-| `noise_pm30` (`201..210`) | Holdout | Full vs Greedy | 30 | 30 / 0 / 0 | 1.179× (+17.89%) | 1.005× (`2026-10-25`, 10L, s=209) |
-| `noise_pm30` (`201..210`) | All | Full vs ML+MILP (no A2/A3) | 180 | 34 / 55 / 91 | 0.997× (-0.35%) | 0.640× (`2026-07-31`, 6L, s=203) |
-| `size_bias_mega_tax` (`+0.20`) | Rolling | Full vs Greedy | 15 | 4 / 0 / 11 | 0.938× (-6.15%) | 0.628× (`2026-07-31`, 6L) |
-| `size_bias_mega_tax` (`+0.20`) | Holdout | Full vs Greedy | 3 | 3 / 0 / 0 | 1.207× (+20.74%) | 1.109× (`2026-10-25`, 15L) |
-| `size_bias_small_premium` (`-0.20`) | Rolling | Full vs Greedy | 15 | 8 / 2 / 5 | 1.002× (+0.17%) | 0.730× (`2026-07-03`, 6L) |
-| `size_bias_small_premium` (`-0.20`) | Holdout | Full vs Greedy | 3 | 3 / 0 / 0 | 1.175× (+17.46%) | 1.067× (`2026-10-25`, 15L) |
-
-Campaign-selection `Raw LLM (claude)` on stress scenarios has no saved perturbed-price JSON. (For live post-level Gemini forecasting on all 1,084 holdout posts, see below.)
-
-### Full-Pool Post-Level CQR Coverage, Width & Log-MAE
-
-| Scope | Posts (`n`) | 80% CQR Cov | Median Width (`H/L`) | Model Log-MAE | Recent-Med Log-MAE | MdAPE (Model vs Med) | Within 2× |
-|---|---:|---:|---:|---:|---:|---|---:|
-| Rolling (5 cutoffs) | 1,704 | 79.99% | 14.93× | 0.8662 | 0.9016 | 61.75% vs 64.23% | 52.1% |
-| Holdout (`2026-10-25`) | 1,084 | 80.72% | 13.95× | 0.8141 | 0.8576 | 59.36% vs 63.22% | 53.8% |
-| All Evaluated | 2,788 | 80.27% | 14.58× | 0.8460 | 0.8845 | 60.94% vs 63.83% | 52.8% |
-
-### Holdout Post-Level LLM Baseline (`eval/run_llm_post_baseline.py`)
-
-Model: `gemini-3.5-flash-lite` · Run date: `2026-12-29T08:21:17Z` · Single run, frozen prompt & post list, `0` failed calls (`1,084/1,084` valid, exact same 36 pre-publish model features + 3 `expm1` inverses, zero actual views sent).
-
-| Method | `n` | Log-MAE | MdAPE | Within 2× | 80% Coverage | Median H/L Width |
-|---|---:|---:|---:|---:|---:|---:|
-| LightGBM + CQR Model | 1,084 | **0.8141** | **59.36%** | **53.8%** | **80.72%** | 13.95× |
-| Recent Average (10) | 1,084 | 1.0789 | 90.44% | 43.5% | N/A (point) | — |
-| Recent Median (10) | 1,084 | 0.8576 | 63.22% | 52.3% | N/A (point) | — |
-| Gemini (`gemini-3.5-flash-lite`) | 1,084 | 0.8546 | 63.31% | 52.5% | 65.31% | 6.43× |
-
-### Paired Cluster Bootstrap by Creator (`10,000` draws, seed `42`, `n = 1,084` posts across `51` creators)
-
-Saved predictions only (`eval/run_paired_bootstrap.py`, `eval/paired_bootstrap_results.json`). **Note:** Gemini saw **`20` posts per API call** (shuffled with seed `42`; last batch had `4` posts).
-
-| Comparison (`model - other`) | Metric | Obs Diff | 95% CI | Model Better % | Excludes 0 |
-|---|---|---:|---|---:|---|
-| Model vs Gemini | Log-MAE *(lower better)* | **-0.0404** | `[-0.0558, -0.0262]` | 100.00% | Yes |
-| Model vs Gemini | Within 2× (pp) *(higher better)* | +1.29 | `[-0.92, +3.52]` | 86.44% | No |
-| Model vs Gemini | 80% Interval Score, `log1p` *(lower better)* | **-0.3244** | `[-0.4672, -0.1765]` | 100.00% | Yes |
-| Model vs Gemini | 80% Interval Score, raw views *(lower better)* | +63,242 | `[-7,264, +161,026]` | 4.22% | No |
-| Model vs Recent Median | Log-MAE *(lower better)* | **-0.0435** | `[-0.0731, -0.0155]` | 99.94% | Yes |
-| Model vs Recent Median | Within 2× (pp) *(higher better)* | +1.48 | `[-1.61, +4.70]` | 80.59% | No |
-
-### Known Limitations
-
-- **Simulated pricing:** Prices follow `round_5000(clip(5000 + 25 * subs^0.66, 15000, 950000))` — no real agency quotes or invoices exist. Low-view, high-subscriber creators (e.g., `C25`: `1.67M` subs, `₹325K/post`, `2,843` pre-cutoff median views) heavily penalize Most-Followed at the 40% cap.
-- **Snapshot limitations:** `subscriber_count_snapshot` (`2026-12-28`, post-holdout) feeds simulated pricing, Most-Followed ranking, unpicked sorting, and initial channel selection/survivorship. `views`, `likes`, `comments`, `likes_hidden`, `comments_disabled`, titles, and tags reflect cumulative `2026-12-28` state rather than fixed day-7 / day-30 post-publish snapshots. `max_videos=75` introduces recency skew.
-- **Agents 2 & 3 on raw views:** In `eval/EVAL_REPORT.md`, adding Trend Scout and Campaign Auditor did not improve raw realized view yield over ML+MILP alone (`4/6/8` overall, `1.000×` median, worst `0.754×`).
-- **Holdout reuse risk:** `v2` labels in `ml/` and `scripts/` indicate pipeline design iterated while inspecting the `2026-10-25` holdout.
-- **Portfolio-level `Raw LLM (claude)` scope:** Saved campaign-selection JSON exists only for `2026-10-25`, ₹10L, `40%` cap (51 active creators). Post-level holdout forecasting with `gemini-3.5-flash-lite` has now been run on all `1,084` holdout posts (see above); rolling/stress portfolio-level LLM selection runs have no saved JSON.
-- **Unavailable historical data:** Point-in-time historical subscriber counts, day-7/day-30 post views, and real agency invoices are unavailable in `data/`.
+### Cloud Deployment Config
+- **Render (Backend):** Build `pip install -r requirements.txt` · Start `uvicorn backend.app:app --host 0.0.0.0 --port $PORT` · Health check `/health` · Env: `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `CORS_ORIGINS=https://iit-guwhati.vercel.app`.
+- **Vercel (Frontend):** Root directory `web-ui` · Env: `BACKEND_URL` (or `NEXT_PUBLIC_API_URL`) pointing to the Render service URL. `next.config.ts` rewrites `/health` and `/api/:path*` to the backend.
