@@ -172,3 +172,14 @@ npm run dev
 ### Cloud Deployment Config
 - **Render (Backend):** Build `pip install -r requirements.txt` · Start `uvicorn backend.app:app --host 0.0.0.0 --port $PORT` · Health check `/health` · Env: `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `CORS_ORIGINS=https://iit-guwhati.vercel.app`.
 - **Vercel (Frontend):** Root directory `web-ui` · Env: `BACKEND_URL` (or `NEXT_PUBLIC_API_URL`) pointing to the Render service URL. `next.config.ts` rewrites `/health` and `/api/:path*` to the backend.
+
+### Post-Lock Calibration & Isolated Unseen Slice (`eval/v4_new_unseen_results.json`)
+
+> **Integrity Note:** The SHA-256 locked Blind Holdout (`n = 12,073`, `2026-10-29` to `2026-12-23`, `q_hat = 0.083451`, **77.57%** coverage, **13.21x** median H/L width) and all existing benchmark artifacts remain untouched and unchanged.
+
+- **Calibration Split (`n = 10,005`) `q_hat` Check:**
+  - Frozen `q_hat = 0.083451` yields **80.01%** empirical coverage (`14.83x` median H/L width).
+  - Minimum `q_hat = 0.029257` reaches **78.01%** coverage on the calibration split (`13.31x` median H/L width).
+- **Isolated New Unseen Mature Slice (`n = 2,328` causal predictions across `18` unseen creators `U001–U018`, `2,382` mature `>=7d` posts, zero overlap with the 402 main creators or locked holdout):**
+  - **LightGBM + CQR (`q_hat = 0.083451`):** **0.8338** Log-MAE (vs. **0.8632** Recent Median), **60.11%** MdAPE, **54.25%** Within 2x, **82.09%** 80% coverage, and **14.61x** median H/L width.
+  - **Caveat:** `fashion_lifestyle` is not represented among these `18` unseen creators (`U001–U018`), and creator-clustered bootstrap CIs (`n = 18` clusters) include `0`.
