@@ -1,0 +1,19 @@
+creator_id,primary_niche,subscriber_count_snapshot,subscriber_tier,channel_video_count_snapshot,total_posts_collected,date_span_days,snapshot_date,cohort_note
+U001,college_education,1140000,macro,4699,145,37,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U002,college_education,475000,mid,2757,148,31,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U003,college_education,505000,macro,5816,149,7,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U004,college_education,572000,macro,3626,145,40,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U005,college_education,314000,mid,15461,72,7,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U006,college_education,358000,mid,3921,152,24,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U007,college_education,1580000,macro,2344,118,20,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U008,cooking_food,8040000,mega,17768,144,33,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U009,cooking_food,1970000,macro,7137,161,53,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U010,finance_student,21000,nano,866,127,27,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U011,finance_student,5570000,mega,6300,156,47,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U012,finance_student,165000,mid,1882,165,55,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U013,fitness_nutrition,883000,macro,1035,160,54,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U014,fitness_nutrition,2120,nano,29,25,41,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U015,skincare_beauty,165000,mid,1827,44,2,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U016,skincare_beauty,640000,macro,3685,158,31,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U017,tech_gadgets,56000,micro,1450,164,33,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset
+U018,tech_gadgets,1910000,macro,7168,149,21,2026-12-30,Excluded from v4 Part 1 (<60d span); zero overlap with 402-creator dataset

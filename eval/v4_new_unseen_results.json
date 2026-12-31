@@ -1,0 +1,659 @@
+{
+  "evaluation_type": "standalone_new_unseen_slice_v4",
+  "run_timestamp_utc": "2026-12-30T20:22:23Z",
+  "frozen_model_dir": "ml/artifacts_v4",
+  "locked_holdout_preservation": {
+    "blind_holdout_post_ids_sha256": "44b3e5580f4e1aa889af2e22e09774c1c7baf068e99d82ccdf64dbe6926c95cb",
+    "blind_holdout_posts_count": 12073,
+    "blind_holdout_window": {
+      "start_inclusive": "2026-10-29T00:00:00Z",
+      "end_max": "2026-12-23T23:38:41Z"
+    },
+    "all_protected_files_bit_identical": true,
+    "protected_files_checked": 10
+  },
+  "privacy_and_leakage_checks": {
+    "subscriber_count_in_ml_features": false,
+    "subscriber_cols_in_feature_cols": [],
+    "leakage_unit_test_main_402_passed": true,
+    "leakage_unit_test_new_unseen_passed": true,
+    "zero_title_privacy_reports": [
+      {
+        "label": "unseen_cache_creators_v4.csv",
+        "forbidden_cols": 0,
+        "pattern_hits": {
+          "channel_id_UC": 0,
+          "handle_at": 0,
+          "url": 0,
+          "email": 0,
+          "phone": 0
+        },
+        "passed": true
+      },
+      {
+        "label": "unseen_cache_posts_v4.csv",
+        "forbidden_cols": 0,
+        "pattern_hits": {
+          "channel_id_UC": 0,
+          "handle_at": 0,
+          "url": 0,
+          "email": 0,
+          "phone": 0
+        },
+        "passed": true
+      },
+      {
+        "label": "v4_new_unseen_predictions.csv",
+        "forbidden_cols": 0,
+        "pattern_hits": {
+          "channel_id_UC": 0,
+          "handle_at": 0,
+          "url": 0,
+          "email": 0,
+          "phone": 0
+        },
+        "passed": true
+      }
+    ]
+  },
+  "unseen_slice_metadata": {
+    "source": "local .private_raw_cache/ (18 excluded creators, zero-title extracted in memory; YOUTUBE_API_KEY not configured)",
+    "snapshot_date_utc": "2026-12-30",
+    "unseen_creators_saved_to": "data/unseen_cache_creators_v4.csv",
+    "unseen_posts_saved_to": "data/unseen_cache_posts_v4.csv",
+    "unseen_creators_count": 18,
+    "unseen_mature_posts_count": 2382,
+    "date_range_utc": [
+      "2026-10-29T04:00:25Z",
+      "2026-12-23T20:09:07Z"
+    ],
+    "span_days_min_max": [
+      2,
+      55
+    ],
+    "niches_present": [
+      "college_education",
+      "cooking_food",
+      "finance_student",
+      "fitness_nutrition",
+      "skincare_beauty",
+      "tech_gadgets"
+    ],
+    "niches_missing": [
+      "fashion_lifestyle"
+    ],
+    "creator_overlap_with_402_cohort": 0,
+    "post_overlap_with_locked_holdout": 0,
+    "post_holdout_immature_lt7d_rows": 1473,
+    "post_holdout_immature_date_range_utc": [
+      "2026-12-24T00:34:55Z",
+      "2026-12-30T09:24:24Z"
+    ],
+    "cohort_shift_caveat": "These 18 unseen creators were excluded from Part 1 because their ~150-180 collected videos spanned <60 days (2-55 days, high-frequency uploaders). Zero overlap in creators or posts with Train/Cal/Blind Holdout, but same calendar window (2026-10-29 to 2026-12-23) and missing fashion_lifestyle."
+  },
+  "feature_ready_counts": {
+    "raw_posts": 2382,
+    "evaluated_feature_ready_posts": 2328,
+    "dropped_first_3_prior_posts_per_creator": 54,
+    "evaluated_creators": 18,
+    "predictions_saved_to": "eval/v4_new_unseen_predictions.csv"
+  },
+  "new_unseen_mature_evaluation": {
+    "cqr_q_hat_frozen": 0.083451,
+    "raw_quantile_cov_pct": 79.17,
+    "overall": {
+      "model": {
+        "n": 2328,
+        "log_mae": 0.8338,
+        "mdape_pct": 60.11,
+        "within_2x_pct": 54.25,
+        "coverage_80_pct": 82.09,
+        "median_hl_width": 14.61
+      },
+      "recent_average": {
+        "n": 2328,
+        "log_mae": 1.1635,
+        "mdape_pct": 91.4,
+        "within_2x_pct": 40.59,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      },
+      "recent_median": {
+        "n": 2328,
+        "log_mae": 0.8632,
+        "mdape_pct": 59.78,
+        "within_2x_pct": 53.48,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      }
+    },
+    "bootstrap_model_minus_recent_median": {
+      "log_mae": {
+        "n_creators_clustered": 18,
+        "n_boot": 10000,
+        "seed": 42,
+        "obs_diff_model_minus_other": -0.0295,
+        "ci95_low": -0.0649,
+        "ci95_high": 0.0104,
+        "boot_model_better_pct": 92.65,
+        "excludes_zero": false
+      },
+      "within_2x_pp": {
+        "n_creators_clustered": 18,
+        "n_boot": 10000,
+        "seed": 42,
+        "obs_diff_model_minus_other": 0.7732,
+        "ci95_low": -1.7618,
+        "ci95_high": 3.2569,
+        "boot_model_better_pct": 71.59,
+        "excludes_zero": false
+      }
+    },
+    "per_niche": {
+      "college_education": {
+        "n_posts": 908,
+        "n_creators": 7,
+        "model": {
+          "n": 908,
+          "log_mae": 0.8021,
+          "mdape_pct": 59.84,
+          "within_2x_pct": 53.08,
+          "coverage_80_pct": 81.94,
+          "median_hl_width": 13.7
+        },
+        "recent_average": {
+          "n": 908,
+          "log_mae": 0.9938,
+          "mdape_pct": 76.67,
+          "within_2x_pct": 43.61,
+          "coverage_80_pct": null,
+          "median_hl_width": null
+        },
+        "recent_median": {
+          "n": 908,
+          "log_mae": 0.8658,
+          "mdape_pct": 61.95,
+          "within_2x_pct": 50.66,
+          "coverage_80_pct": null,
+          "median_hl_width": null
+        }
+      },
+      "cooking_food": {
+        "n_posts": 299,
+        "n_creators": 2,
+        "model": {
+          "n": 299,
+          "log_mae": 0.7202,
+          "mdape_pct": 53.69,
+          "within_2x_pct": 63.21,
+          "coverage_80_pct": 86.29,
+          "median_hl_width": 13.27
+        },
+        "recent_average": {
+          "n": 299,
+          "log_mae": 1.1981,
+          "mdape_pct": 109.86,
+          "within_2x_pct": 38.8,
+          "coverage_80_pct": null,
+          "median_hl_width": null
+        },
+        "recent_median": {
+          "n": 299,
+          "log_mae": 0.7312,
+          "mdape_pct": 52.97,
+          "within_2x_pct": 59.87,
+          "coverage_80_pct": null,
+          "median_hl_width": null
+        }
+      },
+      "finance_student": {
+        "n_posts": 439,
+        "n_creators": 3,
+        "model": {
+          "n": 439,
+          "log_mae": 0.8007,
+          "mdape_pct": 53.84,
+          "within_2x_pct": 61.5,
+          "coverage_80_pct": 82.92,
+          "median_hl_width": 12.53
+        },
+        "recent_average": {
+          "n": 439,
+          "log_mae": 1.41,
+          "mdape_pct": 99.77,
+          "within_2x_pct": 39.64,
+          "coverage_80_pct": null,
+          "median_hl_width": null
+        },
+        "recent_median": {
+          "n": 439,
+          "log_mae": 0.7464,
+          "mdape_pct": 44.08,
+          "within_2x_pct": 63.78,
+          "coverage_80_pct": null,
+          "median_hl_width": null
+        }
+      },
+      "fitness_nutrition": {
+        "n_posts": 179,
+        "n_creators": 2,
+        "model": {
+          "n": 179,
+          "log_mae": 0.7094,
+          "mdape_pct": 46.62,
+          "within_2x_pct": 62.01,
+          "coverage_80_pct": 84.92,
+          "median_hl_width": 13.9
+        },
+        "recent_average": {
+          "n": 179,
+          "log_mae": 1.0506,
+          "mdape_pct": 86.09,
+          "within_2x_pct": 46.93,
+          "coverage_80_pct": null,
+          "median_hl_width": null
+        },
+        "recent_median": {
+          "n": 179,
+          "log_mae": 0.7136,
+          "mdape_pct": 48.68,
+          "within_2x_pct": 66.48,
+          "coverage_80_pct": null,
+          "median_hl_width": null
+        }
+      },
+      "skincare_beauty": {
+        "n_posts": 196,
+        "n_creators": 2,
+        "model": {
+          "n": 196,
+          "log_mae": 0.9096,
+          "mdape_pct": 63.86,
+          "within_2x_pct": 46.94,
+          "coverage_80_pct": 75.51,
+          "median_hl_width": 14.1
+        },
+        "recent_average": {
+          "n": 196,
+          "log_mae": 1.2051,
+          "mdape_pct": 90.38,
+          "within_2x_pct": 39.8,
+          "coverage_80_pct": null,
+          "median_hl_width": null
+        },
+        "recent_median": {
+          "n": 196,
+          "log_mae": 0.9764,
+          "mdape_pct": 68.08,
+          "within_2x_pct": 45.41,
+          "coverage_80_pct": null,
+          "median_hl_width": null
+        }
+      },
+      "tech_gadgets": {
+        "n_posts": 307,
+        "n_creators": 2,
+        "model": {
+          "n": 307,
+          "log_mae": 1.1097,
+          "mdape_pct": 77.7,
+          "within_2x_pct": 38.76,
+          "coverage_80_pct": 79.8,
+          "median_hl_width": 25.42
+        },
+        "recent_average": {
+          "n": 307,
+          "log_mae": 1.3185,
+          "mdape_pct": 119.06,
+          "within_2x_pct": 31.6,
+          "coverage_80_pct": null,
+          "median_hl_width": null
+        },
+        "recent_median": {
+          "n": 307,
+          "log_mae": 1.1663,
+          "mdape_pct": 78.55,
+          "within_2x_pct": 38.44,
+          "coverage_80_pct": null,
+          "median_hl_width": null
+        }
+      }
+    }
+  },
+  "calibration_q_hat_check": {
+    "separate_post_lock_check": true,
+    "does_not_modify_locked_holdout_77_57_pct": true,
+    "locked_holdout_reference_read_only": {
+      "n_posts": 12073,
+      "frozen_q_hat": 0.083451,
+      "coverage_80_pct": 77.57,
+      "median_hl_width": 13.21,
+      "note": "Read from eval/v4_part2_results.json without modification."
+    },
+    "calib_split_rows": 10005,
+    "frozen_q_hat_matches_calib_80pct": true,
+    "raw_pre_cqr_q0": {
+      "calib": {
+        "q_hat": 0.0,
+        "coverage_pct": 76.93,
+        "median_hl_width": 12.55
+      },
+      "new_unseen": {
+        "q_hat": 0.0,
+        "coverage_pct": 79.17,
+        "median_hl_width": 12.37
+      }
+    },
+    "frozen_deployed_q_hat": {
+      "q_hat": 0.083451,
+      "calib": {
+        "q_hat": 0.083451,
+        "coverage_pct": 80.01,
+        "median_hl_width": 14.83
+      },
+      "new_unseen": {
+        "q_hat": 0.083451,
+        "coverage_pct": 82.09,
+        "median_hl_width": 14.61
+      }
+    },
+    "min_q_hat_for_78pct_on_calib": {
+      "q_hat": 0.029257,
+      "calib": {
+        "q_hat": 0.029257,
+        "coverage_pct": 78.01,
+        "median_hl_width": 13.31
+      },
+      "new_unseen": {
+        "q_hat": 0.029257,
+        "coverage_pct": 80.41,
+        "median_hl_width": 13.11
+      }
+    },
+    "min_q_hat_for_78pct_on_new_unseen_diagnostic": {
+      "post_hoc_diagnostic_only": true,
+      "q_hat": 0.0,
+      "corresponding_calib_coverage_pct": 76.93,
+      "calib": {
+        "q_hat": 0.0,
+        "coverage_pct": 76.93,
+        "median_hl_width": 12.55
+      },
+      "new_unseen": {
+        "q_hat": 0.0,
+        "coverage_pct": 79.17,
+        "median_hl_width": 12.37
+      }
+    },
+    "min_q_hat_for_80pct_on_new_unseen_diagnostic": {
+      "post_hoc_diagnostic_only": true,
+      "q_hat": 0.023864,
+      "corresponding_calib_coverage_pct": 77.83,
+      "calib": {
+        "q_hat": 0.023864,
+        "coverage_pct": 77.83,
+        "median_hl_width": 13.16
+      },
+      "new_unseen": {
+        "q_hat": 0.023864,
+        "coverage_pct": 80.11,
+        "median_hl_width": 12.97
+      }
+    },
+    "calib_target_level_sweep": [
+      {
+        "calib_target_level_pct": 78.0,
+        "q_hat_from_calib": 0.029257,
+        "calib_result": {
+          "q_hat": 0.029257,
+          "coverage_pct": 78.01,
+          "median_hl_width": 13.31
+        },
+        "new_unseen_result": {
+          "q_hat": 0.029257,
+          "coverage_pct": 80.41,
+          "median_hl_width": 13.11
+        }
+      },
+      {
+        "calib_target_level_pct": 79.0,
+        "q_hat_from_calib": 0.059435,
+        "calib_result": {
+          "q_hat": 0.059435,
+          "coverage_pct": 79.02,
+          "median_hl_width": 14.13
+        },
+        "new_unseen_result": {
+          "q_hat": 0.059435,
+          "coverage_pct": 81.4,
+          "median_hl_width": 13.93
+        }
+      },
+      {
+        "calib_target_level_pct": 80.0,
+        "q_hat_from_calib": 0.083451,
+        "calib_result": {
+          "q_hat": 0.083451,
+          "coverage_pct": 80.01,
+          "median_hl_width": 14.83
+        },
+        "new_unseen_result": {
+          "q_hat": 0.083451,
+          "coverage_pct": 82.09,
+          "median_hl_width": 14.61
+        }
+      },
+      {
+        "calib_target_level_pct": 81.0,
+        "q_hat_from_calib": 0.114516,
+        "calib_result": {
+          "q_hat": 0.114516,
+          "coverage_pct": 81.02,
+          "median_hl_width": 15.78
+        },
+        "new_unseen_result": {
+          "q_hat": 0.114516,
+          "coverage_pct": 82.65,
+          "median_hl_width": 15.55
+        }
+      },
+      {
+        "calib_target_level_pct": 82.0,
+        "q_hat_from_calib": 0.143587,
+        "calib_result": {
+          "q_hat": 0.143587,
+          "coverage_pct": 82.02,
+          "median_hl_width": 16.72
+        },
+        "new_unseen_result": {
+          "q_hat": 0.143587,
+          "coverage_pct": 83.42,
+          "median_hl_width": 16.48
+        }
+      },
+      {
+        "calib_target_level_pct": 83.0,
+        "q_hat_from_calib": 0.173991,
+        "calib_result": {
+          "q_hat": 0.173991,
+          "coverage_pct": 83.02,
+          "median_hl_width": 17.77
+        },
+        "new_unseen_result": {
+          "q_hat": 0.173991,
+          "coverage_pct": 84.11,
+          "median_hl_width": 17.51
+        }
+      },
+      {
+        "calib_target_level_pct": 84.0,
+        "q_hat_from_calib": 0.207978,
+        "calib_result": {
+          "q_hat": 0.207978,
+          "coverage_pct": 84.03,
+          "median_hl_width": 19.02
+        },
+        "new_unseen_result": {
+          "q_hat": 0.207978,
+          "coverage_pct": 85.31,
+          "median_hl_width": 18.74
+        }
+      },
+      {
+        "calib_target_level_pct": 85.0,
+        "q_hat_from_calib": 0.250718,
+        "calib_result": {
+          "q_hat": 0.250718,
+          "coverage_pct": 85.03,
+          "median_hl_width": 20.72
+        },
+        "new_unseen_result": {
+          "q_hat": 0.250718,
+          "coverage_pct": 86.21,
+          "median_hl_width": 20.42
+        }
+      },
+      {
+        "calib_target_level_pct": 86.0,
+        "q_hat_from_calib": 0.29734,
+        "calib_result": {
+          "q_hat": 0.29734,
+          "coverage_pct": 86.02,
+          "median_hl_width": 22.75
+        },
+        "new_unseen_result": {
+          "q_hat": 0.29734,
+          "coverage_pct": 87.5,
+          "median_hl_width": 22.41
+        }
+      },
+      {
+        "calib_target_level_pct": 88.0,
+        "q_hat_from_calib": 0.386816,
+        "calib_result": {
+          "q_hat": 0.386816,
+          "coverage_pct": 88.02,
+          "median_hl_width": 27.2
+        },
+        "new_unseen_result": {
+          "q_hat": 0.386816,
+          "coverage_pct": 89.0,
+          "median_hl_width": 26.81
+        }
+      },
+      {
+        "calib_target_level_pct": 90.0,
+        "q_hat_from_calib": 0.501787,
+        "calib_result": {
+          "q_hat": 0.501787,
+          "coverage_pct": 90.01,
+          "median_hl_width": 34.24
+        },
+        "new_unseen_result": {
+          "q_hat": 0.501787,
+          "coverage_pct": 91.15,
+          "median_hl_width": 33.74
+        }
+      }
+    ]
+  },
+  "immature_post_holdout_diagnostic": {
+    "is_mature_7d": false,
+    "comparable_to_mature_holdout": false,
+    "warning": "IMMATURE POSTS (<7 days old at 2026-12-30 snapshot). Views are still accumulating, which systematically biases actual views below mature 7d+ predictions. Reported solely as a separate diagnostic; NOT included in headline metrics or saved CSVs.",
+    "n_posts": 1473,
+    "n_creators": 317,
+    "date_range_utc": [
+      "2026-12-24T00:34:55Z",
+      "2026-12-30T09:24:24Z"
+    ],
+    "overall": {
+      "model": {
+        "n": 1473,
+        "log_mae": 0.9543,
+        "mdape_pct": 73.5,
+        "within_2x_pct": 47.32,
+        "coverage_80_pct": 69.72,
+        "median_hl_width": 12.47
+      },
+      "recent_average": {
+        "n": 1473,
+        "log_mae": 1.3415,
+        "mdape_pct": 168.33,
+        "within_2x_pct": 33.13,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      },
+      "recent_median": {
+        "n": 1473,
+        "log_mae": 1.0306,
+        "mdape_pct": 75.67,
+        "within_2x_pct": 46.57,
+        "coverage_80_pct": null,
+        "median_hl_width": null
+      }
+    },
+    "by_age_bucket": {
+      "age_4_to_6_9_days": {
+        "n_posts": 698,
+        "n_creators": 270,
+        "model": {
+          "n": 698,
+          "log_mae": 0.8901,
+          "mdape_pct": 65.28,
+          "within_2x_pct": 50.86,
+          "coverage_80_pct": 72.78,
+          "median_hl_width": 12.3
+        },
+        "recent_median": {
+          "n": 698,
+          "log_mae": 0.9723,
+          "mdape_pct": 70.12,
+          "within_2x_pct": 48.28,
+          "coverage_80_pct": null,
+          "median_hl_width": null
+        }
+      },
+      "age_2_to_3_9_days": {
+        "n_posts": 443,
+        "n_creators": 225,
+        "model": {
+          "n": 443,
+          "log_mae": 0.8643,
+          "mdape_pct": 68.19,
+          "within_2x_pct": 48.53,
+          "coverage_80_pct": 73.36,
+          "median_hl_width": 12.37
+        },
+        "recent_median": {
+          "n": 443,
+          "log_mae": 0.9324,
+          "mdape_pct": 71.15,
+          "within_2x_pct": 49.66,
+          "coverage_80_pct": null,
+          "median_hl_width": null
+        }
+      },
+      "age_lt_2_days": {
+        "n_posts": 332,
+        "n_creators": 201,
+        "model": {
+          "n": 332,
+          "log_mae": 1.2096,
+          "mdape_pct": 123.71,
+          "within_2x_pct": 38.25,
+          "coverage_80_pct": 58.43,
+          "median_hl_width": 13.23
+        },
+        "recent_median": {
+          "n": 332,
+          "log_mae": 1.2841,
+          "mdape_pct": 108.18,
+          "within_2x_pct": 38.86,
+          "coverage_80_pct": null,
+          "median_hl_width": null
+        }
+      }
+    }
+  }
+}
