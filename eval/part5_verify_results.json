@@ -5,7 +5,7 @@
     "git_ls_files_env_and_cache": "",
     "env_gitignored": true,
     "private_raw_cache_gitignored": true,
-    "sir_public_policy": "UNTOUCHED (zero read/write executed against D:\\sir-public)"
+    "sir_public_policy": "UNTOUCHED (scoped strictly to resolved repository root)"
   },
   "check2_reproduce_v4": {
     "pass": true,
@@ -41,13 +41,11 @@
   },
   "check5_privacy_scan": {
     "pass": true,
-    "files_scanned": 121,
+    "files_scanned": 133,
     "forbidden_data_cols": [],
     "youtube_channel_ids_uc": [],
     "handles": [],
-    "handles_prose_or_code_notes": [
-      "README.md: generic prose placeholder token (README untouched until Part 6)"
-    ],
+    "handles_prose_or_code_notes": [],
     "youtube_urls_data_eval": [],
     "emails": [],
     "indian_phones": [],

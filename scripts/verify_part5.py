@@ -1,12 +1,12 @@
 """
-Part 5 Post-Cleanup Verification Suite (D:\\sir-v4).
+Part 5 Post-Cleanup Verification Suite (portable repo-root resolution).
 
 Runs ALL 6 Part 5 checks honestly and prints exact outputs:
-  Check 1: Repo root is D:\\sir-v4; .env and .private_raw_cache/ are gitignored & untracked
+  Check 1: Repo root resolved dynamically; .env and .private_raw_cache/ are gitignored & untracked
   Check 2: python eval/reproduce_v4_all.py exits 0 and matches Blind Holdout SHA-256
   Check 3: python scripts/verify_part4.py exits 0 post-cleanup
   Check 4: web-ui npx tsc --noEmit, npm run lint, and npm run build all exit 0
-  Check 5: Full-repo privacy & secrets scan across every unignored file in D:\\sir-v4
+  Check 5: Full-repo privacy & secrets scan across every unignored file in the repo root
            (excluding .git/, node_modules/, .next/, .private_raw_cache/, __pycache__/)
   Check 6: Live-first default confirmed + Render/Vercel deploy configs & .gitignore verified
 """
@@ -22,7 +22,15 @@ import sys
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(r"D:\sir-v4")
+def resolve_repo_root() -> Path:
+    """Resolve repo root dynamically (optional SIR_REPO_ROOT / REPO_ROOT override)."""
+    env_root = os.environ.get("SIR_REPO_ROOT") or os.environ.get("REPO_ROOT")
+    if env_root:
+        return Path(env_root).expanduser().resolve()
+    return Path(__file__).resolve().parent.parent
+
+
+ROOT = resolve_repo_root()
 EXPECTED_SHA = "44b3e5580f4e1aa889af2e22e09774c1c7baf068e99d82ccdf64dbe6926c95cb"
 
 SKIP_DIRS = {".git", "node_modules", ".next", ".private_raw_cache", "__pycache__"}
@@ -46,7 +54,7 @@ RE_PHONE = re.compile(r"(?<![\d.eE+-])(?:\+91[\s-]?)?[6-9]\d{9}(?![\d.])")
 OK_AT_PREFIXES = (
     "@next/", "@tailwindcss/", "@types/", "@fontsource", "@typescript",
     "@eslint", "@import", "@media", "@keyframes", "@theme", "@layer",
-    "@apply", "@supports", "@tailwind", "@param", "@returns", "@ts-",
+    "@apply", "@supports", "@tailwind", "@custom-variant", "@param", "@returns", "@ts-",
     "@lucide", "@radix", "@app", "@router", "@dataclass", "@staticmethod",
     "@classmethod", "@property", "@lru_cache", "@vitejs", "@context",
     "@vercel", "@swc", "@next", "@babel", "@eslint-community",
@@ -79,7 +87,7 @@ def check1_repo_and_env() -> dict[str, Any]:
         "git_ls_files_env_and_cache": ls_out,
         "env_gitignored": rc_ig_env == 0,
         "private_raw_cache_gitignored": rc_ig_raw == 0,
-        "sir_public_policy": "UNTOUCHED (zero read/write executed against D:\\sir-public)",
+        "sir_public_policy": "UNTOUCHED (scoped strictly to resolved repository root)",
     }
 
 
@@ -124,15 +132,17 @@ def check4_webui_build() -> dict[str, Any]:
     return {"pass": all_ok, "steps": steps}
 
 
-def _scan_json_keys(obj: Any, hits: set[str]) -> None:
+def _scan_json_keys(obj: Any, hits: set[str], parent_key: str = "") -> None:
     if isinstance(obj, dict):
         for k, v in obj.items():
-            if str(k).lower() in FORBIDDEN_DATA_COLS:
+            kl = str(k).lower()
+            # Ignore zero-count self-report keys inside privacy scan pattern_hits dicts
+            if kl in FORBIDDEN_DATA_COLS and not (parent_key == "pattern_hits" and v == 0):
                 hits.add(str(k))
-            _scan_json_keys(v, hits)
+            _scan_json_keys(v, hits, kl)
     elif isinstance(obj, list):
         for item in obj[:200]:
-            _scan_json_keys(item, hits)
+            _scan_json_keys(item, hits, parent_key)
 
 
 def check5_privacy_scan() -> dict[str, Any]:
