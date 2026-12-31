@@ -30,6 +30,7 @@ import {
   unlockAudio,
 } from "@/lib/sound";
 import { HeaderBar } from "./HeaderBar";
+import { LandingIntro } from "./LandingIntro";
 import { LeftNavRail, type WorkbenchViewId } from "./LeftNavRail";
 import { GoalCompilerBar } from "./GoalCompilerBar";
 import {
@@ -158,6 +159,9 @@ export function DecisionEngineApp() {
   const [numericVerification, setNumericVerification] = useState<NumericVerification | null>(null);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [showIntro, setShowIntro] = useState(true);
+  const [introKey, setIntroKey] = useState(0);
+  const [pendingIntroQuery, setPendingIntroQuery] = useState<string | null>(null);
   const [activeNav, setActiveNav] = useState<WorkbenchViewId>("goal-section");
   const viewPanelRef = useRef<HTMLDivElement>(null);
   const planSectionRef = useRef<HTMLDivElement>(null);
@@ -736,8 +740,94 @@ export function DecisionEngineApp() {
     handleRevealFuture();
   };
 
+  const runIntroQuery = useCallback(
+    (rawQuery: string) => {
+      const q = rawQuery.trim();
+      if (!q) return;
+      const lower = q.toLowerCase();
+      const isPushback =
+        lower.includes("why not") ||
+        lower.includes("kyun nahi") ||
+        lower.includes("kyu nahi") ||
+        /budget\s+\d|cut\s+budget|drop\s+c\d+|include\s+c\d+|risky|no\s+ad\s+fatigue|avoid\s+fading|safe\s+mode|hata\s+do|kar\s+do/.test(
+          lower
+        );
+
+      if (isPushback) {
+        setActiveNav("pushback-section");
+        if (planData) {
+          void handlePushback(q);
+        }
+        return;
+      }
+
+      setActiveNav("goal-section");
+      setGoalDraft(q);
+      if (cachedMode && cachedDemo) {
+        setPlanData(cachedDemo.step1_plan_10L);
+        setEngineState(cachedDemo.step1_plan_10L.state);
+        setNumericVerification(cachedDemo.step1_plan_10L.numeric_verification ?? null);
+        return;
+      }
+      if (connected) {
+        void executePlan(buildReq({ goal: q, use_goal_parser: true }), true);
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [planData, cachedMode, cachedDemo, connected]
+  );
+
+  useEffect(() => {
+    if (!pendingIntroQuery || bootLoading) return;
+    const q = pendingIntroQuery;
+    setPendingIntroQuery(null);
+    runIntroQuery(q);
+  }, [pendingIntroQuery, bootLoading, runIntroQuery]);
+
+  const handleEnterWorkbench = useCallback(
+    (query?: string, targetView?: WorkbenchViewId) => {
+      playUiSound("commit", soundEnabled);
+      setShowIntro(false);
+      if (targetView) {
+        setActiveNav(targetView);
+      }
+      const cleaned = query?.trim();
+      if (!cleaned) return;
+      if (bootLoading) {
+        setPendingIntroQuery(cleaned);
+      } else {
+        runIntroQuery(cleaned);
+      }
+    },
+    [soundEnabled, bootLoading, runIntroQuery]
+  );
+
+  const handleReplayIntro = useCallback(() => {
+    playUiSound("step", soundEnabled);
+    setIntroKey((k) => k + 1);
+    setShowIntro(true);
+  }, [soundEnabled]);
+
   return (
     <div ref={rootRef} className="flex min-h-screen flex-col">
+      {showIntro ? (
+        <LandingIntro
+          key={introKey}
+          theme={theme}
+          soundEnabled={soundEnabled}
+          connected={connected}
+          loading={bootLoading}
+          cachedMode={cachedMode}
+          onToggleTheme={handleToggleTheme}
+          onToggleSound={handleToggleSound}
+          onEnter={handleEnterWorkbench}
+        />
+      ) : null}
+
+      <div
+        aria-hidden={showIntro || undefined}
+        className={`flex min-h-screen flex-col ${showIntro ? "pointer-events-none select-none opacity-0" : ""}`}
+      >
       <HeaderBar
         connected={connected}
         loading={bootLoading}
@@ -752,6 +842,7 @@ export function DecisionEngineApp() {
         soundEnabled={soundEnabled}
         onToggleTheme={handleToggleTheme}
         onToggleSound={handleToggleSound}
+        onReplayIntro={handleReplayIntro}
         onStep1={handleDemoStep1}
         onStep2={handleDemoStep2}
         onStep3={handleDemoStep3}
@@ -765,6 +856,7 @@ export function DecisionEngineApp() {
           creatorCount={planData?.plan?.creators_backed ?? 0}
           conflictCount={(planData?.plan?.picks ?? []).filter((p) => p.pilot_capped).length}
           onNavigate={switchView}
+          onReplayIntro={handleReplayIntro}
         />
 
         <main className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col gap-5 p-4 lg:p-6">
@@ -1173,6 +1265,7 @@ export function DecisionEngineApp() {
         onRerun={handleRevealFuture}
         onInspect={setInspectedId}
       />
+      </div>
     </div>
   );
 }

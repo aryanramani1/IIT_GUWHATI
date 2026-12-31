@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon, Sun, Volume2, VolumeX, Wallet } from "lucide-react";
+import { Moon, RotateCcw, Sun, Volume2, VolumeX, Wallet } from "lucide-react";
 import type { NumericVerification } from "@/lib/types";
 
 interface HeaderBarProps {
@@ -17,6 +17,7 @@ interface HeaderBarProps {
   soundEnabled: boolean;
   onToggleTheme: () => void;
   onToggleSound: () => void;
+  onReplayIntro?: () => void;
   onStep1: () => void;
   onStep2: (creatorId: string) => void;
   onStep3: () => void;
@@ -38,6 +39,7 @@ export function HeaderBar({
   soundEnabled,
   onToggleTheme,
   onToggleSound,
+  onReplayIntro,
   onStep1,
   onStep2,
   onStep3,
@@ -92,14 +94,14 @@ export function HeaderBar({
         <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#008060] text-white">
           <Wallet className="h-4 w-4" aria-hidden="true" />
         </div>
-        <div className="flex shrink-0 items-baseline gap-2">
+        <div className="flex shrink-0 items-baseline gap-1.5 whitespace-nowrap">
           <span className="text-[15px] font-semibold tracking-tight text-white">
             Spend It Right
           </span>
-          <span className="font-mono text-[12px] text-[#a1a1aa]">v4</span>
+          <span className="font-mono text-[12px] font-medium text-[#d4d4d8]">v4</span>
         </div>
-        <span className="mx-1 hidden h-4 w-px bg-[#323236] xl:inline-block" aria-hidden="true" />
-        <nav aria-label="Workflow steps" className="hidden items-center gap-1 xl:flex">
+        <span className="mx-1 hidden h-4 w-px bg-[#323236] lg:inline-block" aria-hidden="true" />
+        <nav aria-label="Workflow steps" className="hidden items-center gap-0.5 lg:flex">
           {steps.map((s, idx) => {
             const isActive = activeStep === s.num;
             return (
@@ -131,6 +133,17 @@ export function HeaderBar({
             <span className="h-2 w-2 rounded-full bg-[#fbbf24]" />
             <span>Backup rules</span>
           </div>
+        ) : null}
+
+        {onReplayIntro ? (
+          <button
+            type="button"
+            onClick={onReplayIntro}
+            className="sir-transition hidden cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[10px] border border-[#3f3f46] bg-[#27272a] px-2.5 py-1.5 text-[12px] font-medium text-[#f4f4f5] hover:bg-[#323236] sm:inline-flex"
+          >
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden xl:inline">Replay Intro</span>
+          </button>
         ) : null}
 
         <button

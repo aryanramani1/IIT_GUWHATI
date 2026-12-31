@@ -6,6 +6,7 @@ import {
   Gavel,
   GitCompareArrows as DifferenceIcon,
   LineChart,
+  RotateCcw,
   Scale,
   ShieldCheck,
   Users,
@@ -26,6 +27,7 @@ interface LeftNavRailProps {
   creatorCount: number;
   conflictCount: number;
   onNavigate: (id: WorkbenchViewId) => void;
+  onReplayIntro?: () => void;
 }
 
 export function LeftNavRail({
@@ -33,6 +35,7 @@ export function LeftNavRail({
   creatorCount,
   conflictCount,
   onNavigate,
+  onReplayIntro,
 }: LeftNavRailProps) {
   const navItems: Array<{
     id: WorkbenchViewId;
@@ -112,13 +115,25 @@ export function LeftNavRail({
         </nav>
       </div>
 
-      <div className="hidden flex-col gap-1 border-t border-[#dcdcdc] px-2.5 pt-3 md:flex dark:border-[#2a2a30]">
-        <span className="text-[12px] font-medium text-[#1a1a1a] dark:text-[#f4f4f5]">
-          D2C Finance Verifier
-        </span>
-        <span className="text-[12px] text-[#616161] dark:text-[#8e8e98]">
-          402 creators · 7 niches · INR (₹)
-        </span>
+      <div className="flex flex-col gap-2 border-t border-[#dcdcdc] px-2.5 pt-3 dark:border-[#2a2a30]">
+        {onReplayIntro ? (
+          <button
+            type="button"
+            onClick={onReplayIntro}
+            className="sir-transition inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-md border border-[#c9cccf] bg-white px-2.5 py-1.5 text-[12px] font-medium text-[#1a1a1a] hover:bg-[#f6f6f7] active:scale-[0.985] md:w-full md:justify-center dark:border-[#323238] dark:bg-[#242429] dark:text-[#f4f4f5] dark:hover:bg-[#2e2e35]"
+          >
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Replay Intro</span>
+          </button>
+        ) : null}
+        <div className="hidden flex-col gap-0.5 md:flex">
+          <span className="text-[12px] font-medium text-[#1a1a1a] dark:text-[#f4f4f5]">
+            D2C Finance Verifier
+          </span>
+          <span className="text-[12px] text-[#616161] dark:text-[#8e8e98]">
+            402 creators · 7 niches · INR (₹)
+          </span>
+        </div>
       </div>
     </aside>
   );

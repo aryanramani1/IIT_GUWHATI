@@ -216,10 +216,10 @@ body {
 .polaris-tech-scope .bg-\[\#090d16\]\/70,
 .polaris-tech-scope .bg-\[\#090d16\]\/60,
 .polaris-tech-scope .bg-\[\#090d16\]\/55,
-[role="dialog"] .bg-\[\#090d16\],
-[role="dialog"] .bg-\[\#090d16\]\/75,
-[role="dialog"] .bg-\[\#090d16\]\/70,
-[role="dialog"] .bg-\[\#090d16\]\/60 {
+[role="dialog"]:not(.sir-native-ui) .bg-\[\#090d16\],
+[role="dialog"]:not(.sir-native-ui) .bg-\[\#090d16\]\/75,
+[role="dialog"]:not(.sir-native-ui) .bg-\[\#090d16\]\/70,
+[role="dialog"]:not(.sir-native-ui) .bg-\[\#090d16\]\/60 {
   background-color: #f7f7f7;
 }
 
@@ -231,10 +231,10 @@ body {
 .dark .polaris-tech-scope .bg-\[\#090d16\]\/70,
 .dark .polaris-tech-scope .bg-\[\#090d16\]\/60,
 .dark .polaris-tech-scope .bg-\[\#090d16\]\/55,
-.dark [role="dialog"] .bg-\[\#090d16\],
-.dark [role="dialog"] .bg-\[\#090d16\]\/75,
-.dark [role="dialog"] .bg-\[\#090d16\]\/70,
-.dark [role="dialog"] .bg-\[\#090d16\]\/60 {
+.dark [role="dialog"]:not(.sir-native-ui) .bg-\[\#090d16\],
+.dark [role="dialog"]:not(.sir-native-ui) .bg-\[\#090d16\]\/75,
+.dark [role="dialog"]:not(.sir-native-ui) .bg-\[\#090d16\]\/70,
+.dark [role="dialog"]:not(.sir-native-ui) .bg-\[\#090d16\]\/60 {
   background-color: #18181b;
 }
 
@@ -246,9 +246,9 @@ body {
 .polaris-tech-scope .bg-\[\#101726\]\/80,
 .polaris-tech-scope .bg-\[\#101726\]\/70,
 .polaris-tech-scope .bg-\[\#0e1627\],
-[role="dialog"] .bg-\[\#0c1322\],
-[role="dialog"] .bg-\[\#0e1524\],
-[role="dialog"] .bg-\[\#101726\] {
+[role="dialog"]:not(.sir-native-ui) .bg-\[\#0c1322\],
+[role="dialog"]:not(.sir-native-ui) .bg-\[\#0e1524\],
+[role="dialog"]:not(.sir-native-ui) .bg-\[\#101726\] {
   background-color: #ffffff;
 }
 
@@ -260,24 +260,24 @@ body {
 .dark .polaris-tech-scope .bg-\[\#101726\]\/80,
 .dark .polaris-tech-scope .bg-\[\#101726\]\/70,
 .dark .polaris-tech-scope .bg-\[\#0e1627\],
-.dark [role="dialog"] .bg-\[\#0c1322\],
-.dark [role="dialog"] .bg-\[\#0e1524\],
-.dark [role="dialog"] .bg-\[\#101726\] {
+.dark [role="dialog"]:not(.sir-native-ui) .bg-\[\#0c1322\],
+.dark [role="dialog"]:not(.sir-native-ui) .bg-\[\#0e1524\],
+.dark [role="dialog"]:not(.sir-native-ui) .bg-\[\#101726\] {
   background-color: #202024;
 }
 
 .polaris-tech-scope .bg-gradient-to-b,
 .polaris-tech-scope .bg-gradient-to-r,
-[role="dialog"] .bg-gradient-to-b,
-[role="dialog"] .bg-gradient-to-r {
+[role="dialog"]:not(.sir-native-ui) .bg-gradient-to-b,
+[role="dialog"]:not(.sir-native-ui) .bg-gradient-to-r {
   background-image: none;
   background-color: #ffffff;
 }
 
 .dark .polaris-tech-scope .bg-gradient-to-b,
 .dark .polaris-tech-scope .bg-gradient-to-r,
-.dark [role="dialog"] .bg-gradient-to-b,
-.dark [role="dialog"] .bg-gradient-to-r {
+.dark [role="dialog"]:not(.sir-native-ui) .bg-gradient-to-b,
+.dark [role="dialog"]:not(.sir-native-ui) .bg-gradient-to-r {
   background-image: none;
   background-color: #202024;
 }
@@ -293,16 +293,16 @@ body {
 .polaris-tech-scope [class*="bg-rose-500/"],
 .polaris-tech-scope [class*="bg-indigo-400/"],
 .polaris-tech-scope [class*="bg-slate-800/"],
-[role="dialog"] [class*="bg-cyan-400/"],
-[role="dialog"] [class*="bg-cyan-500/"],
-[role="dialog"] [class*="bg-emerald-400/"],
-[role="dialog"] [class*="bg-emerald-500/"],
-[role="dialog"] [class*="bg-amber-400/"],
-[role="dialog"] [class*="bg-amber-500/"],
-[role="dialog"] [class*="bg-rose-400/"],
-[role="dialog"] [class*="bg-rose-500/"],
-[role="dialog"] [class*="bg-indigo-400/"],
-[role="dialog"] [class*="bg-slate-800/"] {
+[role="dialog"]:not(.sir-native-ui) [class*="bg-cyan-400/"],
+[role="dialog"]:not(.sir-native-ui) [class*="bg-cyan-500/"],
+[role="dialog"]:not(.sir-native-ui) [class*="bg-emerald-400/"],
+[role="dialog"]:not(.sir-native-ui) [class*="bg-emerald-500/"],
+[role="dialog"]:not(.sir-native-ui) [class*="bg-amber-400/"],
+[role="dialog"]:not(.sir-native-ui) [class*="bg-amber-500/"],
+[role="dialog"]:not(.sir-native-ui) [class*="bg-rose-400/"],
+[role="dialog"]:not(.sir-native-ui) [class*="bg-rose-500/"],
+[role="dialog"]:not(.sir-native-ui) [class*="bg-indigo-400/"],
+[role="dialog"]:not(.sir-native-ui) [class*="bg-slate-800/"] {
   background-color: #f1f2f4;
   border-color: #e3e3e3;
 }
@@ -317,16 +317,16 @@ body {
 .dark .polaris-tech-scope [class*="bg-rose-500/"],
 .dark .polaris-tech-scope [class*="bg-indigo-400/"],
 .dark .polaris-tech-scope [class*="bg-slate-800/"],
-.dark [role="dialog"] [class*="bg-cyan-400/"],
-.dark [role="dialog"] [class*="bg-cyan-500/"],
-.dark [role="dialog"] [class*="bg-emerald-400/"],
-.dark [role="dialog"] [class*="bg-emerald-500/"],
-.dark [role="dialog"] [class*="bg-amber-400/"],
-.dark [role="dialog"] [class*="bg-amber-500/"],
-.dark [role="dialog"] [class*="bg-rose-400/"],
-.dark [role="dialog"] [class*="bg-rose-500/"],
-.dark [role="dialog"] [class*="bg-indigo-400/"],
-.dark [role="dialog"] [class*="bg-slate-800/"] {
+.dark [role="dialog"]:not(.sir-native-ui) [class*="bg-cyan-400/"],
+.dark [role="dialog"]:not(.sir-native-ui) [class*="bg-cyan-500/"],
+.dark [role="dialog"]:not(.sir-native-ui) [class*="bg-emerald-400/"],
+.dark [role="dialog"]:not(.sir-native-ui) [class*="bg-emerald-500/"],
+.dark [role="dialog"]:not(.sir-native-ui) [class*="bg-amber-400/"],
+.dark [role="dialog"]:not(.sir-native-ui) [class*="bg-amber-500/"],
+.dark [role="dialog"]:not(.sir-native-ui) [class*="bg-rose-400/"],
+.dark [role="dialog"]:not(.sir-native-ui) [class*="bg-rose-500/"],
+.dark [role="dialog"]:not(.sir-native-ui) [class*="bg-indigo-400/"],
+.dark [role="dialog"]:not(.sir-native-ui) [class*="bg-slate-800/"] {
   background-color: #2a2a30;
   border-color: #3f3f46;
 }
@@ -336,11 +336,11 @@ body {
 .polaris-tech-scope [class*="border-emerald-400/"],
 .polaris-tech-scope [class*="border-cyan-400/"],
 .polaris-tech-scope [class*="border-rose-500/"],
-[role="dialog"] [class*="border-slate-400/"],
-[role="dialog"] [class*="border-amber-400/"],
-[role="dialog"] [class*="border-emerald-400/"],
-[role="dialog"] [class*="border-cyan-400/"],
-[role="dialog"] [class*="border-rose-500/"] {
+[role="dialog"]:not(.sir-native-ui) [class*="border-slate-400/"],
+[role="dialog"]:not(.sir-native-ui) [class*="border-amber-400/"],
+[role="dialog"]:not(.sir-native-ui) [class*="border-emerald-400/"],
+[role="dialog"]:not(.sir-native-ui) [class*="border-cyan-400/"],
+[role="dialog"]:not(.sir-native-ui) [class*="border-rose-500/"] {
   border-color: #e3e3e3;
 }
 
@@ -349,11 +349,11 @@ body {
 .dark .polaris-tech-scope [class*="border-emerald-400/"],
 .dark .polaris-tech-scope [class*="border-cyan-400/"],
 .dark .polaris-tech-scope [class*="border-rose-500/"],
-.dark [role="dialog"] [class*="border-slate-400/"],
-.dark [role="dialog"] [class*="border-amber-400/"],
-.dark [role="dialog"] [class*="border-emerald-400/"],
-.dark [role="dialog"] [class*="border-cyan-400/"],
-.dark [role="dialog"] [class*="border-rose-500/"] {
+.dark [role="dialog"]:not(.sir-native-ui) [class*="border-slate-400/"],
+.dark [role="dialog"]:not(.sir-native-ui) [class*="border-amber-400/"],
+.dark [role="dialog"]:not(.sir-native-ui) [class*="border-emerald-400/"],
+.dark [role="dialog"]:not(.sir-native-ui) [class*="border-cyan-400/"],
+.dark [role="dialog"]:not(.sir-native-ui) [class*="border-rose-500/"] {
   border-color: #2e2e34;
 }
 
@@ -371,15 +371,15 @@ body {
 .polaris-tech-scope .text-emerald-200,
 .polaris-tech-scope .text-indigo-100,
 .polaris-tech-scope .text-indigo-200,
-[role="dialog"] .text-white,
-[role="dialog"] .text-slate-50,
-[role="dialog"] .text-slate-100,
-[role="dialog"] .text-slate-200,
-[role="dialog"] .text-cyan-100,
-[role="dialog"] .text-cyan-200,
-[role="dialog"] .text-cyan-300,
-[role="dialog"] .text-cyan-400,
-[role="dialog"] .text-emerald-200 {
+[role="dialog"]:not(.sir-native-ui) .text-white,
+[role="dialog"]:not(.sir-native-ui) .text-slate-50,
+[role="dialog"]:not(.sir-native-ui) .text-slate-100,
+[role="dialog"]:not(.sir-native-ui) .text-slate-200,
+[role="dialog"]:not(.sir-native-ui) .text-cyan-100,
+[role="dialog"]:not(.sir-native-ui) .text-cyan-200,
+[role="dialog"]:not(.sir-native-ui) .text-cyan-300,
+[role="dialog"]:not(.sir-native-ui) .text-cyan-400,
+[role="dialog"]:not(.sir-native-ui) .text-emerald-200 {
   color: #1a1a1a;
 }
 
@@ -397,43 +397,43 @@ body {
 .dark .polaris-tech-scope .text-emerald-200,
 .dark .polaris-tech-scope .text-indigo-100,
 .dark .polaris-tech-scope .text-indigo-200,
-.dark [role="dialog"] .text-white,
-.dark [role="dialog"] .text-slate-50,
-.dark [role="dialog"] .text-slate-100,
-.dark [role="dialog"] .text-slate-200,
-.dark [role="dialog"] .text-cyan-100,
-.dark [role="dialog"] .text-cyan-200,
-.dark [role="dialog"] .text-cyan-300,
-.dark [role="dialog"] .text-cyan-400,
-.dark [role="dialog"] .text-emerald-200 {
+.dark [role="dialog"]:not(.sir-native-ui) .text-white,
+.dark [role="dialog"]:not(.sir-native-ui) .text-slate-50,
+.dark [role="dialog"]:not(.sir-native-ui) .text-slate-100,
+.dark [role="dialog"]:not(.sir-native-ui) .text-slate-200,
+.dark [role="dialog"]:not(.sir-native-ui) .text-cyan-100,
+.dark [role="dialog"]:not(.sir-native-ui) .text-cyan-200,
+.dark [role="dialog"]:not(.sir-native-ui) .text-cyan-300,
+.dark [role="dialog"]:not(.sir-native-ui) .text-cyan-400,
+.dark [role="dialog"]:not(.sir-native-ui) .text-emerald-200 {
   color: #f4f4f5;
 }
 
 .polaris-tech-scope .text-slate-300,
 .polaris-tech-scope .text-slate-400,
 .polaris-tech-scope .text-slate-500,
-[role="dialog"] .text-slate-300,
-[role="dialog"] .text-slate-400,
-[role="dialog"] .text-slate-500 {
+[role="dialog"]:not(.sir-native-ui) .text-slate-300,
+[role="dialog"]:not(.sir-native-ui) .text-slate-400,
+[role="dialog"]:not(.sir-native-ui) .text-slate-500 {
   color: #616161;
 }
 
 .dark .polaris-tech-scope .text-slate-300,
 .dark .polaris-tech-scope .text-slate-400,
 .dark .polaris-tech-scope .text-slate-500,
-.dark [role="dialog"] .text-slate-300,
-.dark [role="dialog"] .text-slate-400,
-.dark [role="dialog"] .text-slate-500 {
+.dark [role="dialog"]:not(.sir-native-ui) .text-slate-300,
+.dark [role="dialog"]:not(.sir-native-ui) .text-slate-400,
+.dark [role="dialog"]:not(.sir-native-ui) .text-slate-500 {
   color: #a1a1aa;
 }
 
 .polaris-tech-scope .text-emerald-300,
-[role="dialog"] .text-emerald-300 {
+[role="dialog"]:not(.sir-native-ui) .text-emerald-300 {
   color: #008060;
 }
 
 .dark .polaris-tech-scope .text-emerald-300,
-.dark [role="dialog"] .text-emerald-300 {
+.dark [role="dialog"]:not(.sir-native-ui) .text-emerald-300 {
   color: #34d399;
 }
 
@@ -442,11 +442,11 @@ body {
 .polaris-tech-scope .text-amber-300,
 .polaris-tech-scope .text-rose-200,
 .polaris-tech-scope .text-rose-300,
-[role="dialog"] .text-amber-100,
-[role="dialog"] .text-amber-200,
-[role="dialog"] .text-amber-300,
-[role="dialog"] .text-rose-200,
-[role="dialog"] .text-rose-300 {
+[role="dialog"]:not(.sir-native-ui) .text-amber-100,
+[role="dialog"]:not(.sir-native-ui) .text-amber-200,
+[role="dialog"]:not(.sir-native-ui) .text-amber-300,
+[role="dialog"]:not(.sir-native-ui) .text-rose-200,
+[role="dialog"]:not(.sir-native-ui) .text-rose-300 {
   color: #92400e;
 }
 
@@ -455,65 +455,65 @@ body {
 .dark .polaris-tech-scope .text-amber-300,
 .dark .polaris-tech-scope .text-rose-200,
 .dark .polaris-tech-scope .text-rose-300,
-.dark [role="dialog"] .text-amber-100,
-.dark [role="dialog"] .text-amber-200,
-.dark [role="dialog"] .text-amber-300,
-.dark [role="dialog"] .text-rose-200,
-.dark [role="dialog"] .text-rose-300 {
+.dark [role="dialog"]:not(.sir-native-ui) .text-amber-100,
+.dark [role="dialog"]:not(.sir-native-ui) .text-amber-200,
+.dark [role="dialog"]:not(.sir-native-ui) .text-amber-300,
+.dark [role="dialog"]:not(.sir-native-ui) .text-rose-200,
+.dark [role="dialog"]:not(.sir-native-ui) .text-rose-300 {
   color: #fbbf24;
 }
 
 /* Primary action buttons inside drawers & technical panels match Polaris monochrome */
 .polaris-tech-scope button.bg-cyan-400,
-[role="dialog"] button.bg-cyan-400 {
+[role="dialog"]:not(.sir-native-ui) button.bg-cyan-400 {
   background-color: #1f1f1f;
   color: #ffffff;
   border-radius: 10px;
 }
 
 .dark .polaris-tech-scope button.bg-cyan-400,
-.dark [role="dialog"] button.bg-cyan-400 {
+.dark [role="dialog"]:not(.sir-native-ui) button.bg-cyan-400 {
   background-color: #f4f4f5;
   color: #111113;
 }
 
-[role="dialog"] button.bg-amber-400 {
+[role="dialog"]:not(.sir-native-ui) button.bg-amber-400 {
   background-color: #1f1f1f;
   color: #ffffff;
   border-radius: 10px;
 }
 
-.dark [role="dialog"] button.bg-amber-400 {
+.dark [role="dialog"]:not(.sir-native-ui) button.bg-amber-400 {
   background-color: #f4f4f5;
   color: #111113;
 }
 
 /* Neutral clean shadows */
 .polaris-tech-scope [class*="shadow-["],
-[role="dialog"] [class*="shadow-["] {
+[role="dialog"]:not(.sir-native-ui) [class*="shadow-["] {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 /* Chart SVG legibility in Light mode */
 html:not(.dark) .polaris-tech-scope svg rect[fill="#090d16"],
 html:not(.dark) .polaris-tech-scope svg circle[fill="#090d16"],
-html:not(.dark) [role="dialog"] svg rect[fill="#090d16"] {
+html:not(.dark) [role="dialog"]:not(.sir-native-ui) svg rect[fill="#090d16"] {
   fill: #ffffff;
 }
 
 html:not(.dark) .polaris-tech-scope svg text[fill="#ecfeff"],
 html:not(.dark) .polaris-tech-scope svg text[fill="#6ee7b7"],
-html:not(.dark) [role="dialog"] svg text[fill="#6ee7b7"] {
+html:not(.dark) [role="dialog"]:not(.sir-native-ui) svg text[fill="#6ee7b7"] {
   fill: #008060;
 }
 
 html:not(.dark) .polaris-tech-scope svg text[fill="#fde68a"],
-html:not(.dark) [role="dialog"] svg text[fill="#fde68a"] {
+html:not(.dark) [role="dialog"]:not(.sir-native-ui) svg text[fill="#fde68a"] {
   fill: #92400e;
 }
 
 html:not(.dark) .polaris-tech-scope svg text[fill="#94a3b8"],
-html:not(.dark) [role="dialog"] svg text[fill="#94a3b8"] {
+html:not(.dark) [role="dialog"]:not(.sir-native-ui) svg text[fill="#94a3b8"] {
   fill: #616161;
 }
 
