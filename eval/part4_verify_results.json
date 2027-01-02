@@ -294,9 +294,9 @@
               "action": "set_niche",
               "target_niche": "cooking_food"
             },
-            "source": "gemini",
+            "source": "rules_fallback",
             "model": "gemini-3.5-flash-lite",
-            "fallback_used": false,
+            "fallback_used": true,
             "nv_verified": true,
             "pass": true
           },
@@ -307,9 +307,9 @@
               "action": "set_niche",
               "target_niche": "cooking_food"
             },
-            "source": "gemini",
+            "source": "rules_fallback",
             "model": "gemini-3.5-flash-lite",
-            "fallback_used": false,
+            "fallback_used": true,
             "nv_verified": true,
             "pass": true
           },

@@ -4,7 +4,7 @@
 - **Live URL:** https://iit-guwhati.vercel.app
 - **Repo:** https://github.com/aryanramani1/IIT_GUWHATI
 - **Report PDF:** `docs/Spend_It_Right_Report_v4.pdf`
-- **Upload Note:** Record at `1080p`, `30fps`, upload as Unlisted, then replace `[ADD_UNLISTED_VIDEO_URL_BEFORE_SUBMIT]` in `README.md` and submission form.
+- **Demo Video (Unlisted):** https://youtu.be/yA9EEa5TmII?si=6p2JoLh3omSlFl2s
 
 > **Pre-recording prep:** Open https://iit-guwhati.vercel.app 60 seconds early so Render wakes up (if sleeping, you can briefly mention the cold-start banner or switch only if needed). Keep browser zoom at `110%` and hide bookmarks bar.
 
@@ -53,4 +53,4 @@
 - [ ] Microphone clear, zero background hum, speaking pace ~140 wpm.
 - [ ] `https://iit-guwhati.vercel.app` loaded fresh showing live `Connected` badge (or note if cached demo is shown).
 - [ ] Stop recording at `1:58–2:02`.
-- [ ] Verify video plays in incognito without login, then replace `[ADD_UNLISTED_VIDEO_URL_BEFORE_SUBMIT]` before submitting.
+- [x] Verify video plays in incognito without login, uploaded at https://youtu.be/yA9EEa5TmII?si=6p2JoLh3omSlFl2s.

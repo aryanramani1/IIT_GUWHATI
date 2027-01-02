@@ -6,7 +6,7 @@
 | **Public GitHub Repo** | https://github.com/aryanramani1/IIT_GUWHATI |
 | **Technical Report PDF (5 pages)** | [docs/Spend_It_Right_Report_v4.pdf](docs/Spend_It_Right_Report_v4.pdf) |
 | **UI & Analytical Report PDF (5 pages)** | [docs/Spend_It_Right_Analytical_Report_v4.pdf](docs/Spend_It_Right_Analytical_Report_v4.pdf) *(live UI, fallback states & unseen-slice analysis)* |
-| **2-Minute Live Demo Video** | `[ADD_UNLISTED_VIDEO_URL_BEFORE_SUBMIT]` *(script: [docs/DEMO_VIDEO_SCRIPT_2MIN.md](docs/DEMO_VIDEO_SCRIPT_2MIN.md))* |
+| **2-Minute Live Demo Video** | https://youtu.be/yA9EEa5TmII?si=6p2JoLh3omSlFl2s *(script: [docs/DEMO_VIDEO_SCRIPT_2MIN.md](docs/DEMO_VIDEO_SCRIPT_2MIN.md))* |
 
 Spend It Right v4 is a privacy-first, quant-rigorous creator campaign planner for Indian consumer brands. It replaces follower-count guesswork with **causally trained quantile view forecasts (LightGBM + CQR)**, **zero-title Trend Scout & Campaign Auditor agents**, a **Mixed-Integer Linear Program (MILP)** optimizer with break-even shadow pricing, and a **Gemini English/Hinglish intent compiler** guarded by a **deterministic 0-invented-numbers verifier**.
 

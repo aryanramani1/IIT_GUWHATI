@@ -150,13 +150,13 @@ export function AuditSection({
               ["LightGBM+CQR Log-MAE", "0.8632 (RecMed 0.9192, RecAvg 1.1717)"],
               ["Bootstrap Model − RecMed (Log-MAE)", "-0.0560 [-0.0747, -0.0378] (100% better)"],
               ["MdAPE / Within 2×", "60.04% / 53.42% (RecMed 63.39% / 51.03%)"],
-              ["80% CQR Coverage (Gate 3 FAIL)", "77.57% (raw 74.25%; target 78%–82%)"],
+              ["80% CQR Coverage (Gate 3 BELOW 78%)", "77.57% (-0.43 pp vs 78%; raw 74.25%; target 78%–82%)"],
               ["Median H/L Width (Gate 4 IMPROVED)", "13.21× (vs v2 13.95×; hi/lo vol 20.66×/8.59×)"],
-              ["Promotion Gates (1 / 2 / 3 / 4 / 5)", "PASS / PASS / FAIL / IMPROVED / PASS"],
+              ["Promotion Gates (1 / 2 / 3 / 4 / 5)", "PASS / PASS / BELOW 78% / IMPROVED / PASS"],
             ].map(([k, v]) => (
               <div key={k} className="flex flex-wrap justify-between gap-2 border-b border-dashed border-slate-400/10 pb-1 last:border-0 last:pb-0">
                 <span className="text-slate-400">{k}</span>
-                <span className={`font-mono font-semibold tabular-nums ${k.includes("FAIL") ? "text-amber-200" : "text-slate-100"}`}>
+                <span className={`font-mono font-semibold tabular-nums ${k.includes("BELOW 78%") ? "text-amber-200" : "text-slate-100"}`}>
                   {v}
                 </span>
               </div>

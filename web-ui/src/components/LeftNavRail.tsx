@@ -69,7 +69,7 @@ export function LeftNavRail({
   return (
     <aside
       aria-label="Workbench navigation"
-      className="flex w-full shrink-0 flex-col justify-between gap-4 border-b border-[#dcdcdc] bg-[#ebebeb] p-3 md:w-60 md:border-b-0 md:border-r dark:border-[#2a2a30] dark:bg-[#1a1a1e]"
+      className="flex w-full shrink-0 flex-col justify-between gap-4 border-b border-[#dcdcdc] bg-[#ebebeb] p-3 md:sticky md:top-14 md:h-[calc(100dvh-3.5rem)] md:w-60 md:self-start md:overflow-y-auto md:overscroll-contain md:border-b-0 md:border-r dark:border-[#2a2a30] dark:bg-[#1a1a1e]"
     >
       <div className="flex flex-col gap-1">
         <div className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#616161] dark:text-[#8e8e98]">

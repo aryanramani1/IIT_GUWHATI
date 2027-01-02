@@ -475,7 +475,7 @@ def build_html(goal_img: Path, kpi_img: Path) -> str:
       <div class="meta-box">
         <div><b>Live App:</b> iit-guwhati.vercel.app</div>
         <div><b>Repo:</b> github.com/aryanramani1/IIT_GUWHATI</div>
-        <div><b>Video:</b> <code>[ADD_UNLISTED_VIDEO_URL_BEFORE_SUBMIT]</code></div>
+        <div><b>Video:</b> <span style="color:#6ee7b7;">youtu.be/yA9EEa5TmII</span></div>
         <div><b>Snapshot:</b> 2026-12-30 &middot; Report: 2026-12-31</div>
       </div>
     </div>
@@ -923,7 +923,7 @@ python scripts/verify_part5.py</pre>
           <tr><td>Live Deployed Web App</td><td class="c"><span class="tag"><span class="dot dot-g"></span>READY</span></td><td><code>https://iit-guwhati.vercel.app</code> (confirm latest UI commit redeployed before recording)</td></tr>
           <tr><td>Public Zero-Title GitHub Repo</td><td class="c"><span class="tag"><span class="dot dot-g"></span>READY</span></td><td><code>https://github.com/aryanramani1/IIT_GUWHATI</code> (no <code>.env</code>, no <code>.private_raw_cache/</code>)</td></tr>
           <tr><td>Technical &amp; Analytical Report PDF (5p)</td><td class="c"><span class="tag"><span class="dot dot-g"></span>READY</span></td><td><code>docs/Spend_It_Right_Analytical_Report_v4.pdf</code> (plus original <code>docs/Spend_It_Right_Report_v4.pdf</code>)</td></tr>
-          <tr><td>2-Minute Unlisted Demo Video</td><td class="c"><span class="tag"><span class="dot dot-a"></span>PENDING</span></td><td>Record via <code>docs/DEMO_VIDEO_SCRIPT_2MIN.md</code> &amp; replace <code>[ADD_UNLISTED_VIDEO_URL_BEFORE_SUBMIT]</code></td></tr>
+          <tr><td>2-Minute Unlisted Demo Video</td><td class="c"><span class="tag"><span class="dot dot-g"></span>READY</span></td><td><code>https://youtu.be/yA9EEa5TmII?si=6p2JoLh3omSlFl2s</code> (recorded via <code>docs/DEMO_VIDEO_SCRIPT_2MIN.md</code>)</td></tr>
         </tbody>
       </table>
     </div>
@@ -946,8 +946,9 @@ def main() -> None:
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
     OUT_HTML.write_text(doc, encoding="utf-8")
 
-    # Privacy check on generated HTML (ignoring embedded base64 data URIs)
+    # Privacy check on generated HTML (ignoring embedded base64 data URIs and own demo video link)
     text_only = re.sub(r'data:image/png;base64,[A-Za-z0-9+/=]+', '', doc)
+    text_only = text_only.replace("https://youtu.be/yA9EEa5TmII?si=6p2JoLh3omSlFl2s", "").replace("youtu.be/yA9EEa5TmII", "")
     for label, pat in [
         ("UC_id", r"\bUC[A-Za-z0-9_-]{22}\b"),
         ("AIza", r"AIza[0-9A-Za-z_-]{20,}"),

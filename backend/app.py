@@ -378,8 +378,49 @@ def get_gemini_model() -> str:
     return load_env_key("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL
 
 
+_SPOKEN_NUM_WORDS: dict[str, int] = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+    "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13,
+    "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18,
+    "nineteen": 19, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
+    "ek": 1, "do": 2, "teen": 3, "char": 4, "chaar": 4, "panch": 5, "paanch": 5,
+    "che": 6, "chhe": 6, "saat": 7, "aath": 8, "nau": 9, "das": 10,
+    "barah": 12, "pandrah": 15, "bees": 20,
+}
+
+_SPOKEN_CURRENCY_RE = re.compile(
+    r"\b(" + "|".join(_SPOKEN_NUM_WORDS.keys()) + r")\s+(crores?|cr|lakhs?|lacs?|thousands?|rupees?|inr)\b",
+    re.IGNORECASE,
+)
+
+
+def normalize_spoken_currency_text(text: str) -> str:
+    """Convert spoken number words before currency units (e.g. 'ten lakh' -> '10 lakh')."""
+    def _repl(m: re.Match[str]) -> str:
+        word = m.group(1).lower()
+        unit = m.group(2)
+        return f"{_SPOKEN_NUM_WORDS[word]} {unit}"
+    return _SPOKEN_CURRENCY_RE.sub(_repl, text)
+
+
+def extract_mentioned_creator_ids(text: str) -> list[str]:
+    """Recognize both 'C302' and spoken 'creator 302' / 'influencer #302'."""
+    out: list[str] = []
+    for m in re.finditer(r"\b(c\d{2,3})\b", text, re.IGNORECASE):
+        cid = m.group(1).upper()
+        if cid in VALID_CREATOR_IDS and cid not in out:
+            out.append(cid)
+    for m in re.finditer(r"\b(?:creator|influencer)\s*#?\s*(\d{1,3})\b", text, re.IGNORECASE):
+        num = int(m.group(1))
+        for cand in (f"C{num:03d}", f"C{num:02d}", f"C{num}"):
+            if cand in VALID_CREATOR_IDS and cand not in out:
+                out.append(cand)
+                break
+    return out
+
+
 def has_budget_amount_in_text(text: str) -> bool:
-    t = text.lower().replace(",", "")
+    t = normalize_spoken_currency_text(text.lower().replace(",", ""))
     if re.search(r"\b\d+(?:\.\d+)?\s*(?:crore|crores|cr|lakh|lakhs|lac|lacs|l|k)\b", t):
         return True
     if re.search(r"(?:₹|\brs\.?\s*|\binr\s*)\d+(?:\.\d+)?\b", t):
@@ -410,7 +451,7 @@ def has_all_niches_mention(text: str) -> bool:
 
 
 def parse_budget_inr_optional(text: str) -> int | None:
-    t = text.lower().replace(",", "")
+    t = normalize_spoken_currency_text(text.lower().replace(",", ""))
     m_cr = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:crore|crores|cr)\b", t)
     if m_cr:
         return int(round(float(m_cr.group(1)) * 10_000_000))
@@ -1039,14 +1080,12 @@ def compile_constraints(goal: str) -> tuple[dict, dict]:
 
 def regex_parse_pushback(msg: str, current_budget: int) -> dict:
     """Deterministic English + Hinglish word-boundary pushback parser."""
-    t_low = msg.lower().strip()
-    cid_match = re.search(r"\b(c\d{2,3})\b", t_low)
-    cid = cid_match.group(1).upper() if cid_match else None
-    if cid and cid not in VALID_CREATOR_IDS:
-        cid = None
+    t_low = normalize_spoken_currency_text(msg.lower().strip())
+    mentioned = extract_mentioned_creator_ids(msg)
+    cid = mentioned[0] if mentioned else None
 
-    # Hinglish / English counterfactual: "<creator_id> ko kyun nahi liya" / "Why not C297?"
-    if cid and re.search(r"\b(?:why|compare|negotiate|price|worth|kyun\s+nahi|kyu\s+nahi|kyun\s+nhi|kyu\s+nhi|kyun\s+drop|nahi\s+liya|nhi\s+liya)\b|\bnot\s+c\d{2,3}\b", t_low):
+    # Hinglish / English counterfactual: "<creator_id> ko kyun nahi liya" / "Why not C302?" / "Why not creator 302?"
+    if cid and re.search(r"\b(?:why|compare|negotiate|price|worth|kyun\s+nahi|kyu\s+nahi|kyun\s+nhi|kyu\s+nhi|kyun\s+drop|nahi\s+liya|nhi\s+liya)\b|\bnot\s+(?:c\d{2,3}|(?:creator|influencer)\s*#?\s*\d{1,3})\b", t_low):
         return {"action": "counterfactual", "creator_id": cid}
     if cid and re.search(r"\b(?:drop|remove|exclude|replace|ban|hata\s*do|nikaal\s*do|nikal\s*do)\b", t_low):
         return {"action": "exclude", "creator_id": cid}
@@ -1153,8 +1192,11 @@ def parse_pushback_intent(msg: str, current_budget: int) -> tuple[dict, dict]:
         "avoid_fading", "set_target_views", "reset", "unsupported_niche", "unknown",
     }
     action = parsed.get("action") if isinstance(parsed.get("action"), str) and parsed.get("action") in allowed_actions else base["action"]
+    # Never let Gemini "unknown" override a valid deterministic rules parse (e.g. spoken "creator 302" / "six lakh")
+    if action == "unknown" and base["action"] != "unknown":
+        action = base["action"]
     out: dict = {"action": action}
-    mentioned_ids = {m.upper() for m in re.findall(r"\bc\d{2,3}\b", msg, re.I)}
+    mentioned_ids = set(extract_mentioned_creator_ids(msg))
     raw_cid = parsed.get("creator_id")
     if isinstance(raw_cid, str) and raw_cid.strip().upper() in VALID_CREATOR_IDS and raw_cid.strip().upper() in mentioned_ids:
         out["creator_id"] = raw_cid.strip().upper()

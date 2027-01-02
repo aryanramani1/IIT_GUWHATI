@@ -419,7 +419,7 @@ def build_html() -> str:
       <div class="links">
         <span><strong>Live App:</strong> https://iit-guwhati.vercel.app</span>
         <span><strong>GitHub:</strong> https://github.com/aryanramani1/IIT_GUWHATI</span>
-        <span><strong>Demo Video:</strong> [ADD_UNLISTED_VIDEO_URL_BEFORE_SUBMIT]</span>
+        <span><strong>Demo Video:</strong> https://youtu.be/yA9EEa5TmII?si=6p2JoLh3omSlFl2s</span>
       </div>
     </div>
 

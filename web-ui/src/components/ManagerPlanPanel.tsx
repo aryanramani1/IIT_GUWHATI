@@ -413,7 +413,7 @@ export function AgentSignalsView({
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <section className="flex flex-col gap-2 rounded-xl border border-[#e3e3e3] bg-white p-4 dark:border-[#2e2e34] dark:bg-[#202024]">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#1a1a1a] dark:text-white">
@@ -449,6 +449,21 @@ export function AgentSignalsView({
             {flaggedPicks.length > 0
               ? `Flagged ${flaggedPicks.map((p) => p.creator_id).join(", ")} for engagement, volatility, or ad-fatigue caution (${conflictPicks.length} capped to 1-post pilot).`
               : "All picked creators pass engagement, volatility, and ad-fatigue checks."}
+          </p>
+        </section>
+
+        <section className="flex flex-col gap-2 rounded-xl border border-[#e3e3e3] bg-white p-4 dark:border-[#2e2e34] dark:bg-[#202024]">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#1a1a1a] dark:text-white">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#1a1a1a] dark:bg-[#f4f4f5]" />
+              Planner / MILP Agent
+            </span>
+            <span className="rounded bg-[#f1f2f4] px-2 py-0.5 font-mono text-[12px] text-[#1a1a1a] tabular-nums dark:bg-[#2a2a30] dark:text-[#f4f4f5]">
+              {plan.creators_backed}c · {plan.total_posts}p
+            </span>
+          </div>
+          <p className="text-[13px] leading-relaxed text-[#303030] dark:text-[#d4d4d8]">
+            Combines Trend Scout multipliers and Auditor trust/pilot caps under budget &amp; {plan.max_creator_budget_share_pct}% cap constraints; resolves conflicts deterministically in the matrix below.
           </p>
         </section>
       </div>
@@ -552,6 +567,9 @@ export function FalsifiabilityCards({
               )
             )}
           </ul>
+          <p className="rounded-lg border border-[#e3e3e3] bg-[#f7f7f7] p-3 text-[12px] text-[#4a4a4a] dark:border-[#2e2e34] dark:bg-[#18181b] dark:text-[#b4b4be]">
+            Non-posting &amp; uncertainty context: silent creators score 0 views during a 56-day holdout window (31 of 402 creators were silent in the locked holdout), and 3×+ viral spikes cannot be predicted pre-publish.
+          </p>
         </section>
 
         <section className="flex flex-col gap-2.5 rounded-xl border border-[#e3e3e3] bg-white p-5 dark:border-[#2e2e34] dark:bg-[#202024]">
